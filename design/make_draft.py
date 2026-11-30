@@ -158,7 +158,7 @@ def event(lg, n_rows):
         "show_gap": False,          # 「あと◯ptで1人抜き」は書かない（デザイン仕様書 §6・確定）
         "top_n": 500, "list_all_members": True, "icons": True,
         "skin": "de",
-        "order": 40 - lg["n"] * 10,
+        "order": lg["n"] * 10,
         "rules": [
             {"h": "参加ルール", "items": [lg["entry"], "当月1ダイヤ以上で掲載（4リーグ共通）"]},
             {"h": "昇格ルール" if lg["up"] else "リーグについて", "items": [lg["clear"]]},

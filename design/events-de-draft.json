@@ -29,7 +29,7 @@
       "list_all_members": true,
       "icons": true,
       "skin": "de",
-      "order": 30,
+      "order": 10,
       "rules": [
         {
           "h": "参加ルール",
@@ -177,7 +177,7 @@
       "list_all_members": true,
       "icons": true,
       "skin": "de",
-      "order": 10,
+      "order": 30,
       "rules": [
         {
           "h": "参加ルール",
@@ -251,7 +251,7 @@
       "list_all_members": true,
       "icons": true,
       "skin": "de",
-      "order": 0,
+      "order": 40,
       "rules": [
         {
           "h": "参加ルール",

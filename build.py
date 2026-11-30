@@ -354,6 +354,8 @@ ul.rank.de li .tm.stats{{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px
 ul.rank.de li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:4px 6px;margin-top:6px;min-height:54px;align-content:start;justify-items:start}}
+.topnote{{margin:-6px 0 14px;padding:10px 13px;border-radius:10px;font-size:12.5px;
+  line-height:1.8;background:#fff6e0;border:1px solid #f0d9a8;color:#7a5a16}}
 li .gradcorner{{position:absolute;top:14px;right:16px;color:#fff;
   background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;
   padding:2px 10px;font-size:11px;font-weight:800;white-space:nowrap;
@@ -638,6 +640,12 @@ def rules_html(ev_cfg):
             f'<div class="rbody">{"".join(secs)}</div></details>')
 
 
+def note_html(ev_cfg):
+    """ヒーロー直下に出す注記（events.json の topnote）。未指定なら何も出さない。"""
+    t = ev_cfg.get("topnote")
+    return f'<div class="topnote">{html.escape(t)}</div>' if t else ""
+
+
 def links_html(ev_cfg):
     """events.json の links([{label,url}])をランキング下部にボタンで並べる。無ければ空。"""
     links = ev_cfg.get("links")
@@ -887,6 +895,7 @@ def build_event(ev_cfg, report):
   <div class="meta">{period}　{cap}</div>
 </header>
 <div class="updated">最終更新: {now} JST</div>
+{note_html(ev_cfg)}
 {rules_html(ev_cfg)}
 {graduates_html(grads, ev_cfg)}
 {'<div class="ranklead">▼ 現在のランキング</div>' if grads else ''}

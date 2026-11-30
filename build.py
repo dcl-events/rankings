@@ -207,7 +207,11 @@ def page_shell(title, body, theme):
         light_css += (
             f"header.hero{{color:{theme['heroink']};border:1px solid {hl};"
             f"box-shadow:0 8px 22px rgba(20,25,40,.08)}}\n"
-            f"header.hero::after{{background:rgba(255,255,255,.55)}}\n"
+            # 右上の○（ダーク用のあしらい）は白基調だと浮くので消す。
+            # ロゴのdrop-shadowも暗く見える原因なので外す。
+            f"header.hero{{box-shadow:none}}\n"
+            f"header.hero::after{{display:none}}\n"
+            f"header.hero .herologo{{filter:none}}\n"
             f".chip{{background:rgba(20,25,40,.06);color:{theme['heroink']}}}\n")
     if light_css:
         dark_css += "\n/* light palette（De LEAGUE など白基調） */\n" + light_css
@@ -313,19 +317,36 @@ li .tm{{margin-top:3px;font-size:12px;font-weight:500;color:var(--muted);
   font-family:'Noto Sans JP',sans-serif;
   display:flex;flex-wrap:wrap;gap:1px 10px}}
 li .tm span{{white-space:nowrap}}
-li .tm .bns{{color:var(--brand-orange);font-weight:700}}
+li .tm .bns,li .bnsrow .bns{{color:var(--brand-orange);font-weight:700}}
 li .tm .stmp{{color:#e0338c;font-weight:700}}
-li .tm .bbat{{color:#2a5590;font-weight:700}}
-li .tm .bheart{{color:#b23466;font-weight:700}}
+li .tm .bbat,li .bnsrow .bbat{{color:#2a5590;font-weight:700}}
+li .tm .bheart,li .bnsrow .bheart{{color:#b23466;font-weight:700}}
 /* De LEAGUE（skin:"de"）だけバッジを淡色のピルにする＝デザイン仕様書 §4 */
-ul.rank.de li .tm b{{padding:1.5px 9px;border-radius:999px;font-size:11.5px;line-height:1.9}}
-ul.rank.de li .tm .bns{{background:#fff1e2;color:#9a5a16}}
-ul.rank.de li .tm .bbat{{background:#e8f1ff;color:#2a5590}}
-ul.rank.de li .tm .bheart{{background:#ffeaf2;color:#b23466}}
+ul.rank.de li .bnsrow b{{padding:1.5px 8px;border-radius:999px;font-size:11px;line-height:2;
+  white-space:nowrap}}
+ul.rank.de li .bnsrow .bns{{background:#fff1e2;color:#9a5a16}}
+ul.rank.de li .bnsrow .bbat{{background:#e8f1ff;color:#2a5590}}
+ul.rank.de li .bnsrow .bheart{{background:#ffeaf2;color:#b23466}}
 /* 白基調ではTikTokロゴ（白レイヤー入り）が飛ぶので、黒い角丸ボタンに乗せる */
 ul.rank.de li .ttcorner{{background:#15161a;border-color:#15161a}}
 ul.rank.de li .ttcorner:hover{{background:#2d3038}}
-ul.rank.de li .nm{{padding-right:36px}}   /* 長い名前が右上のTikTokボタンに潜らないように */
+/* 長い名前が右上のTikTokボタンに潜らないように＋1行で止めて高さを揃える */
+ul.rank.de li .nm{{padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* 1〜3位：白基調だと淡い背景では効かないので、金/銀/銅の縁・数字・メダルで見せる */
+ul.rank.de li.top{{border-width:2px;box-shadow:0 3px 12px rgba(20,25,40,.07)}}
+ul.rank.de li.g1{{background:linear-gradient(100deg,#fff3cd 0%,#fffdf6 52%,#fff 100%);border-color:#e0b64f}}
+ul.rank.de li.g2{{background:linear-gradient(100deg,#eceff4 0%,#fafbfd 52%,#fff 100%);border-color:#b2bbc6}}
+ul.rank.de li.g3{{background:linear-gradient(100deg,#fbe3cc 0%,#fef7f0 52%,#fff 100%);border-color:#d59a63}}
+ul.rank.de li.g1 .num{{color:#b8891f}}
+ul.rank.de li.g2 .num{{color:#78828e}}
+ul.rank.de li.g3 .num{{color:#a86530}}
+ul.rank.de li.top .num{{font-size:26px}}
+ul.rank.de li.top .num .m{{font-size:25px}}
+/* 実績は2列×2段で固定、バッジはその下の段。段の高さを決めてカードの縦幅を揃える */
+ul.rank.de li .tm.stats{{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;min-height:37px}}
+ul.rank.de li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px 6px;margin-top:6px;min-height:54px;align-content:start;justify-items:start}}
 li .gradcorner{{position:absolute;top:14px;right:16px;color:#fff;
   background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;
   padding:2px 10px;font-size:11px;font-weight:800;white-space:nowrap;
@@ -392,7 +413,12 @@ li.g3 .av{{border-color:var(--bronze)}}
   ul.rank.de li{{flex-wrap:wrap}}
   ul.rank.de li .scwrap,ul.rank.de li .sc{{width:100%;text-align:right}}
   ul.rank.de li .sc{{margin-top:3px}}
-  ul.rank.de li .tm b{{font-size:11px}}
+  ul.rank.de li .bnsrow b{{font-size:10.5px}}
+  ul.rank.de li .nm{{padding-right:34px}}
+  ul.rank.de li .tm.stats{{grid-template-columns:1fr;min-height:72px}}
+  /* スマホはバッジ名を省いてアイコン＋ptだけにし、2列に収めて高さを揃える */
+  ul.rank.de li .bnsrow b .bl{{display:none}}
+  ul.rank.de li .bnsrow{{gap:3px 5px;min-height:54px}}
 }}
 
 /* 🎓 クリア枠（graduate_showcase:true のとき）＝用語は「クリア」に統一 */
@@ -532,20 +558,33 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
     mt = r.get("matches") or 0
     if mt: parts.append(f"⚔️ LIVE Match {mt:,}回")
     # バッジは「獲得したものだけ」を出す。表示順はデザイン仕様書 §4 のとおり。
+    # De LEAGUEは4種並ぶので「ボーナス」を省いて短くし、実績とは別の段に置く
+    #（同じ段に流すとバッジの数でカードの高さが変わるため）。
+    de = ev_cfg.get("skin") == "de"
+    badges = []
+    def bl(word):   # De LEAGUEはスマホで名前を隠して2列に収めるので span で包む
+        return f'<span class="bl">{word} </span>' if de else f"{word} "
     bn = r.get("bonus") or 0
-    if bn: parts.append(f'<b class="bns">🔥 継続ボーナス +{bn:,}pt</b>')
+    if bn: badges.append(f'<b class="bns">🔥 {bl("継続ボーナス")}+{bn:,}pt</b>')
     bt = r.get("battle") or 0
-    if bt: parts.append(f'<b class="bbat">⚔️ バトル回数ボーナス +{bt:,}pt</b>')
+    if bt: badges.append(f'<b class="bbat">⚔️ {bl("バトル回数" + ("" if de else "ボーナス"))}+{bt:,}pt</b>')
     ht = r.get("heartbonus") or 0
-    if ht: parts.append(f'<b class="bheart">💖 新規ハートミーボーナス +{ht:,}pt</b>')
+    if ht: badges.append(f'<b class="bheart">💖 {bl("新規ハートミー" + ("" if de else "ボーナス"))}+{ht:,}pt</b>')
     fp = r.get("fanpct") or 0
     if fp and ev_cfg.get("show_fanpct"):
-        parts.append(f'<b class="bheart">💖 継続ハートミーボーナス +{fp}%</b>')
+        badges.append(f'<b class="bheart">💖 {bl("継続ハートミー" + ("" if de else "ボーナス"))}+{fp}%</b>')
+    if not de:
+        parts += badges          # 既存イベントはこれまでどおり実績と同じ段に並べる
+        badges = []
     st = r.get("stamp") or 0
     if st: parts.append(f'<b class="stmp">🎯 スタンプ +{st:,}pt</b>')
     gd = r.get("grad")
     gtag = f'<span class="gradtag">🎓 {html.escape(gd)}</span>' if gd else ""
     tline = ('<div class="tm">' + "".join(f"<span>{x}</span>" for x in parts) + "</div>") if parts else ""
+    if de:
+        # 実績＝2列×2段で固定、バッジ＝その下の段（高さを揃えるため空でも段を置く）
+        tline = ('<div class="tm stats">' + "".join(f"<span>{x}</span>" for x in parts) + "</div>"
+                 + '<div class="bnsrow">' + "".join(badges) + "</div>")
     sub = gap + tline
     # 右上角の並び：[バトルDM] [🎓達成/昇格] [TikTok]。TikTokロゴは常にいちばん右で固定。
     tt_inline = ""

@@ -106,6 +106,8 @@ def load_rows():
         for r in csv.DictReader(f, delimiter="\t"):
             cid = (r.get("クリエイターID") or "").strip()
             dia = to_i(r.get("ダイヤモンド"))
+            if not (r.get("ライバー名") or "").strip():
+                continue                            # 名前が空の行（試作データの欠け）は出さない
             if not cid or cid in seen or dia < 1:   # 参加条件＝当月1ダイヤ以上（4リーグ共通）
                 continue
             seen.add(cid)
@@ -138,7 +140,7 @@ def event(lg, n_rows):
         "platform": "TikTok LIVE",
         "source": "csv",
         "data_file": f"../design/draft/{key}.csv",
-        "title": f'De{lg["n"]}\n🎁 12月累計 point',
+        "title": f'De LEAGUE De{lg["n"]}{"⭐️" * (4 - lg["n"])}\n12月ランキング',
         "period_start": "2026-12-01",
         "period_end": "2026-12-31",
         "score_field": "point", "score_label": "🎁point",

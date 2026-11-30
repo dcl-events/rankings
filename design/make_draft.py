@@ -170,7 +170,7 @@ def event(lg, n_rows):
                    "url": "https://dcl-event.github.io/dcl-tiktok-event-calendar/"}],
         "theme": {
             "logo": f"assets/{key}_logo.png",
-            "favicon": "assets/dcl_league_emblem_white.png",
+            "favicon": "assets/dcl_league_favicon.png",   # 余白を落とした正方形（タブで潰れないように）
             "brandlogo": "assets/dcl_logo.png",
             "hero": lg["hero"], "heroink": "#22242a", "heroline": lg["line"],
             "pagebg": lg["pagebg"],

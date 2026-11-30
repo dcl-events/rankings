@@ -850,7 +850,7 @@
       ],
       "theme": {
         "logo": "assets/dcl1_logo.png",
-        "favicon": "assets/dcl_league_emblem_white.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
         "hero": "linear-gradient(135deg,#f9fcff 0%,#dcecfa 38%,#f1f8fd 62%,#c2dcf0 100%)",
         "heroink": "#22242a",
@@ -927,7 +927,7 @@
       ],
       "theme": {
         "logo": "assets/dcl2_logo.png",
-        "favicon": "assets/dcl_league_emblem_white.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
         "hero": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
         "heroink": "#22242a",
@@ -1004,7 +1004,7 @@
       ],
       "theme": {
         "logo": "assets/dcl3_logo.png",
-        "favicon": "assets/dcl_league_emblem_white.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
         "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
         "heroink": "#22242a",
@@ -1081,7 +1081,7 @@
       ],
       "theme": {
         "logo": "assets/dcl4_logo.png",
-        "favicon": "assets/dcl_league_emblem_white.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
         "hero": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
         "heroink": "#22242a",

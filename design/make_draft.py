@@ -137,6 +137,10 @@ def load_rows():
     return rows, os.path.basename(path)
 
 
+# 行き先リーグの色（上下リンクのボタンに着せる）
+TONE = {lg["n"]: (lg["hero"], lg["line"]) for lg in LEAGUES}
+
+
 def event(lg, n_rows):
     key = f'dcl{lg["n"]}'
     return {
@@ -164,10 +168,14 @@ def event(lg, n_rows):
         "leaguenav": {k: v for k, v in (
             ("up", {"label": f'DCL{lg["n"] - 1}', "url": f'tiktok-202612-dcl{lg["n"] - 1}.html',
                     "icon": "assets/dcl_league_favicon.png",
-                    "img": f'assets/dcl{lg["n"] - 1}_wordmark.png'} if lg["n"] > 1 else None),
+                    "img": f'assets/dcl{lg["n"] - 1}_wordmark.png',
+                    "bg": TONE[lg["n"] - 1][0], "line": TONE[lg["n"] - 1][1]}
+                   if lg["n"] > 1 else None),
             ("down", {"label": f'DCL{lg["n"] + 1}', "url": f'tiktok-202612-dcl{lg["n"] + 1}.html',
                       "icon": "assets/dcl_league_favicon.png",
-                      "img": f'assets/dcl{lg["n"] + 1}_wordmark.png'} if lg["n"] < 4 else None),
+                      "img": f'assets/dcl{lg["n"] + 1}_wordmark.png',
+                      "bg": TONE[lg["n"] + 1][0], "line": TONE[lg["n"] + 1][1]}
+                     if lg["n"] < 4 else None),
         ) if v},
         "order": lg["n"] * 10,
         "rules": [

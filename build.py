@@ -212,6 +212,10 @@ def page_shell(title, body, theme):
             f"header.hero{{box-shadow:none}}\n"
             f"header.hero::after{{display:none}}\n"
             f"header.hero .herologo{{filter:none}}\n"
+            # 上下リーグのボタンにもヒーローと同じ素材感（金/銀/青白/白）を乗せる
+            f".lgnav a{{background:{hero};border-color:{hl};"
+            f"box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 9px rgba(20,25,40,.10)}}\n"
+            f".lgnav a:hover{{filter:brightness(1.04);border-color:{theme['heroink']}}}\n"
             f".chip{{background:rgba(20,25,40,.06);color:{theme['heroink']}}}\n")
     if theme.get("logoheight"):
         # ロゴ素材はリーグごとに横幅が違う（De1は星3つぶん広い）。幅を揃えると
@@ -699,7 +703,10 @@ def leaguenav_html(ev_cfg):
         body = icon + (f'<span class="wm"><img src="{x["img"]}" alt="{html.escape(x["label"])}"></span>'
                        if x.get("img") else f'<b>{html.escape(x["label"])}</b>')
         arrow = '<span class="ar">←</span>' if side == "up" else '<span class="ar">→</span>'
-        return (f'<a class="{side}" href="{html.escape(x["url"])}">'
+        # bg/line があれば「行き先のリーグの色」をそのボタンに着せる
+        st = (f' style="background:{x["bg"]};border-color:{x.get("line", "")}"'
+              if x.get("bg") else "")
+        return (f'<a class="{side}" href="{html.escape(x["url"])}"{st}>'
                 + (arrow + body if side == "up" else body + arrow) + '</a>')
     return f'<div class="lgnav">{btn(up, "up")}{btn(down, "down")}</div>'
 

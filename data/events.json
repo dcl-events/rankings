@@ -868,7 +868,9 @@
           "label": "DCL2",
           "url": "tiktok-202612-dcl2.html",
           "icon": "assets/dcl_league_favicon.png",
-          "img": "assets/dcl2_wordmark.png"
+          "img": "assets/dcl2_wordmark.png",
+          "bg": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
+          "line": "rgba(168,132,42,.34)"
         }
       }
     },
@@ -953,13 +955,17 @@
           "label": "DCL1",
           "url": "tiktok-202612-dcl1.html",
           "icon": "assets/dcl_league_favicon.png",
-          "img": "assets/dcl1_wordmark.png"
+          "img": "assets/dcl1_wordmark.png",
+          "bg": "linear-gradient(135deg,#f9fcff 0%,#dcecfa 38%,#f1f8fd 62%,#c2dcf0 100%)",
+          "line": "rgba(63,127,179,.30)"
         },
         "down": {
           "label": "DCL3",
           "url": "tiktok-202612-dcl3.html",
           "icon": "assets/dcl_league_favicon.png",
-          "img": "assets/dcl3_wordmark.png"
+          "img": "assets/dcl3_wordmark.png",
+          "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
+          "line": "rgba(107,118,132,.30)"
         }
       }
     },
@@ -1044,13 +1050,17 @@
           "label": "DCL2",
           "url": "tiktok-202612-dcl2.html",
           "icon": "assets/dcl_league_favicon.png",
-          "img": "assets/dcl2_wordmark.png"
+          "img": "assets/dcl2_wordmark.png",
+          "bg": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
+          "line": "rgba(168,132,42,.34)"
         },
         "down": {
           "label": "DCL4",
           "url": "tiktok-202612-dcl4.html",
           "icon": "assets/dcl_league_favicon.png",
-          "img": "assets/dcl4_wordmark.png"
+          "img": "assets/dcl4_wordmark.png",
+          "bg": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
+          "line": "rgba(20,25,40,.12)"
         }
       }
     },
@@ -1135,7 +1145,9 @@
           "label": "DCL3",
           "url": "tiktok-202612-dcl3.html",
           "icon": "assets/dcl_league_favicon.png",
-          "img": "assets/dcl3_wordmark.png"
+          "img": "assets/dcl3_wordmark.png",
+          "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
+          "line": "rgba(107,118,132,.30)"
         }
       }
     }

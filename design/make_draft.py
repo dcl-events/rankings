@@ -163,9 +163,11 @@ def event(lg, n_rows):
         # 上下のリーグへのリンク（左＝上位／右＝下位）
         "leaguenav": {k: v for k, v in (
             ("up", {"label": f'DCL{lg["n"] - 1}', "url": f'tiktok-202612-dcl{lg["n"] - 1}.html',
-                    "img": f'assets/dcl{lg["n"] - 1}_logo.png'} if lg["n"] > 1 else None),
+                    "icon": "assets/dcl_league_favicon.png",
+                    "img": f'assets/dcl{lg["n"] - 1}_wordmark.png'} if lg["n"] > 1 else None),
             ("down", {"label": f'DCL{lg["n"] + 1}', "url": f'tiktok-202612-dcl{lg["n"] + 1}.html',
-                      "img": f'assets/dcl{lg["n"] + 1}_logo.png'} if lg["n"] < 4 else None),
+                      "icon": "assets/dcl_league_favicon.png",
+                      "img": f'assets/dcl{lg["n"] + 1}_wordmark.png'} if lg["n"] < 4 else None),
         ) if v},
         "order": lg["n"] * 10,
         "rules": [

@@ -867,7 +867,8 @@
         "down": {
           "label": "DCL2",
           "url": "tiktok-202612-dcl2.html",
-          "img": "assets/dcl2_logo.png"
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl2_wordmark.png"
         }
       }
     },
@@ -951,12 +952,14 @@
         "up": {
           "label": "DCL1",
           "url": "tiktok-202612-dcl1.html",
-          "img": "assets/dcl1_logo.png"
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl1_wordmark.png"
         },
         "down": {
           "label": "DCL3",
           "url": "tiktok-202612-dcl3.html",
-          "img": "assets/dcl3_logo.png"
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl3_wordmark.png"
         }
       }
     },
@@ -1040,12 +1043,14 @@
         "up": {
           "label": "DCL2",
           "url": "tiktok-202612-dcl2.html",
-          "img": "assets/dcl2_logo.png"
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl2_wordmark.png"
         },
         "down": {
           "label": "DCL4",
           "url": "tiktok-202612-dcl4.html",
-          "img": "assets/dcl4_logo.png"
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl4_wordmark.png"
         }
       }
     },
@@ -1129,7 +1134,8 @@
         "up": {
           "label": "DCL3",
           "url": "tiktok-202612-dcl3.html",
-          "img": "assets/dcl3_logo.png"
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl3_wordmark.png"
         }
       }
     }

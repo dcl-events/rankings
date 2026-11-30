@@ -363,7 +363,9 @@ ul.rank.dcl li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
   font-size:13px;font-weight:700;box-shadow:0 1px 3px rgba(20,25,40,.06);
   transition:transform .12s ease}}
 .lgnav a:hover{{transform:translateY(-1px)}}
-.lgnav a img{{height:28px;width:auto;display:block}}
+.lgnav a .ic{{height:26px;width:26px;object-fit:contain;flex:none;display:block}}
+.lgnav a .wm{{flex:none;width:70px;display:flex;align-items:center}}
+.lgnav a .wm img{{height:18px;width:auto;display:block}}
 .lgnav a b{{font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.02em}}
 .lgnav a .ar{{font-family:'Jost',sans-serif;font-size:16px;font-weight:700;line-height:1;
   color:var(--accent)}}
@@ -371,7 +373,9 @@ ul.rank.dcl li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
 .lgnav .lgspacer{{flex:0 0 1px}}
 @media (max-width:560px){{
   .lgnav a{{font-size:12px;padding:8px 12px;gap:5px;min-width:128px}}
-  .lgnav a img{{height:24px}}
+  .lgnav a .ic{{height:22px;width:22px}}
+  .lgnav a .wm{{width:60px}}
+  .lgnav a .wm img{{height:15px}}
 }}
 .topnote{{margin:-6px 0 14px;padding:10px 13px;border-radius:10px;font-size:12.5px;
   line-height:1.8;background:#fff6e0;border:1px solid #f0d9a8;color:#7a5a16}}
@@ -688,9 +692,12 @@ def leaguenav_html(ev_cfg):
     def btn(x, side):
         if not x:
             return '<span class="lgspacer"></span>'
-        # img があればロゴ（ワードマーク）で見せる。無ければリーグ名の文字
-        body = (f'<img src="{x["img"]}" alt="{html.escape(x["label"])}">' if x.get("img")
-                else f'<b>{html.escape(x["label"])}</b>')
+        # icon（共通エンブレム）と img（ワードマーク）は別々に置く。
+        # ワードマークは幅を固定した枠に左寄せで入れるので、リーグが変わっても
+        # エンブレムの位置と文字の開始位置が揃う。
+        icon = f'<img class="ic" src="{x["icon"]}" alt="">' if x.get("icon") else ""
+        body = icon + (f'<span class="wm"><img src="{x["img"]}" alt="{html.escape(x["label"])}"></span>'
+                       if x.get("img") else f'<b>{html.escape(x["label"])}</b>')
         arrow = '<span class="ar">←</span>' if side == "up" else '<span class="ar">→</span>'
         return (f'<a class="{side}" href="{html.escape(x["url"])}">'
                 + (arrow + body if side == "up" else body + arrow) + '</a>')

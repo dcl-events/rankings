@@ -355,6 +355,19 @@ ul.rank.dcl li .tm.stats span{{line-height:18px}}
 ul.rank.dcl li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:4px 6px;margin-top:6px;min-height:54px;align-content:start;justify-items:start}}
+/* 上下リーグへのリンク（左＝上位／右＝下位） */
+.lgnav{{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-8px 0 12px}}
+.lgnav a{{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+  background:var(--cardbg);border:1px solid var(--line);text-decoration:none;color:var(--ink);
+  font-size:13px;font-weight:700;box-shadow:0 1px 3px rgba(20,25,40,.06);
+  transition:transform .12s ease}}
+.lgnav a:hover{{transform:translateY(-1px)}}
+.lgnav a em{{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}}
+.lgnav .lgspacer{{flex:0 0 1px}}
+@media (max-width:560px){{
+  .lgnav a{{font-size:12px;padding:8px 12px;gap:5px}}
+  .lgnav a em{{font-size:10px}}
+}}
 .topnote{{margin:-6px 0 14px;padding:10px 13px;border-radius:10px;font-size:12.5px;
   line-height:1.8;background:#fff6e0;border:1px solid #f0d9a8;color:#7a5a16}}
 li .gradcorner{{position:absolute;top:14px;right:16px;color:#fff;
@@ -657,6 +670,27 @@ def rules_html(ev_cfg):
             f'<div class="rbody">{"".join(secs)}</div></details>')
 
 
+def leaguenav_html(ev_cfg):
+    """上下のリーグへ飛ぶリンク（events.json の leaguenav）。
+    左＝上位リーグ、右＝下位リーグ。片側だけの指定（最上位/最下位）もできる。
+      "leaguenav": {"up": {"label": "DCL1", "url": "tiktok-202612-dcl1.html"},
+                    "down": {"label": "DCL3", "url": "tiktok-202612-dcl3.html"}}
+    """
+    nav = ev_cfg.get("leaguenav") or {}
+    up, down = nav.get("up"), nav.get("down")
+    if not up and not down:
+        return ""
+    def btn(x, side):
+        if not x:
+            return '<span class="lgspacer"></span>'
+        arrow_l = "←&nbsp;" if side == "up" else ""
+        arrow_r = "&nbsp;→" if side == "down" else ""
+        tag = "上位" if side == "up" else "下位"
+        return (f'<a class="{side}" href="{html.escape(x["url"])}">{arrow_l}'
+                f'<em>{tag}</em>{html.escape(x["label"])} はこちら{arrow_r}</a>')
+    return f'<div class="lgnav">{btn(up, "up")}{btn(down, "down")}</div>'
+
+
 def note_html(ev_cfg):
     """ヒーロー直下に出す注記（events.json の topnote）。未指定なら何も出さない。"""
     t = ev_cfg.get("topnote")
@@ -914,6 +948,7 @@ def build_event(ev_cfg, report):
   {head}
   <div class="meta">{period}　{cap}</div>
 </header>
+{leaguenav_html(ev_cfg)}
 <div class="updated">最終更新: {now} JST</div>
 {note_html(ev_cfg)}
 {rules_html(ev_cfg)}

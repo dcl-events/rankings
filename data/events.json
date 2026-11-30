@@ -862,7 +862,13 @@
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
+      "leaguenav": {
+        "down": {
+          "label": "DCL2",
+          "url": "tiktok-202612-dcl2.html"
+        }
+      }
     },
     {
       "id": "tiktok-202612-dcl2",
@@ -939,7 +945,17 @@
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
+      "leaguenav": {
+        "up": {
+          "label": "DCL1",
+          "url": "tiktok-202612-dcl1.html"
+        },
+        "down": {
+          "label": "DCL3",
+          "url": "tiktok-202612-dcl3.html"
+        }
+      }
     },
     {
       "id": "tiktok-202612-dcl3",
@@ -1016,7 +1032,17 @@
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
+      "leaguenav": {
+        "up": {
+          "label": "DCL2",
+          "url": "tiktok-202612-dcl2.html"
+        },
+        "down": {
+          "label": "DCL4",
+          "url": "tiktok-202612-dcl4.html"
+        }
+      }
     },
     {
       "id": "tiktok-202612-dcl4",
@@ -1093,7 +1119,13 @@
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
+      "leaguenav": {
+        "up": {
+          "label": "DCL3",
+          "url": "tiktok-202612-dcl3.html"
+        }
+      }
     }
   ]
 }

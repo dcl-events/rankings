@@ -160,6 +160,13 @@ def event(lg, n_rows):
         "show_gap": False,          # 「あと◯ptで1人抜き」は書かない（デザイン仕様書 §6・確定）
         "top_n": 500, "list_all_members": True, "icons": True,
         "skin": "dcl",
+        # 上下のリーグへのリンク（左＝上位／右＝下位）
+        "leaguenav": {k: v for k, v in (
+            ("up", {"label": f'DCL{lg["n"] - 1}', "url": f'tiktok-202612-dcl{lg["n"] - 1}.html'}
+                   if lg["n"] > 1 else None),
+            ("down", {"label": f'DCL{lg["n"] + 1}', "url": f'tiktok-202612-dcl{lg["n"] + 1}.html'}
+                     if lg["n"] < 4 else None),
+        ) if v},
         "order": lg["n"] * 10,
         "rules": [
             {"h": "参加ルール", "items": [lg["entry"], "当月1ダイヤ以上で掲載（4リーグ共通）"]},

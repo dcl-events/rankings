@@ -357,16 +357,20 @@ ul.rank.dcl li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
   gap:4px 6px;margin-top:6px;min-height:54px;align-content:start;justify-items:start}}
 /* 上下リーグへのリンク（左＝上位／右＝下位） */
 .lgnav{{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-8px 0 12px}}
-.lgnav a{{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+.lgnav a{{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
   background:var(--cardbg);border:1px solid var(--line);text-decoration:none;color:var(--ink);
   font-size:13px;font-weight:700;box-shadow:0 1px 3px rgba(20,25,40,.06);
   transition:transform .12s ease}}
 .lgnav a:hover{{transform:translateY(-1px)}}
-.lgnav a em{{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}}
+.lgnav a img{{height:21px;width:auto;display:block}}
+.lgnav a b{{font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.02em}}
+.lgnav a .ar{{font-family:'Jost',sans-serif;font-size:16px;font-weight:700;line-height:1;
+  color:var(--accent)}}
+.lgnav a:hover{{border-color:var(--accent)}}
 .lgnav .lgspacer{{flex:0 0 1px}}
 @media (max-width:560px){{
   .lgnav a{{font-size:12px;padding:8px 12px;gap:5px}}
-  .lgnav a em{{font-size:10px}}
+  .lgnav a img{{height:18px}}
 }}
 .topnote{{margin:-6px 0 14px;padding:10px 13px;border-radius:10px;font-size:12.5px;
   line-height:1.8;background:#fff6e0;border:1px solid #f0d9a8;color:#7a5a16}}
@@ -683,11 +687,12 @@ def leaguenav_html(ev_cfg):
     def btn(x, side):
         if not x:
             return '<span class="lgspacer"></span>'
-        arrow_l = "←&nbsp;" if side == "up" else ""
-        arrow_r = "&nbsp;→" if side == "down" else ""
-        tag = "上位" if side == "up" else "下位"
-        return (f'<a class="{side}" href="{html.escape(x["url"])}">{arrow_l}'
-                f'<em>{tag}</em>{html.escape(x["label"])} はこちら{arrow_r}</a>')
+        # img があればロゴ（ワードマーク）で見せる。無ければリーグ名の文字
+        body = (f'<img src="{x["img"]}" alt="{html.escape(x["label"])}">' if x.get("img")
+                else f'<b>{html.escape(x["label"])}</b>')
+        arrow = '<span class="ar">←</span>' if side == "up" else '<span class="ar">→</span>'
+        return (f'<a class="{side}" href="{html.escape(x["url"])}">'
+                + (arrow + body if side == "up" else body + arrow) + '</a>')
     return f'<div class="lgnav">{btn(up, "up")}{btn(down, "down")}</div>'
 
 

@@ -52,6 +52,7 @@ LEAGUES = [
               "#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),"
               "#f7fbff"),
      "line": "rgba(96,158,205,.52)", "accent": "#2e7fb8", "accent2": "#8fd8f5",
+     "top1edge": "#6cc5e8", "top1glow": "rgba(108,197,232,.34)", "top1glow2": "rgba(70,165,215,.24)",
      "pagebg": ("radial-gradient(900px 420px at 50% -8%,rgba(150,215,255,.30) 0%,rgba(150,215,255,0) 60%),"
                 "linear-gradient(180deg,#e9f3fb 0%,#f7fbff 45%,#edf6fd 100%) fixed"),
      "entry": "前月の獲得ポイントが300万pt以上のライバー",
@@ -193,7 +194,7 @@ def event(lg, n_rows):
         ],
         "links": [{"label": "⚡ TikTok LIVE 公式イベントはこちら",
                    "url": "https://dcl-event.github.io/dcl-tiktok-event-calendar/"}],
-        "theme": {
+        "theme": {k: v for k, v in {
             "logo": f"assets/{key}_logo.png",
             "favicon": "assets/dcl_league_favicon.png",   # 余白を落とした正方形（タブで潰れないように）
             "brandlogo": "assets/dcl_logo.png",
@@ -201,7 +202,10 @@ def event(lg, n_rows):
             "pagebg": lg["pagebg"],
             "logoheight": "clamp(76px,20vw,104px)",   # 4リーグでエンブレムの大きさを揃える
             "accent": lg["accent"], "accent2": lg["accent2"],
-        },
+            # 1位カードの縁（DCL1だけダイヤ色。他リーグは未指定＝従来どおり）
+            "top1edge": lg.get("top1edge"), "top1glow": lg.get("top1glow"),
+            "top1glow2": lg.get("top1glow2"),
+        }.items() if v is not None},
     }
 
 

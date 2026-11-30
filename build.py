@@ -217,6 +217,13 @@ def page_shell(title, body, theme):
             f"box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 9px rgba(20,25,40,.10)}}\n"
             f".lgnav a:hover{{filter:brightness(1.04);border-color:{theme['heroink']}}}\n"
             f".chip{{background:rgba(20,25,40,.06);color:{theme['heroink']}}}\n")
+    if theme.get("top1edge"):
+        # 1位カードの縁だけリーグ固有の色にする（DCL1＝ダイヤ色）。
+        # 背景の金色とメダルはデザイン仕様どおり残し、縁と外側の光だけ差し替える。
+        e = theme["top1edge"]
+        light_css += (f"ul.rank.dcl li.g1{{border-color:{e};"
+                      f"box-shadow:0 0 0 1px {theme.get('top1glow', 'rgba(110,200,235,.30)')},"
+                      f"0 4px 16px {theme.get('top1glow2', 'rgba(80,170,215,.22)')}}}\n")
     if theme.get("logoheight"):
         # ロゴ素材はリーグごとに横幅が違う（De1は星3つぶん広い）。幅を揃えると
         # エンブレムの大きさが変わってしまうので、高さを揃える。

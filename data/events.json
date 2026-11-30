@@ -858,7 +858,10 @@
         "pagebg": "radial-gradient(900px 420px at 50% -8%,rgba(150,215,255,.30) 0%,rgba(150,215,255,0) 60%),linear-gradient(180deg,#e9f3fb 0%,#f7fbff 45%,#edf6fd 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#2e7fb8",
-        "accent2": "#8fd8f5"
+        "accent2": "#8fd8f5",
+        "top1edge": "#6cc5e8",
+        "top1glow": "rgba(108,197,232,.34)",
+        "top1glow2": "rgba(70,165,215,.24)"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",

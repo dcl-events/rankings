@@ -1,12 +1,14 @@
 {
-  "_comment": "De LEAGUE（12月〜）のデザイン試作用。公開しない。本番は data/events.json",
+  "_comment": "DCL LEAGUE（12月〜）のデザイン試作用。公開しない。本番は data/events.json",
   "events": [
     {
-      "id": "tiktok-202612-de1",
+      "id": "tiktok-202612-dcl1",
       "platform": "TikTok LIVE",
       "source": "csv",
-      "data_file": "../design/draft/de1.csv",
-      "title": "⭐️De1⭐️\n🎁12月ランキング",
+      "data_file": "../design/draft/dcl1.csv",
+      "title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
+      "hero_sub": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
+      "card_title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -28,7 +30,17 @@
       "top_n": 500,
       "list_all_members": true,
       "icons": true,
-      "skin": "de",
+      "skin": "dcl",
+      "leaguenav": {
+        "down": {
+          "label": "DCL2",
+          "url": "tiktok-202612-dcl2.html",
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl2_wordmark.png",
+          "bg": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
+          "line": "rgba(168,132,42,.34)"
+        }
+      },
       "order": 10,
       "rules": [
         {
@@ -63,24 +75,29 @@
         }
       ],
       "theme": {
-        "logo": "assets/de1_logo.png",
-        "favicon": "assets/de_emblem_white.png",
+        "logo": "assets/dcl1_logo.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
-        "hero": "linear-gradient(135deg,#f9fcff 0%,#dcecfa 38%,#f1f8fd 62%,#c2dcf0 100%)",
+        "hero": "radial-gradient(62% 72% at 84% 6%,rgba(110,228,255,.42) 0%,rgba(110,228,255,0) 60%),radial-gradient(52% 62% at 99% 54%,rgba(188,150,255,.34) 0%,rgba(188,150,255,0) 62%),radial-gradient(48% 58% at 64% 96%,rgba(255,168,220,.30) 0%,rgba(255,168,220,0) 62%),conic-gradient(from 208deg at 80% 10%,#ffffff 0deg,#d7e8f8 36deg,#ffffff 74deg,#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),#f7fbff",
         "heroink": "#22242a",
-        "heroline": "rgba(63,127,179,.30)",
-        "pagebg": "#edf4fb",
+        "heroline": "rgba(96,158,205,.52)",
+        "pagebg": "radial-gradient(1200px 520px at 50% -10%,rgba(126,203,255,.46) 0%,rgba(126,203,255,0) 62%),linear-gradient(180deg,#d9e8f8 0%,#f6fbff 40%,#dfedfa 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
-        "accent": "#3f7fb3",
-        "accent2": "#8fc3e6"
+        "accent": "#2e7fb8",
+        "accent2": "#8fd8f5",
+        "top1edge": "#6cc5e8",
+        "top1glow": "rgba(108,197,232,.34)",
+        "top1glow2": "rgba(70,165,215,.24)"
       }
     },
     {
-      "id": "tiktok-202612-de2",
+      "id": "tiktok-202612-dcl2",
       "platform": "TikTok LIVE",
       "source": "csv",
-      "data_file": "../design/draft/de2.csv",
-      "title": "⭐️De2⭐️\n🎁12月ランキング",
+      "data_file": "../design/draft/dcl2.csv",
+      "title": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
+      "hero_sub": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
+      "card_title": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -102,7 +119,25 @@
       "top_n": 500,
       "list_all_members": true,
       "icons": true,
-      "skin": "de",
+      "skin": "dcl",
+      "leaguenav": {
+        "up": {
+          "label": "DCL1",
+          "url": "tiktok-202612-dcl1.html",
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl1_wordmark.png",
+          "bg": "radial-gradient(62% 72% at 84% 6%,rgba(110,228,255,.42) 0%,rgba(110,228,255,0) 60%),radial-gradient(52% 62% at 99% 54%,rgba(188,150,255,.34) 0%,rgba(188,150,255,0) 62%),radial-gradient(48% 58% at 64% 96%,rgba(255,168,220,.30) 0%,rgba(255,168,220,0) 62%),conic-gradient(from 208deg at 80% 10%,#ffffff 0deg,#d7e8f8 36deg,#ffffff 74deg,#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),#f7fbff",
+          "line": "rgba(96,158,205,.52)"
+        },
+        "down": {
+          "label": "DCL3",
+          "url": "tiktok-202612-dcl3.html",
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl3_wordmark.png",
+          "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
+          "line": "rgba(107,118,132,.30)"
+        }
+      },
       "order": 20,
       "rules": [
         {
@@ -115,7 +150,7 @@
         {
           "h": "昇格ルール",
           "items": [
-            "当月300万pt到達で De1 へ昇格（その時点で De1 のランキングに移り、ポイントは引き継ぎ）"
+            "当月300万pt到達で DCL1 へ昇格（その時点で DCL1 のランキングに移り、ポイントは引き継ぎ）"
           ]
         },
         {
@@ -137,24 +172,26 @@
         }
       ],
       "theme": {
-        "logo": "assets/de2_logo.png",
-        "favicon": "assets/de_emblem_white.png",
+        "logo": "assets/dcl2_logo.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
         "hero": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(168,132,42,.34)",
-        "pagebg": "#fbf5e8",
+        "pagebg": "radial-gradient(1200px 520px at 50% -10%,rgba(226,172,70,.50) 0%,rgba(226,172,70,0) 62%),linear-gradient(180deg,#f1e0ba 0%,#fdf7e8 40%,#efdcb2 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#b08426",
         "accent2": "#f0cf7a"
       }
     },
     {
-      "id": "tiktok-202612-de3",
+      "id": "tiktok-202612-dcl3",
       "platform": "TikTok LIVE",
       "source": "csv",
-      "data_file": "../design/draft/de3.csv",
-      "title": "⭐️De3⭐️\n🎁12月ランキング",
+      "data_file": "../design/draft/dcl3.csv",
+      "title": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
+      "hero_sub": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
+      "card_title": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -176,7 +213,25 @@
       "top_n": 500,
       "list_all_members": true,
       "icons": true,
-      "skin": "de",
+      "skin": "dcl",
+      "leaguenav": {
+        "up": {
+          "label": "DCL2",
+          "url": "tiktok-202612-dcl2.html",
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl2_wordmark.png",
+          "bg": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
+          "line": "rgba(168,132,42,.34)"
+        },
+        "down": {
+          "label": "DCL4",
+          "url": "tiktok-202612-dcl4.html",
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl4_wordmark.png",
+          "bg": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
+          "line": "rgba(20,25,40,.12)"
+        }
+      },
       "order": 30,
       "rules": [
         {
@@ -189,7 +244,7 @@
         {
           "h": "昇格ルール",
           "items": [
-            "当月80万pt到達で De2 へ昇格（その時点で De2 のランキングに移り、ポイントは引き継ぎ）"
+            "当月80万pt到達で DCL2 へ昇格（その時点で DCL2 のランキングに移り、ポイントは引き継ぎ）"
           ]
         },
         {
@@ -211,24 +266,26 @@
         }
       ],
       "theme": {
-        "logo": "assets/de3_logo.png",
-        "favicon": "assets/de_emblem_white.png",
+        "logo": "assets/dcl3_logo.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
         "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(107,118,132,.30)",
-        "pagebg": "#f1f3f6",
+        "pagebg": "radial-gradient(1200px 520px at 50% -10%,rgba(124,144,170,.38) 0%,rgba(124,144,170,0) 62%),linear-gradient(180deg,#e0e6ee 0%,#f8fafc 40%,#e3e9f0 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#6b7684",
         "accent2": "#b9c3cd"
       }
     },
     {
-      "id": "tiktok-202612-de4",
+      "id": "tiktok-202612-dcl4",
       "platform": "TikTok LIVE",
       "source": "csv",
-      "data_file": "../design/draft/de4.csv",
-      "title": "⭐️De4⭐️\n🎁12月ランキング",
+      "data_file": "../design/draft/dcl4.csv",
+      "title": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
+      "hero_sub": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
+      "card_title": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -250,20 +307,30 @@
       "top_n": 500,
       "list_all_members": true,
       "icons": true,
-      "skin": "de",
+      "skin": "dcl",
+      "leaguenav": {
+        "up": {
+          "label": "DCL3",
+          "url": "tiktok-202612-dcl3.html",
+          "icon": "assets/dcl_league_favicon.png",
+          "img": "assets/dcl3_wordmark.png",
+          "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
+          "line": "rgba(107,118,132,.30)"
+        }
+      },
       "order": 40,
       "rules": [
         {
           "h": "参加ルール",
           "items": [
-            "前月の獲得ポイントが20万pt未満のライバー（デビュー直後は全員 De4 スタート）",
+            "前月の獲得ポイントが20万pt未満のライバー（デビュー直後は全員 DCL4 スタート）",
             "当月1ダイヤ以上で掲載（4リーグ共通）"
           ]
         },
         {
           "h": "昇格ルール",
           "items": [
-            "当月20万pt到達で De3 へ昇格（昇格は1段ずつ。80万ptに届いても De3 を経由します）"
+            "当月20万pt到達で DCL3 へ昇格（昇格は1段ずつ。80万ptに届いても DCL3 を経由します）"
           ]
         },
         {
@@ -285,13 +352,13 @@
         }
       ],
       "theme": {
-        "logo": "assets/de4_logo.png",
-        "favicon": "assets/de_emblem_white.png",
+        "logo": "assets/dcl4_logo.png",
+        "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
         "hero": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(20,25,40,.12)",
-        "pagebg": "#f5f6f8",
+        "pagebg": "linear-gradient(180deg,#e8ebee 0%,#fbfcfd 42%,#e9eced 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#7b8694",
         "accent2": "#c9ced6"

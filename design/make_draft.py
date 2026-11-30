@@ -53,26 +53,28 @@ LEAGUES = [
               "#f7fbff"),
      "line": "rgba(96,158,205,.52)", "accent": "#2e7fb8", "accent2": "#8fd8f5",
      "top1edge": "#6cc5e8", "top1glow": "rgba(108,197,232,.34)", "top1glow2": "rgba(70,165,215,.24)",
-     "pagebg": ("radial-gradient(900px 420px at 50% -8%,rgba(150,215,255,.30) 0%,rgba(150,215,255,0) 60%),"
-                "linear-gradient(180deg,#e9f3fb 0%,#f7fbff 45%,#edf6fd 100%) fixed"),
+     "pagebg": ("radial-gradient(1200px 520px at 50% -10%,rgba(126,203,255,.46) 0%,rgba(126,203,255,0) 62%),"
+                "linear-gradient(180deg,#d9e8f8 0%,#f6fbff 40%,#dfedfa 100%) fixed"),
      "entry": "前月の獲得ポイントが300万pt以上のライバー",
      "clear": "最上位リーグなのでクリア（卒業）はありません。300万pt以上の方は居続けます"},
     {"n": 2, "min": 800000, "max": 3000000, "up": "DCL1",
      "hero": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
      "line": "rgba(168,132,42,.34)", "accent": "#b08426", "accent2": "#f0cf7a",
-     "pagebg": "#fbf5e8",
+     "pagebg": ("radial-gradient(1200px 520px at 50% -10%,rgba(226,172,70,.50) 0%,rgba(226,172,70,0) 62%),"
+                "linear-gradient(180deg,#f1e0ba 0%,#fdf7e8 40%,#efdcb2 100%) fixed"),
      "entry": "前月の獲得ポイントが80万〜300万ptのライバー",
      "clear": "当月300万pt到達で DCL1 へ昇格（その時点で DCL1 のランキングに移り、ポイントは引き継ぎ）"},
     {"n": 3, "min": 200000, "max": 800000, "up": "DCL2",
      "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
      "line": "rgba(107,118,132,.30)", "accent": "#6b7684", "accent2": "#b9c3cd",
-     "pagebg": "#f1f3f6",
+     "pagebg": ("radial-gradient(1200px 520px at 50% -10%,rgba(124,144,170,.38) 0%,rgba(124,144,170,0) 62%),"
+                "linear-gradient(180deg,#e0e6ee 0%,#f8fafc 40%,#e3e9f0 100%) fixed"),
      "entry": "前月の獲得ポイントが20万〜80万ptのライバー",
      "clear": "当月80万pt到達で DCL2 へ昇格（その時点で DCL2 のランキングに移り、ポイントは引き継ぎ）"},
     {"n": 4, "min": 0, "max": 200000, "up": "DCL3",
      "hero": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
      "line": "rgba(20,25,40,.12)", "accent": "#7b8characters", "accent2": "#c9ced6",
-     "pagebg": "#f5f6f8",
+     "pagebg": "linear-gradient(180deg,#e8ebee 0%,#fbfcfd 42%,#e9eced 100%) fixed",
      "entry": "前月の獲得ポイントが20万pt未満のライバー（デビュー直後は全員 DCL4 スタート）",
      "clear": "当月20万pt到達で DCL3 へ昇格（昇格は1段ずつ。80万ptに届いても DCL3 を経由します）"},
 ]
@@ -229,13 +231,13 @@ def main():
     for lg in LEAGUES:
         mem = [r for r in rows
                if r["point"] >= lg["min"] and (lg["max"] is None or r["point"] < lg["max"])]
-        with open(os.path.join(DRAFT, f'de{lg["n"]}.csv'), "w", encoding="utf-8", newline="") as f:
+        with open(os.path.join(DRAFT, f'dcl{lg["n"]}.csv'), "w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
             w.writerow(CSV_COLS)
             for r in mem:
                 w.writerow([r[c] for c in CSV_COLS])
         events.append(event(lg, len(mem)))
-        print(f'  下書き: de{lg["n"]}.csv  De{lg["n"]} {len(mem)}名')
+        print(f'  下書き: dcl{lg["n"]}.csv  DCL{lg["n"]} {len(mem)}名')
     cfg = {"_comment": "DCL LEAGUE（12月〜）のデザイン試作用。公開しない。本番は data/events.json",
            "events": events}
     cfg_path = os.path.join(DESIGN, "events-de-draft.json")

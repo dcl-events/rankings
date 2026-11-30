@@ -855,7 +855,7 @@
         "hero": "radial-gradient(62% 72% at 84% 6%,rgba(110,228,255,.42) 0%,rgba(110,228,255,0) 60%),radial-gradient(52% 62% at 99% 54%,rgba(188,150,255,.34) 0%,rgba(188,150,255,0) 62%),radial-gradient(48% 58% at 64% 96%,rgba(255,168,220,.30) 0%,rgba(255,168,220,0) 62%),conic-gradient(from 208deg at 80% 10%,#ffffff 0deg,#d7e8f8 36deg,#ffffff 74deg,#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),#f7fbff",
         "heroink": "#22242a",
         "heroline": "rgba(96,158,205,.52)",
-        "pagebg": "radial-gradient(900px 420px at 50% -8%,rgba(150,215,255,.30) 0%,rgba(150,215,255,0) 60%),linear-gradient(180deg,#e9f3fb 0%,#f7fbff 45%,#edf6fd 100%) fixed",
+        "pagebg": "radial-gradient(1200px 520px at 50% -10%,rgba(126,203,255,.46) 0%,rgba(126,203,255,0) 62%),linear-gradient(180deg,#d9e8f8 0%,#f6fbff 40%,#dfedfa 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#2e7fb8",
         "accent2": "#8fd8f5",
@@ -945,7 +945,7 @@
         "hero": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(168,132,42,.34)",
-        "pagebg": "#fbf5e8",
+        "pagebg": "radial-gradient(1200px 520px at 50% -10%,rgba(226,172,70,.50) 0%,rgba(226,172,70,0) 62%),linear-gradient(180deg,#f1e0ba 0%,#fdf7e8 40%,#efdcb2 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#b08426",
         "accent2": "#f0cf7a"
@@ -1040,7 +1040,7 @@
         "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(107,118,132,.30)",
-        "pagebg": "#f1f3f6",
+        "pagebg": "radial-gradient(1200px 520px at 50% -10%,rgba(124,144,170,.38) 0%,rgba(124,144,170,0) 62%),linear-gradient(180deg,#e0e6ee 0%,#f8fafc 40%,#e3e9f0 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#6b7684",
         "accent2": "#b9c3cd"
@@ -1135,7 +1135,7 @@
         "hero": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(20,25,40,.12)",
-        "pagebg": "#f5f6f8",
+        "pagebg": "linear-gradient(180deg,#e8ebee 0%,#fbfcfd 42%,#e9eced 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#7b8694",
         "accent2": "#c9ced6"

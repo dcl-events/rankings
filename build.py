@@ -329,6 +329,8 @@ ul.rank.de li .bnsrow .bbat{{background:#e8f1ff;color:#2a5590}}
 ul.rank.de li .bnsrow .bheart{{background:#ffeaf2;color:#b23466}}
 /* 白基調ではTikTokロゴ（白レイヤー入り）が飛ぶので、黒い角丸ボタンに乗せる */
 ul.rank.de li .ttcorner{{background:#15161a;border-color:#15161a}}
+/* バトルDM可：アクセント色の文字だと白基調で読めないので、TikTokボタンと同じ黒地＋白文字に */
+ul.rank.de li .bdm{{background:#15161a;border-color:#15161a;color:#fff}}
 ul.rank.de li .ttcorner:hover{{background:#2d3038}}
 /* 長い名前が右上のTikTokボタンに潜らないように＋1行で止めて高さを揃える */
 ul.rank.de li .nm{{padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

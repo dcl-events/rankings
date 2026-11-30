@@ -22,3 +22,8 @@ __pycache__/
 tools/*.log
 tools/.beginner.lock
 .slack_user_token
+
+# De LEAGUE デザイン試作（ローカル専用・公開しない）
+design/preview/
+design/_src/
+design/draft/

@@ -85,6 +85,11 @@ def rows_from_csv(ev_cfg):
     bonus_field = ev_cfg.get("bonus_field")  # 任意: 継続ボーナス(pt)。>0 の人にだけバッジを出す
     fanpct_field = ev_cfg.get("fanpct_field")      # 任意: ファンクラブボーナス率(%)
     fanbonus_field = ev_cfg.get("fanbonus_field")  # 任意: ファンクラブボーナス(pt)
+    # De LEAGUE（12月〜）で足した指標。既存イベントは未指定＝これまでどおり出ない。
+    matches_field = ev_cfg.get("matches_field")    # 任意: LIVE Match数（回）
+    battle_field = ev_cfg.get("battle_field")      # 任意: バトル回数ボーナス(pt)
+    heartbonus_field = ev_cfg.get("heartbonus_field")  # 任意: 新規ハートミーボーナス(pt)
+    # ※ 既存RISE3設定の heart_field は使わない（有効化すると本番の表示が変わるため）
     with open(path, encoding="utf-8") as f:
         raw = [r for r in csv.DictReader(f)]
     rows = []
@@ -105,7 +110,9 @@ def rows_from_csv(ev_cfg):
         if bonus_field:
             try: row["bonus"] = int(float(r.get(bonus_field) or 0))
             except ValueError: row["bonus"] = 0
-        for key, fld in (("fanpct", fanpct_field), ("fanbonus", fanbonus_field)):
+        for key, fld in (("fanpct", fanpct_field), ("fanbonus", fanbonus_field),
+                         ("matches", matches_field), ("battle", battle_field),
+                         ("heartbonus", heartbonus_field)):
             if fld:
                 try: row[key] = int(float(r.get(fld) or 0))
                 except ValueError: row[key] = 0
@@ -189,6 +196,21 @@ def page_shell(title, body, theme):
             ov += f"details.rules,ul.rank li,.linkbox a,.note{{border-color:{l2}}}\n"
         if ov:
             dark_css += "\n/* per-event dark palette */\n" + ov
+    # 白基調ページ用の上書き（De LEAGUE）。theme に無ければ従来の見た目のまま。
+    #   pagebg  … 本文の背景（既定はクリーム＋暖色グロー）
+    #   heroink … ヒーローの文字色（既定は白文字。白／シルバー／ゴールド地では濃色にする）
+    light_css = ""
+    if theme.get("pagebg"):
+        light_css += f"body{{background:{theme['pagebg']}}}\n"
+    if theme.get("heroink"):
+        hl = theme.get("heroline", "rgba(20,25,40,.10)")
+        light_css += (
+            f"header.hero{{color:{theme['heroink']};border:1px solid {hl};"
+            f"box-shadow:0 8px 22px rgba(20,25,40,.08)}}\n"
+            f"header.hero::after{{background:rgba(255,255,255,.55)}}\n"
+            f".chip{{background:rgba(20,25,40,.06);color:{theme['heroink']}}}\n")
+    if light_css:
+        dark_css += "\n/* light palette（De LEAGUE など白基調） */\n" + light_css
     brandlogo = theme.get("brandlogo") or ("assets/dcl_logo_dark.png" if dark else "assets/dcl_logo.png")
     return f"""<!doctype html>
 <html lang="ja"><head>
@@ -293,6 +315,17 @@ li .tm{{margin-top:3px;font-size:12px;font-weight:500;color:var(--muted);
 li .tm span{{white-space:nowrap}}
 li .tm .bns{{color:var(--brand-orange);font-weight:700}}
 li .tm .stmp{{color:#e0338c;font-weight:700}}
+li .tm .bbat{{color:#2a5590;font-weight:700}}
+li .tm .bheart{{color:#b23466;font-weight:700}}
+/* De LEAGUE（skin:"de"）だけバッジを淡色のピルにする＝デザイン仕様書 §4 */
+ul.rank.de li .tm b{{padding:1.5px 9px;border-radius:999px;font-size:11.5px;line-height:1.9}}
+ul.rank.de li .tm .bns{{background:#fff1e2;color:#9a5a16}}
+ul.rank.de li .tm .bbat{{background:#e8f1ff;color:#2a5590}}
+ul.rank.de li .tm .bheart{{background:#ffeaf2;color:#b23466}}
+/* 白基調ではTikTokロゴ（白レイヤー入り）が飛ぶので、黒い角丸ボタンに乗せる */
+ul.rank.de li .ttcorner{{background:#15161a;border-color:#15161a}}
+ul.rank.de li .ttcorner:hover{{background:#2d3038}}
+ul.rank.de li .nm{{padding-right:36px}}   /* 長い名前が右上のTikTokボタンに潜らないように */
 li .gradcorner{{position:absolute;top:14px;right:16px;color:#fff;
   background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;
   padding:2px 10px;font-size:11px;font-weight:800;white-space:nowrap;
@@ -355,6 +388,11 @@ li.g3 .av{{border-color:var(--bronze)}}
   .gradbox li .av{{width:34px;height:34px;margin-left:0}}
   ul.rank.icons li{{gap:8px}}
   ul.rank.icons li .num{{min-width:29px}}
+  /* De LEAGUE：バッジが増えたぶん横が足りなくなるので、スマホではポイントを次の行に送る */
+  ul.rank.de li{{flex-wrap:wrap}}
+  ul.rank.de li .scwrap,ul.rank.de li .sc{{width:100%;text-align:right}}
+  ul.rank.de li .sc{{margin-top:3px}}
+  ul.rank.de li .tm b{{font-size:11px}}
 }}
 
 /* 🎓 クリア枠（graduate_showcase:true のとき）＝用語は「クリア」に統一 */
@@ -491,9 +529,18 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
     if fn and fn.strip() not in ("0", ""):
         flabel = ev_cfg.get("fans_label", "💛 アクティブファン")
         parts.append(f"{html.escape(flabel)} {html.escape(fn)}人")
-    # ファンクラブボーナス(fanpct/fanbonus)は人数表記があれば足りるのでカードには出さない
+    mt = r.get("matches") or 0
+    if mt: parts.append(f"⚔️ LIVE Match {mt:,}回")
+    # バッジは「獲得したものだけ」を出す。表示順はデザイン仕様書 §4 のとおり。
     bn = r.get("bonus") or 0
     if bn: parts.append(f'<b class="bns">🔥 継続ボーナス +{bn:,}pt</b>')
+    bt = r.get("battle") or 0
+    if bt: parts.append(f'<b class="bbat">⚔️ バトル回数ボーナス +{bt:,}pt</b>')
+    ht = r.get("heartbonus") or 0
+    if ht: parts.append(f'<b class="bheart">💖 新規ハートミーボーナス +{ht:,}pt</b>')
+    fp = r.get("fanpct") or 0
+    if fp and ev_cfg.get("show_fanpct"):
+        parts.append(f'<b class="bheart">💖 継続ハートミーボーナス +{fp}%</b>')
     st = r.get("stamp") or 0
     if st: parts.append(f'<b class="stmp">🎯 スタンプ +{st:,}pt</b>')
     gd = r.get("grad")
@@ -797,7 +844,7 @@ def build_event(ev_cfg, report):
 {rules_html(ev_cfg)}
 {graduates_html(grads, ev_cfg)}
 {'<div class="ranklead">▼ 現在のランキング</div>' if grads else ''}
-<ul class="rank{' icons' if ev_cfg.get('icons') else ''}">{items}</ul>
+<ul class="rank{' icons' if ev_cfg.get('icons') else ''}{' de' if ev_cfg.get('skin') == 'de' else ''}">{items}</ul>
 {links_html(ev_cfg)}"""
     (DOCS / f"{ev_cfg['id']}.html").write_text(
         page_shell(meta["title"], body, theme), encoding="utf-8")
@@ -839,8 +886,22 @@ def build_index(cards_meta):
 
 
 def main():
-    DOCS.mkdir(exist_ok=True)
-    cfg = json.loads((DATA / "events.json").read_text(encoding="utf-8"))
+    # 既定は従来どおり（docs/ に data/events.json の全イベント）。
+    # --events/--out/--only は「公開せずローカルで試作を見る」ためのもの。
+    global DOCS
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--events", default=str(DATA / "events.json"), help="設定ファイル（既定 data/events.json）")
+    ap.add_argument("--out", default=str(DOCS), help="出力先（既定 docs/）")
+    ap.add_argument("--only", default="", help="idにこの文字列を含むイベントだけ生成する")
+    a = ap.parse_args()
+    DOCS = Path(a.out)
+    DOCS.mkdir(parents=True, exist_ok=True)
+    cfg = json.loads(Path(a.events).read_text(encoding="utf-8"))
+    if a.only:
+        cfg["events"] = [e for e in cfg["events"] if a.only in e.get("id", "")]
+        if not cfg["events"]:
+            raise SystemExit(f"❌ --only {a.only} に合うイベントが無い")
     report = load_pococha_report()
     cards_meta = []
     for ev_cfg in cfg["events"]:
@@ -857,7 +918,7 @@ def main():
         print(f"  生成: {ev_cfg['id']}.html  [{ev_cfg['platform']}] {meta['title']} ({ev_cfg.get('display','value')})")
     build_index(cards_meta)
     print(f"  生成: index.html  (イベント {len(cards_meta)} 件)")
-    print("完了 → docs/ を GitHub Pages で公開できます")
+    print(f"完了 → {DOCS}")
 
 
 if __name__ == "__main__":

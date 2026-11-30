@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>🏆DCL LEAGUE　DCL3🏆12月ランキング🎁</title>
+<link rel="icon" href="assets/dcl_league_emblem_white.png">
+<link rel="apple-touch-icon" href="assets/dcl_league_emblem_white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent:#6b7684; --accent2:#b9c3cd; --hero:linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%);
+  --brand-orange:#eb5000; --brand-yellow:#facd00; --brand-pink:#f177c4;
+  --ink:#333; --muted:#9a8f86; --cream:#fff9ef; --line:#f0e7dd; --cardbg:#fff;
+  --gold:#f6b400; --silver:#b9b3ac; --bronze:#d08a4e;
+}
+*{box-sizing:border-box}
+body{margin:0;
+  font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
+  background:
+    radial-gradient(1200px 380px at 12% -8%, #ffe9c9 0%, rgba(255,233,201,0) 60%),
+    radial-gradient(1000px 360px at 100% 4%, #ffe0ed 0%, rgba(255,224,237,0) 55%),
+    #fffdf8;
+  color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:22px 16px 72px}
+
+/* ブランドヘッダー（ロゴ） */
+.brandbar{display:flex;justify-content:center;margin:8px 0 20px}
+.brandbar img{height:34px;width:auto}
+
+/* ヒーロー */
+header.hero{position:relative;overflow:hidden;color:#fff;border-radius:22px;
+  padding:26px 24px;margin-bottom:22px;
+  background:var(--hero);
+  box-shadow:0 14px 30px rgba(0,0,0,.20)}
+header.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;
+  border-radius:50%;background:rgba(255,255,255,.16)}
+/* トップ専用：紙吹雪風のお祭りあしらい */
+.index-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+  background:
+    radial-gradient(circle at 70% 18%, #fff 0 5px, transparent 6px),
+    radial-gradient(circle at 88% 34%, #ffe45e 0 6px, transparent 7px),
+    radial-gradient(circle at 78% 58%, rgba(255,255,255,.85) 0 4px, transparent 5px),
+    radial-gradient(circle at 94% 72%, #fff 0 4px, transparent 5px),
+    radial-gradient(circle at 66% 82%, #ffd0ec 0 5px, transparent 6px),
+    radial-gradient(circle at 86% 88%, rgba(255,255,255,.8) 0 3px, transparent 4px),
+    radial-gradient(circle at 96% 50%, rgba(255,255,255,.7) 0 3px, transparent 4px)}
+.index-hero h1{text-shadow:0 2px 10px rgba(0,0,0,.16)}
+header.hero .pf{position:relative;font-family:'Jost',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;opacity:.95}
+header.hero h1{position:relative;margin:8px 0 10px;font-size:26px;line-height:1.28;
+  font-weight:800;letter-spacing:.01em}
+header.hero .meta{position:relative;font-size:13px;opacity:.95;font-weight:500}
+header.hero .herologo{position:relative;display:block;width:min(100%,340px);height:auto;
+  margin:12px 0 8px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+header.hero .herosub{position:relative;font-size:19px;font-weight:800;margin:0 0 8px}
+.chip{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+  padding:3px 12px;font-size:12px;font-weight:700;margin-bottom:4px}
+
+.updated{font-size:12px;color:var(--muted);text-align:right;margin:-6px 2px 16px}
+
+/* 折りたたみルール */
+details.rules{background:#fff;border:1px solid var(--line);border-radius:16px;
+  margin-bottom:16px;overflow:hidden;box-shadow:0 4px 14px rgba(120,80,20,.05)}
+details.rules>summary{list-style:none;cursor:pointer;padding:14px 16px;
+  font-weight:800;font-size:14px;color:var(--accent);user-select:none}
+details.rules>summary::-webkit-details-marker{display:none}
+details.rules>summary::after{content:"▼";float:right;font-size:10px;opacity:.6;
+  transition:transform .2s}
+details.rules[open]>summary::after{transform:rotate(180deg)}
+.rbody{padding:0 16px 12px}
+.rsec{margin-top:12px}
+.rsec .rh{font-weight:800;font-size:13px;margin-bottom:5px;
+  padding-left:9px;border-left:3px solid var(--accent)}
+.rsec ul{margin:0;padding-left:1.15em}
+.rsec li{font-size:13px;line-height:1.75;color:var(--ink);word-break:break-word}
+
+/* ランキング */
+ul.rank{list-style:none;margin:0;padding:0}
+ul.rank li{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;
+  padding:26px 16px 16px;min-height:111px;margin-bottom:10px;border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(120,80,20,.05)}
+li .num{font-family:'Jost',sans-serif;font-size:20px;font-weight:700;min-width:46px;
+  text-align:center;color:var(--accent);line-height:1.05}
+li .num .m{font-size:20px}
+li.top{border-color:transparent}
+li.g1{background:linear-gradient(100deg,#fff6d8,#fff)}
+li.g2{background:linear-gradient(100deg,#f3f1ee,#fff)}
+li.g3{background:linear-gradient(100deg,#fbe8d6,#fff)}
+li.g1 .num{color:var(--gold)} li.g2 .num{color:var(--silver)} li.g3 .num{color:var(--bronze)}
+li.top .num{font-size:22px}
+li .body{flex:1;min-width:0}
+li .nm{font-weight:700;font-size:16px;word-break:break-word}
+li .gap{margin-top:4px;font-size:12px;font-weight:600;color:var(--brand-orange);
+  font-family:'Noto Sans JP',sans-serif}
+li .tm{margin-top:3px;font-size:12px;font-weight:500;color:var(--muted);
+  font-family:'Noto Sans JP',sans-serif;
+  display:flex;flex-wrap:wrap;gap:1px 10px}
+li .tm span{white-space:nowrap}
+li .tm .bns,li .bnsrow .bns{color:var(--brand-orange);font-weight:700}
+li .tm .stmp{color:#e0338c;font-weight:700}
+li .tm .bbat,li .bnsrow .bbat{color:#2a5590;font-weight:700}
+li .tm .bheart,li .bnsrow .bheart{color:#b23466;font-weight:700}
+/* DCL LEAGUE（skin:"dcl"）だけバッジを淡色のピルにする＝デザイン仕様書 §4 */
+ul.rank.dcl li .bnsrow b{padding:1.5px 8px;border-radius:999px;font-size:11px;line-height:2;
+  white-space:nowrap}
+ul.rank.dcl li .bnsrow .bns{background:#fff1e2;color:#9a5a16}
+ul.rank.dcl li .bnsrow .bbat{background:#e8f1ff;color:#2a5590}
+ul.rank.dcl li .bnsrow .bheart{background:#ffeaf2;color:#b23466}
+/* 白基調ではTikTokロゴ（白レイヤー入り）が飛ぶので、黒い角丸ボタンに乗せる */
+ul.rank.dcl li .ttcorner{background:#15161a;border-color:#15161a}
+/* バトルDM可：アクセント色の文字だと白基調で読めないので、TikTokボタンと同じ黒地＋白文字に */
+ul.rank.dcl li .bdm{background:#15161a;border-color:#15161a;color:#fff}
+ul.rank.dcl li .ttcorner:hover{background:#2d3038}
+/* 長い名前が右上のTikTokボタンに潜らないように＋1行で止めて高さを揃える */
+ul.rank.dcl li .nm{padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 1〜3位：白基調だと淡い背景では効かないので、金/銀/銅の縁・数字・メダルで見せる */
+ul.rank.dcl li.top{border-width:2px;box-shadow:0 3px 12px rgba(20,25,40,.07)}
+ul.rank.dcl li.g1{background:linear-gradient(100deg,#fff3cd 0%,#fffdf6 52%,#fff 100%);border-color:#e0b64f}
+ul.rank.dcl li.g2{background:linear-gradient(100deg,#eceff4 0%,#fafbfd 52%,#fff 100%);border-color:#b2bbc6}
+ul.rank.dcl li.g3{background:linear-gradient(100deg,#fbe3cc 0%,#fef7f0 52%,#fff 100%);border-color:#d59a63}
+ul.rank.dcl li.g1 .num{color:#b8891f}
+ul.rank.dcl li.g2 .num{color:#78828e}
+ul.rank.dcl li.g3 .num{color:#a86530}
+ul.rank.dcl li.top .num{font-size:26px}
+ul.rank.dcl li.top .num .m{font-size:25px}
+/* 実績は2列×2段で固定、バッジはその下の段。段の高さを決めてカードの縦幅を揃える */
+ul.rank.dcl li .tm.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;min-height:37px}
+ul.rank.dcl li .tm.stats span{line-height:18px}
+ul.rank.dcl li .bnsrow{font-family:'Noto Sans JP',sans-serif;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px 6px;margin-top:6px;min-height:54px;align-content:start;justify-items:start}
+.topnote{margin:-6px 0 14px;padding:10px 13px;border-radius:10px;font-size:12.5px;
+  line-height:1.8;background:#fff6e0;border:1px solid #f0d9a8;color:#7a5a16}
+li .gradcorner{position:absolute;top:14px;right:16px;color:#fff;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;
+  padding:2px 10px;font-size:11px;font-weight:800;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.30)}
+li .bar{height:7px;border-radius:4px;margin-top:7px;
+  background:linear-gradient(90deg,var(--brand-orange),var(--brand-yellow))}
+li .sc{font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums;font-weight:700;
+  font-size:18px;white-space:nowrap;color:var(--ink)}
+li .unit{font-family:'Noto Sans JP',sans-serif;font-size:11px;color:var(--muted);
+  margin-left:3px;font-weight:500}
+/* 右上角のまとまり（バトルDMバッジ ＋ 🎓達成/昇格バッジ ＋ TikTokリンク） */
+li .cnr{position:absolute;top:11px;right:12px;display:flex;align-items:center;gap:6px;z-index:3}
+li .cnr .ttcorner,li .cnr .gradcorner{position:static;top:auto;right:auto}
+li .cnr{flex-wrap:wrap;justify-content:flex-end;max-width:74%}
+/* 広い画面：バッジは右上角（TikTokロゴの左）。名前は最上段で1行目だけ回り込む */
+li .nm .nmspace{float:right;height:1px}
+li.cnr1 .nm .nmspace{width:108px}
+li.cnr2 .nm .nmspace{width:196px}
+li .scwrap{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+li .bdm.narrow-only,li .gradcorner.narrow-only{display:none}
+@media (max-width:560px){
+  /* スマホ：名前は全幅（変な位置で改行しない）。バッジはTikTokロゴの下＝ポイントの上に置く */
+  li .nm .nmspace{display:none}
+  li .bdm.wide-only,li .gradcorner.wide-only{display:none}
+  li .bdm.narrow-only{display:inline-flex;font-size:12px;height:28px;padding:0 10px}
+  li .gradcorner.narrow-only{display:inline-flex;position:static;font-size:11px;padding:5px 8px}
+  li .scwrap{margin-right:-4px}   /* バッジの右端をTikTokロゴの右端に合わせる */
+  .gradbox li .scwrap{padding-top:30px}   /* 昇格枠：バッジがTikTokロゴの下に来るように */
+  ul.rank li{padding:14px 16px;min-height:0}   /* スマホはバッジがptの上に積まれるので余白は元のまま */
+}
+li .bdm{display:inline-flex;align-items:center;justify-content:center;
+  height:28px;padding:0 11px;box-sizing:border-box;
+  font-size:12.5px;font-weight:800;line-height:1;white-space:nowrap;
+  border-radius:9px;color:var(--accent);
+  background:#1b1b20;border:1px solid var(--accent)}
+
+/* TikTokプロフィールリンク（右上角／名前の右インライン） */
+li .ttcorner{position:absolute;top:11px;right:12px;display:inline-flex;align-items:center;
+  justify-content:center;width:28px;height:28px;border-radius:9px;background:rgba(0,0,0,.05);
+  border:1px solid rgba(0,0,0,.10);text-decoration:none;z-index:3;transition:transform .12s ease}
+li .ttcorner:hover{transform:translateY(-1px)}
+li .ttcorner svg{width:16px;height:16px;display:block}
+li .ttinline{display:inline-flex;vertical-align:-4px;align-items:center;justify-content:center;
+  width:23px;height:23px;border-radius:7px;margin-left:7px;background:rgba(0,0,0,.05);
+  border:1px solid rgba(0,0,0,.10);text-decoration:none}
+li .ttinline svg{width:14px;height:14px;display:block}
+
+/* ライバーのアイコン（events.json の icons:true のイベントだけ。画像は docs/assets/avatars/<ユーザー名>.webp） */
+li .av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid var(--line);margin-left:-6px;background:rgba(127,127,140,.14)}
+li .avph{display:flex;align-items:center;justify-content:center;font-family:'Jost',sans-serif;
+  font-weight:700;font-size:20px;color:var(--muted);text-transform:uppercase}
+li.g1 .av{border-color:var(--gold)}
+li.g2 .av{border-color:var(--silver)}
+li.g3 .av{border-color:var(--bronze)}
+.gradbox li .av{width:46px;height:46px;margin-left:0}
+@media (max-width:560px){
+  li .av{width:34px;height:34px;margin-left:-11px}
+  li .avph{font-size:14px}
+  .gradbox li .av{width:34px;height:34px;margin-left:0}
+  ul.rank.icons li{gap:8px}
+  ul.rank.icons li .num{min-width:29px}
+  /* DCL LEAGUE：バッジが増えたぶん横が足りなくなるので、スマホではポイントを次の行に送る */
+  ul.rank.dcl li{flex-wrap:wrap}
+  ul.rank.dcl li .scwrap,ul.rank.dcl li .sc{width:100%;text-align:right}
+  ul.rank.dcl li .sc{margin-top:3px}
+  ul.rank.dcl li .scwrap{display:flex;flex-direction:row;align-items:center;
+    justify-content:flex-end;gap:8px}
+  ul.rank.dcl li .scwrap .sc{width:auto;margin-top:0}
+  ul.rank.dcl li .bnsrow b{font-size:10.5px}
+  ul.rank.dcl li .nm{padding-right:34px}
+  ul.rank.dcl li .tm.stats{grid-template-columns:1fr;min-height:75px}
+  /* DCL LEAGUEはポイントを下段に送って横に余裕があるので、アイコンを大きくする
+     （デザイン仕様書のスマホ目安 約60px。RISEは34pxだった） */
+  ul.rank.dcl li .av{width:64px;height:64px;margin-left:-2px}
+  ul.rank.dcl li .avph{font-size:25px}
+  ul.rank.dcl li{gap:10px}
+  /* スマホはバッジ名を省いてアイコン＋ptだけにし、2列に収めて高さを揃える */
+  ul.rank.dcl li .bnsrow b .bl{display:none}
+  ul.rank.dcl li .bnsrow{gap:3px 5px;min-height:54px}
+}
+
+/* 🎓 クリア枠（graduate_showcase:true のとき）＝用語は「クリア」に統一 */
+.gradbox{margin:0 0 16px;border-radius:20px;padding:2px;
+  background:linear-gradient(120deg,var(--accent),var(--accent2) 52%,var(--accent));
+  box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.gradbox .inner{background:var(--cardbg);border-radius:18px;padding:14px 16px 12px}
+.gradbox .ghead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+  font-weight:800;font-size:15px;margin-bottom:10px}
+.gradbox .ghead .gsub{font-size:11.5px;font-weight:700;color:#fff;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;padding:2px 10px}
+.gradbox ul{list-style:none;margin:0;padding:0}
+.gradbox li{position:relative;display:flex;align-items:center;gap:12px;
+  min-height:116px;padding:18px 2px 16px;border-top:1px dashed var(--line)}
+/* TikTokは行の右上角（ランキングのカードと同じ位置）。ptはその下に来る */
+.gradbox li .cnr{top:10px;right:2px}
+.gradbox li:first-child{border-top:none}
+.gradbox .gmedal{font-size:20px;min-width:30px;text-align:center}
+.gradbox .gbody{flex:1;min-width:0}
+.gradbox .gnm{font-weight:700;font-size:15px;word-break:break-word}
+.gradbox .gmeta{margin-top:2px;font-size:11.5px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:1px 10px}
+.gradbox .gmeta span{white-space:nowrap}
+.gradbox .gmeta .gday{color:var(--accent);font-weight:700}
+.gradbox .gsc{font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums;
+  font-weight:700;font-size:16px;white-space:nowrap}
+.gradbox .gnote{margin-top:9px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.ranklead{font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 8px}
+
+/* ランキング下部のリンク */
+.linkbox{margin:18px 0 4px}
+.linkbox a{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 18px;
+  text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;
+  box-shadow:0 4px 14px rgba(120,80,20,.05);transition:transform .15s ease,box-shadow .15s ease}
+.linkbox a:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.14)}
+.linkbox a::after{content:"›";color:var(--accent);font-size:20px;line-height:1}
+
+/* イベント一覧カード */
+.card-list a{text-decoration:none;color:inherit}
+.card{position:relative;display:block;background:#fff;border-radius:18px;padding:18px 20px 18px 22px;
+  margin-bottom:14px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(120,80,20,.06);
+  transition:transform .15s ease, box-shadow .15s ease;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+  background:linear-gradient(180deg,var(--c),var(--c2))}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.card .pf{display:inline-block;font-family:'Jost',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.06em;color:#fff;background:var(--c);border-radius:999px;padding:3px 11px}
+.card h2{margin:9px 0 5px;font-size:19px;font-weight:800}
+.card .meta{font-size:13px;color:var(--muted);font-weight:500}
+.card .arrow{position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  color:var(--c);font-size:20px}
+
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:44px;
+  font-family:'Jost',sans-serif;letter-spacing:.04em}
+
+/* light palette（DCL LEAGUE など白基調） */
+body{background:#f1f3f6}
+header.hero{color:#22242a;border:1px solid rgba(107,118,132,.30);box-shadow:0 8px 22px rgba(20,25,40,.08)}
+header.hero{box-shadow:none}
+header.hero::after{display:none}
+header.hero .herologo{filter:none}
+.chip{background:rgba(20,25,40,.06);color:#22242a}
+header.hero .herologo{height:clamp(76px,20vw,104px);width:auto;max-width:100%}
+
+
+/* 320〜360pxの狭い端末：バッジ2列が収まらないので一回り小さくする（DCL LEAGUEのみ・375pxは56pxのまま） */
+@media (max-width:365px){
+  ul.rank.dcl li .av{width:54px;height:54px}
+  ul.rank.dcl li .bnsrow b{font-size:9.5px;padding:1.5px 6px}
+  ul.rank.dcl li .bnsrow{gap:3px 4px}
+}
+</style></head><body><div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tt" viewBox="0 0 48 48"><path fill="#25F4EE" transform="translate(-1.6,1.4)" d="M30 6h5c.4 4.9 3.4 8.8 8 9.6v5c-3-.1-5.8-1-8.2-2.6V30a11.5 11.5 0 1 1-11.5-11.5c.6 0 1.2 0 1.7.1v5.2a6.4 6.4 0 1 0 4.5 6.2V6z"/><path fill="#FE2C55" d="M30 6h5c.4 4.9 3.4 8.8 8 9.6v5c-3-.1-5.8-1-8.2-2.6V30a11.5 11.5 0 1 1-11.5-11.5c.6 0 1.2 0 1.7.1v5.2a6.4 6.4 0 1 0 4.5 6.2V6z"/><path fill="#fff" opacity=".9" d="M30 6h5c.4 4.9 3.4 8.8 8 9.6v5c-3-.1-5.8-1-8.2-2.6V30a11.5 11.5 0 1 1-11.5-11.5c.6 0 1.2 0 1.7.1v5.2a6.4 6.4 0 1 0 4.5 6.2V6z"/></symbol></svg>
+<div class="brandbar"><img src="assets/dcl_logo.png" alt="DeNA Creator Links"></div>
+<header class="hero">
+  <div class="chip">TikTok LIVE</div>
+  <img class="herologo" src="assets/dcl3_logo.png" alt="🏆DCL LEAGUE　DCL3🏆12月ランキング🎁"><div class="herosub">🏆DCL LEAGUE　DCL3🏆12月ランキング🎁</div>
+  <div class="meta">2026-12-01 〜 2026-12-31　／ 参加 37 名</div>
+</header>
+<div class="updated">最終更新: 2026-11-30 18:02 JST</div>
+<div class="topnote">※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。</div>
+<details class="rules"><summary>📖 ランキングのルール</summary><div class="rbody"><div class="rsec"><div class="rh">参加ルール</div><ul><li>前月の獲得ポイントが20万〜80万ptのライバー</li><li>当月1ダイヤ以上で掲載（4リーグ共通）</li></ul></div><div class="rsec"><div class="rh">昇格ルール</div><ul><li>当月80万pt到達で DCL2 へ昇格（その時点で DCL2 のランキングに移り、ポイントは引き継ぎ）</li></ul></div><div class="rsec"><div class="rh">ポイントルール</div><ul><li>通常ダイヤポイント：ダイヤ数 × 10pt</li><li>バトルダイヤポイント：ダイヤ数 × 5pt（通常ポイントに上乗せ）</li><li>バトル回数ポイント：1回 4,000pt（上限50回＝最大200,000pt）</li><li>新規ハートミーポイント：当月に新しく付いたハートミー（新規ファン）1人 4,000pt（上限50人＝最大200,000pt）</li><li>継続ボーナス：有効LIVE日数18日以上 かつ LIVE時間70時間以上で 50,000pt（月間・1回）</li><li>継続ハートミーボーナス：アクティブファン10人ごとに合計ポイント+1%（上限+20%）</li></ul></div></div></details>
+
+
+<ul class="rank icons dcl"><li class="top g1 cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@yyyz654" target="_blank" rel="noopener nofollow" aria-label="yyyz654 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num"><span class="m">🥇</span><br>1</div><img class="av" src="assets/avatars/yyyz654.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">いーちゃん🤍🧸</div><div class="tm stats"><span>⏱ 配信 34h19m</span><span>📅 有効LIVE 11日</span><span>💖 アクティブファン 105人</span><span>⚔️ LIVE Match 19回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+76,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+10%</b></div></div><div class="sc">744,073<span class="unit">🎁point</span></div></li><li class="top g2 cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@1031_mi" target="_blank" rel="noopener nofollow" aria-label="1031_mi のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num"><span class="m">🥈</span><br>2</div><img class="av" src="assets/avatars/1031_mi.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">みはな🌸</div><div class="tm stats"><span>⏱ 配信 25h26m</span><span>📅 有効LIVE 11日</span><span>💖 アクティブファン 59人</span><span>⚔️ LIVE Match 77回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+200,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+5%</b></div></div><div class="sc">737,063<span class="unit">🎁point</span></div></li><li class="top g3 cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@tokiiro_n" target="_blank" rel="noopener nofollow" aria-label="tokiiro_n のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num"><span class="m">🥉</span><br>3</div><img class="av" src="assets/avatars/tokiiro_n.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">めり🪽🪽</div><div class="tm stats"><span>⏱ 配信 39h12m</span><span>📅 有効LIVE 18日</span><span>💖 アクティブファン 32人</span><span>⚔️ LIVE Match 44回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+176,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+3%</b></div></div><div class="sc">709,824<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@rinrin...13" target="_blank" rel="noopener nofollow" aria-label="rinrin...13 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">4</div><img class="av" src="assets/avatars/rinrin...13.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">りん💖</div><div class="tm stats"><span>⏱ 配信 45h5m</span><span>📅 有効LIVE 13日</span><span>💖 アクティブファン 12人</span><span>⚔️ LIVE Match 60回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+200,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+180,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+1%</b></div></div><div class="sc">692,238<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@bansandayo_" target="_blank" rel="noopener nofollow" aria-label="bansandayo_ のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">5</div><img class="av" src="assets/avatars/bansandayo_.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ばんさん🐻🪻</div><div class="tm stats"><span>⏱ 配信 23h14m</span><span>📅 有効LIVE 9日</span><span>💖 アクティブファン 86人</span><span>⚔️ LIVE Match 25回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+100,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+8%</b></div></div><div class="sc">677,986<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@mayu_everydaysmile" target="_blank" rel="noopener nofollow" aria-label="mayu_everydaysmile のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">6</div><img class="av" src="assets/avatars/mayu_everydaysmile.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">まゆ🍀癒し部屋🍀</div><div class="tm stats"><span>⏱ 配信 31h15m</span><span>📅 有効LIVE 13日</span><span>💖 アクティブファン 61人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+108,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+6%</b></div></div><div class="sc">603,638<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@somu03150" target="_blank" rel="noopener nofollow" aria-label="somu03150 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">7</div><img class="av" src="assets/avatars/somu03150.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ソムくんฅ^•ω•^ฅ</div><div class="tm stats"><span>⏱ 配信 60h41m</span><span>📅 有効LIVE 23日</span><span>💖 アクティブファン 45人</span><span>⚔️ LIVE Match 111回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+200,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+4%</b></div></div><div class="sc">576,971<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@tutinoto.osawa06" target="_blank" rel="noopener nofollow" aria-label="tutinoto.osawa06 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">8</div><img class="av" src="assets/avatars/tutinoto.osawa06.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">11/30🎂祭🎉伝説のツチノトちゃん🧡💫</div><div class="tm stats"><span>⏱ 配信 45h41m</span><span>📅 有効LIVE 23日</span><span>💖 アクティブファン 41人</span><span>⚔️ LIVE Match 9回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+36,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+4%</b></div></div><div class="sc">541,647<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@mao127269" target="_blank" rel="noopener nofollow" aria-label="mao127269 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">9</div><img class="av" src="assets/avatars/mao127269.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">🍎MAO🍎</div><div class="tm stats"><span>⏱ 配信 104h0m</span><span>📅 有効LIVE 28日</span><span>💖 アクティブファン 25人</span><span>⚔️ LIVE Match 1回</span></div><div class="bnsrow"><b class="bns">🔥 <span class="bl">継続ボーナス </span>+50,000pt</b><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+4,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">504,991<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@namaniku_onna" target="_blank" rel="noopener nofollow" aria-label="namaniku_onna のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">10</div><img class="av" src="assets/avatars/namaniku_onna.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">生肉女</div><div class="tm stats"><span>⏱ 配信 46h12m</span><span>📅 有効LIVE 16日</span><span>💖 アクティブファン 117人</span><span>⚔️ LIVE Match 29回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+116,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+11%</b></div></div><div class="sc">489,404<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@chanri_live" target="_blank" rel="noopener nofollow" aria-label="chanri_live のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">11</div><img class="av" src="assets/avatars/chanri_live.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ちゃんり🍭💄</div><div class="tm stats"><span>⏱ 配信 30h0m</span><span>📅 有効LIVE 10日</span><span>💖 アクティブファン 22人</span><span>⚔️ LIVE Match 31回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+124,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+4,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">469,200<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@miya_080222" target="_blank" rel="noopener nofollow" aria-label="miya_080222 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">12</div><img class="av" src="assets/avatars/miya_080222.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">みや🫠(ℛ⃛NATSUℛ⃛)</div><div class="tm stats"><span>⏱ 配信 42h44m</span><span>📅 有効LIVE 12日</span><span>💖 アクティブファン 42人</span><span>⚔️ LIVE Match 21回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+84,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+4%</b></div></div><div class="sc">460,850<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@satouydqfki" target="_blank" rel="noopener nofollow" aria-label="satouydqfki のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">13</div><img class="av" src="assets/avatars/satouydqfki.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">まる🎙️🍑</div><div class="tm stats"><span>⏱ 配信 5h58m</span><span>📅 有効LIVE 2日</span><span>💖 アクティブファン 407人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+20%</b></div></div><div class="sc">387,036<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@kanoseiga" target="_blank" rel="noopener nofollow" aria-label="kanoseiga のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">14</div><img class="av" src="assets/avatars/kanoseiga.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">神王セイガ 👑MAM:吠L</div><div class="tm stats"><span>⏱ 配信 102h37m</span><span>📅 有効LIVE 27日</span><span>💖 アクティブファン 54人</span></div><div class="bnsrow"><b class="bns">🔥 <span class="bl">継続ボーナス </span>+50,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+120,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+5%</b></div></div><div class="sc">386,956<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@pyonkas2" target="_blank" rel="noopener nofollow" aria-label="pyonkas2 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">15</div><img class="av" src="assets/avatars/pyonkas2.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ぴょんか</div><div class="tm stats"><span>⏱ 配信 55h11m</span><span>📅 有効LIVE 25日</span><span>💖 アクティブファン 25人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+68,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">375,533<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@mao80364" target="_blank" rel="noopener nofollow" aria-label="mao80364 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">16</div><img class="av" src="assets/avatars/mao80364.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">mao🌸</div><div class="tm stats"><span>⏱ 配信 36h41m</span><span>📅 有効LIVE 16日</span><span>💖 アクティブファン 19人</span><span>⚔️ LIVE Match 17回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+68,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+136,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+1%</b></div></div><div class="sc">363,226<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@osushi370" target="_blank" rel="noopener nofollow" aria-label="osushi370 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">17</div><img class="av" src="assets/avatars/osushi370.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">12月21日🎂🎉おすしまる🔴</div><div class="tm stats"><span>⏱ 配信 33h10m</span><span>📅 有効LIVE 13日</span><span>💖 アクティブファン 15人</span><span>⚔️ LIVE Match 16回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+64,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+80,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+1%</b></div></div><div class="sc">343,309<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@puq30" target="_blank" rel="noopener nofollow" aria-label="puq30 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">18</div><img class="av" src="assets/avatars/puq30.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">🌻ひまわり🌻</div><div class="tm stats"><span>⏱ 配信 49h26m</span><span>📅 有効LIVE 20日</span><span>💖 アクティブファン 24人</span><span>⚔️ LIVE Match 18回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+72,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+168,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">332,305<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@asuuuuka_0719" target="_blank" rel="noopener nofollow" aria-label="asuuuuka_0719 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">19</div><img class="av" src="assets/avatars/asuuuuka_0719.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">☾⋆ 𝓐𝓢𝓤𝓚𝓐 ♡ 아스카🦌🎀🖤</div><div class="tm stats"><span>⏱ 配信 24h6m</span><span>📅 有効LIVE 12日</span><span>💖 アクティブファン 26人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+148,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">331,122<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@rion_cozy" target="_blank" rel="noopener nofollow" aria-label="rion_cozy のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">20</div><img class="av" src="assets/avatars/rion_cozy.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">りおん🧸</div><div class="tm stats"><span>⏱ 配信 51h49m</span><span>📅 有効LIVE 23日</span><span>💖 アクティブファン 22人</span><span>⚔️ LIVE Match 29回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+116,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+104,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">314,027<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@mashumaro_ume" target="_blank" rel="noopener nofollow" aria-label="mashumaro_ume のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">21</div><img class="av" src="assets/avatars/mashumaro_ume.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ましゅまろ　うめ</div><div class="tm stats"><span>⏱ 配信 24h46m</span><span>📅 有効LIVE 9日</span><span>💖 アクティブファン 32人</span><span>⚔️ LIVE Match 19回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+76,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+120,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+3%</b></div></div><div class="sc">312,769<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@pinon1020" target="_blank" rel="noopener nofollow" aria-label="pinon1020 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">22</div><img class="av" src="assets/avatars/pinon1020.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ぴのん🍨🌈ᵕ̈*</div><div class="tm stats"><span>⏱ 配信 11h11m</span><span>📅 有効LIVE 7日</span><span>💖 アクティブファン 33人</span><span>⚔️ LIVE Match 20回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+80,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+76,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+3%</b></div></div><div class="sc">312,059<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@puyo.sanaclarus" target="_blank" rel="noopener nofollow" aria-label="puyo.sanaclarus のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">23</div><img class="av" src="assets/avatars/puyo.sanaclarus.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">*ぷよ</div><div class="tm stats"><span>⏱ 配信 55h7m</span><span>📅 有効LIVE 13日</span><span>💖 アクティブファン 12人</span><span>⚔️ LIVE Match 39回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+156,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+32,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+1%</b></div></div><div class="sc">307,590<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@pengyosu" target="_blank" rel="noopener nofollow" aria-label="pengyosu のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">24</div><img class="av" src="assets/avatars/pengyosu.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ぺんぎょす🐧</div><div class="tm stats"><span>⏱ 配信 46h29m</span><span>📅 有効LIVE 18日</span><span>💖 アクティブファン 19人</span><span>⚔️ LIVE Match 24回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+96,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+44,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+1%</b></div></div><div class="sc">301,848<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@osato_77" target="_blank" rel="noopener nofollow" aria-label="osato_77 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">25</div><img class="av" src="assets/avatars/osato_77.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">おさとう。</div><div class="tm stats"><span>⏱ 配信 39h45m</span><span>📅 有効LIVE 24日</span><span>💖 アクティブファン 25人</span><span>⚔️ LIVE Match 1回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+4,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+184,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">294,678<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@ugt1112" target="_blank" rel="noopener nofollow" aria-label="ugt1112 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">26</div><img class="av" src="assets/avatars/ugt1112.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">雨月</div><div class="tm stats"><span>⏱ 配信 11h29m</span><span>📅 有効LIVE 5日</span><span>💖 アクティブファン 51人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+5%</b></div></div><div class="sc">292,687<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@sarin_3111" target="_blank" rel="noopener nofollow" aria-label="sarin_3111 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">27</div><img class="av" src="assets/avatars/sarin_3111.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">さりん 🫧🤍</div><div class="tm stats"><span>⏱ 配信 25h10m</span><span>📅 有効LIVE 10日</span><span>💖 アクティブファン 70人</span><span>⚔️ LIVE Match 9回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+36,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+200,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+7%</b></div></div><div class="sc">291,355<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@neiro_musics" target="_blank" rel="noopener nofollow" aria-label="neiro_musics のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">28</div><img class="av" src="assets/avatars/neiro_musics.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">🦎🖤音色🎼</div><div class="tm stats"><span>⏱ 配信 36h54m</span><span>📅 有効LIVE 17日</span><span>💖 アクティブファン 11人</span><span>⚔️ LIVE Match 25回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+100,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+40,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+1%</b></div></div><div class="sc">282,274<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@miteinomirai" target="_blank" rel="noopener nofollow" aria-label="miteinomirai のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">29</div><img class="av" src="assets/avatars/miteinomirai.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">全肯定みっちゃん.ᐟ.ᐟ</div><div class="tm stats"><span>⏱ 配信 95h19m</span><span>📅 有効LIVE 24日</span><span>💖 アクティブファン 52人</span></div><div class="bnsrow"><b class="bns">🔥 <span class="bl">継続ボーナス </span>+50,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+88,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+5%</b></div></div><div class="sc">272,653<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@yuukuma_media" target="_blank" rel="noopener nofollow" aria-label="yuukuma_media のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">30</div><img class="av" src="assets/avatars/yuukuma_media.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">安眠くん♛︎💤</div><div class="tm stats"><span>⏱ 配信 45h30m</span><span>📅 有効LIVE 16日</span><span>💖 アクティブファン 26人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+144,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">267,882<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@shiorhythm_honey" target="_blank" rel="noopener nofollow" aria-label="shiorhythm_honey のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">31</div><img class="av" src="assets/avatars/shiorhythm_honey.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">しおり(*´○`)o¶♪🎤🍯</div><div class="tm stats"><span>⏱ 配信 17h46m</span><span>📅 有効LIVE 8日</span><span>💖 アクティブファン 39人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+84,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+3%</b></div></div><div class="sc">262,979<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@alice20370" target="_blank" rel="noopener nofollow" aria-label="alice20370 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">32</div><img class="av" src="assets/avatars/alice20370.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">有栖川アリス</div><div class="tm stats"><span>⏱ 配信 88h55m</span><span>📅 有効LIVE 21日</span><span>💖 アクティブファン 25人</span></div><div class="bnsrow"><b class="bns">🔥 <span class="bl">継続ボーナス </span>+50,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+132,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">254,887<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@pitipitipitti06" target="_blank" rel="noopener nofollow" aria-label="pitipitipitti06 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">33</div><img class="av" src="assets/avatars/pitipitipitti06.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ぴちぴち</div><div class="tm stats"><span>⏱ 配信 25h36m</span><span>📅 有効LIVE 10日</span><span>💖 アクティブファン 22人</span><span>⚔️ LIVE Match 20回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+80,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+140,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">243,514<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@rei1926sama" target="_blank" rel="noopener nofollow" aria-label="rei1926sama のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">34</div><img class="av" src="assets/avatars/rei1926sama.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">REI1926</div><div class="tm stats"><span>⏱ 配信 15h34m</span><span>📅 有効LIVE 10日</span><span>💖 アクティブファン 26人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+80,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+2%</b></div></div><div class="sc">233,937<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@sizuyayuu_" target="_blank" rel="noopener nofollow" aria-label="sizuyayuu_ のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">35</div><img class="av" src="assets/avatars/sizuyayuu_.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">静谷　悠</div><div class="tm stats"><span>⏱ 配信 55h35m</span><span>📅 有効LIVE 17日</span><span>💖 アクティブファン 33人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+92,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+3%</b></div></div><div class="sc">221,450<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@user4182534382528" target="_blank" rel="noopener nofollow" aria-label="user4182534382528 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">36</div><img class="av" src="assets/avatars/user4182534382528.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">はる🍀</div><div class="tm stats"><span>⏱ 配信 12h16m</span><span>📅 有効LIVE 7日</span><span>💖 アクティブファン 52人</span></div><div class="bnsrow"><b class="bheart">💖 <span class="bl">新規ハートミー </span>+144,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+5%</b></div></div><div class="sc">211,827<span class="unit">🎁point</span></div></li><li class=" cnr0"><div class="cnr"><a class="ttcorner" href="https://www.tiktok.com/@bonjiridayo.2525" target="_blank" rel="noopener nofollow" aria-label="bonjiridayo.2525 のTikTok"><svg><use href="#tt"/></svg></a></div><div class="num">37</div><img class="av" src="assets/avatars/bonjiridayo.2525.webp" alt="" loading="lazy" decoding="async"><div class="body"><div class="nm">ぼんじり🐥❤</div><div class="tm stats"><span>⏱ 配信 7h48m</span><span>📅 有効LIVE 5日</span><span>💖 アクティブファン 80人</span><span>⚔️ LIVE Match 10回</span></div><div class="bnsrow"><b class="bbat">⚔️ <span class="bl">バトル回数 </span>+40,000pt</b><b class="bheart">💖 <span class="bl">新規ハートミー </span>+24,000pt</b><b class="bheart">💖 <span class="bl">継続ハートミー </span>+8%</b></div></div><div class="sc">200,037<span class="unit">🎁point</span></div></li></ul>
+<div class="linkbox"><a href="https://dcl-event.github.io/dcl-tiktok-event-calendar/" target="_blank" rel="noopener"><span>⚡ TikTok LIVE 公式イベントはこちら</span></a></div>
+<footer>DeNA Creator Links — Event Rankings</footer>
+</div></body></html>

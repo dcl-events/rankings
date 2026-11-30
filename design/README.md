@@ -1,4 +1,4 @@
-# De LEAGUE（12月〜・旧RISE）デザイン試作
+# DCL LEAGUE（12月〜・旧RISE）デザイン試作
 
 **公開していません。** ここは「12月からの見た目」を手元で見るための場所で、
 本番の `docs/`・`data/events.json`・毎朝のルーティンには一切触りません。
@@ -9,12 +9,12 @@ python3 design/make_draft.py          # 下書きCSV＋設定を作って design
 python3 -m http.server 4175 --directory design/preview
 ```
 
-生成されるのは `tiktok-202612-de1.html` 〜 `-de4.html` と `index.html`。
+生成されるのは `tiktok-202612-dcl1.html` 〜 `-dcl4.html` と `index.html`。
 
 ## 方針（2026-11-30 ユーザー指示）
 
 - **ページの作りは今のRISEのまま**。`build.py` で生成する（別実装は作らない）。
-- 変えたのは **名称（De1〜De4）・ロゴ・配色（白基調）** と、
+- 変えたのは **名称（DCL1〜DCL4）・ロゴ・配色（白基調）** と、
   **デザイン仕様書で「足りない」とされた指標の追加**だけ。
 - 池さんのデザイン仕様書はRISEをもとに書かれているので、それに合わせて指標を足す。
 
@@ -26,7 +26,7 @@ python3 -m http.server 4175 --directory design/preview
 | `battle_field` | ⚔️ バトル回数ボーナス（pt）のバッジ |
 | `heartbonus_field` | 💖 新規ハートミーボーナス（pt）のバッジ |
 | `show_fanpct` | 💖 継続ハートミーボーナス（%）のバッジ |
-| `skin: "de"` | バッジを淡色のピルに／TikTokボタンを黒／スマホはポイントを次行へ |
+| `skin: "dcl"` | バッジを淡色のピルに／TikTokボタンを黒／スマホはポイントを次行へ |
 | `theme.pagebg` / `theme.heroink` / `theme.heroline` | 白基調ページ用（ヒーローを濃色文字に） |
 | `build.py --events / --out / --only` | 公開せずローカルに生成するため |
 
@@ -42,7 +42,7 @@ python3 -m http.server 4175 --directory design/preview
   継続ボーナス50,000／アクティブファン10人ごと+1%・上限+20%）
 - リーグ分けは **当月pt**（本番は前月pt）。境界は 20万／80万／300万pt
 - 参加条件は4リーグ共通で当月1ダイヤ以上
-- アイコンは `docs/assets/avatars/` ＋ 旧RISE卒業組（＝新De1層）を `design/_src/avatars/` に補完
+- アイコンは `docs/assets/avatars/` ＋ 旧RISE卒業組（＝新DCL1層）を `design/_src/avatars/` に補完
 
 `design/draft/`・`design/preview/`・`design/_src/` は `.gitignore` 済み（素材 `design/assets/` だけ追跡）。
 
@@ -54,5 +54,5 @@ python3 -m http.server 4175 --directory design/preview
 ## まだ決まっていないこと（仕様書に「未決」と書かれているもの）
 
 - 同点時の並び順、昇格者0人のときの表示
-- De1の除外リスト（指定された人をどのランキングにも載せない）の基準と運用シート
+- DCL1の除外リスト（指定された人をどのランキングにも載せない）の基準と運用シート
 - バッジに人数を併記するか（例「⚔️ バトル回数ボーナス 12回 +48,000pt」）

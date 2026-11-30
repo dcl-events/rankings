@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""De LEAGUE（12月〜・旧RISE）ランキングの **デザイン試作** をローカルに出す。
+"""DCL LEAGUE（12月〜・旧RISE）ランキングの **デザイン試作** をローカルに出す。
 
-  python3 design/make_draft.py      → design/preview/{index,tiktok-202612-de1..de4}.html
+  python3 design/make_draft.py      → design/preview/{index,tiktok-202612-dcl1..dcl4}.html
 
 ★公開しない。本番の docs/ ・ data/events.json ・毎朝のルーティンには触らない
   （design/preview と design/draft は .gitignore 済み）。
 
 やっていること:
   1. 最新の creator_data TSV から、12月式のポイントと各ボーナスを計算（★試算）
-  2. 当月ptで De1〜De4 に振り分け（★本番は前月pt。ここは見た目確認のための仮置き）
+  2. 当月ptで DCL1〜DCL4 に振り分け（★本番は前月pt。ここは見た目確認のための仮置き）
   3. 既存サイトと同じ形のCSV（name,point,livetime,days,fans,… ＋ matches/battle/heartbonus）を
      design/draft/ に書き、design/events-de-draft.json を作って build.py に流す
 
-つまり **ページの作りは今のRISEのまま**で、白基調のテーマと De LEAGUE のロゴ・名称、
+つまり **ページの作りは今のRISEのまま**で、白基調のテーマと DCL LEAGUE のロゴ・名称、
 それにデザイン仕様書で足りないと書かれた指標（⚔️ LIVE Match とボーナス3種）を足した状態。
 
 正本:
-  ポイント  Notion「12月からのDeリーグ仕様書（旧RISE）」423ba32c1d9c81ac975afe8a3ca9b193
-  デザイン  Notion「Deリーグ サイトデザイン仕様書（12月〜）」425ba32c1d9c8151bd2afda67c7542a0
+  ポイント  Notion「12月からのDCLリーグ仕様書（旧RISE）」423ba32c1d9c81ac975afe8a3ca9b193
+  デザイン  Notion「DCLリーグ サイトデザイン仕様書（12月〜）」425ba32c1d9c8151bd2afda67c7542a0
 """
 import csv
 import glob
@@ -48,24 +48,24 @@ LEAGUES = [
      "pagebg": "#edf4fb",
      "entry": "前月の獲得ポイントが300万pt以上のライバー",
      "clear": "最上位リーグなのでクリア（卒業）はありません。300万pt以上の方は居続けます"},
-    {"n": 2, "min": 800000, "max": 3000000, "up": "De1",
+    {"n": 2, "min": 800000, "max": 3000000, "up": "DCL1",
      "hero": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
      "line": "rgba(168,132,42,.34)", "accent": "#b08426", "accent2": "#f0cf7a",
      "pagebg": "#fbf5e8",
      "entry": "前月の獲得ポイントが80万〜300万ptのライバー",
-     "clear": "当月300万pt到達で De1 へ昇格（その時点で De1 のランキングに移り、ポイントは引き継ぎ）"},
-    {"n": 3, "min": 200000, "max": 800000, "up": "De2",
+     "clear": "当月300万pt到達で DCL1 へ昇格（その時点で DCL1 のランキングに移り、ポイントは引き継ぎ）"},
+    {"n": 3, "min": 200000, "max": 800000, "up": "DCL2",
      "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
      "line": "rgba(107,118,132,.30)", "accent": "#6b7684", "accent2": "#b9c3cd",
      "pagebg": "#f1f3f6",
      "entry": "前月の獲得ポイントが20万〜80万ptのライバー",
-     "clear": "当月80万pt到達で De2 へ昇格（その時点で De2 のランキングに移り、ポイントは引き継ぎ）"},
-    {"n": 4, "min": 0, "max": 200000, "up": "De3",
+     "clear": "当月80万pt到達で DCL2 へ昇格（その時点で DCL2 のランキングに移り、ポイントは引き継ぎ）"},
+    {"n": 4, "min": 0, "max": 200000, "up": "DCL3",
      "hero": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
      "line": "rgba(20,25,40,.12)", "accent": "#7b8characters", "accent2": "#c9ced6",
      "pagebg": "#f5f6f8",
-     "entry": "前月の獲得ポイントが20万pt未満のライバー（デビュー直後は全員 De4 スタート）",
-     "clear": "当月20万pt到達で De3 へ昇格（昇格は1段ずつ。80万ptに届いても De3 を経由します）"},
+     "entry": "前月の獲得ポイントが20万pt未満のライバー（デビュー直後は全員 DCL4 スタート）",
+     "clear": "当月20万pt到達で DCL3 へ昇格（昇格は1段ずつ。80万ptに届いても DCL3 を経由します）"},
 ]
 LEAGUES[3]["accent"] = "#7b8694"
 
@@ -138,15 +138,15 @@ def load_rows():
 
 
 def event(lg, n_rows):
-    key = f'de{lg["n"]}'
+    key = f'dcl{lg["n"]}'
     return {
         "id": f"tiktok-202612-{key}",
         "platform": "TikTok LIVE",
         "source": "csv",
         "data_file": f"../design/draft/{key}.csv",
-        "title": f'🏆De LEAGUE　De{lg["n"]}🏆12月ランキング🎁',
-        "hero_sub": f'🏆De LEAGUE　De{lg["n"]}🏆12月ランキング🎁',   # ロゴの下に出す見出し
-        "card_title": f'🏆De LEAGUE　De{lg["n"]}🏆12月ランキング🎁',  # 一覧（index）のカード
+        "title": f'🏆DCL LEAGUE　DCL{lg["n"]}🏆12月ランキング🎁',
+        "hero_sub": f'🏆DCL LEAGUE　DCL{lg["n"]}🏆12月ランキング🎁',   # ロゴの下に出す見出し
+        "card_title": f'🏆DCL LEAGUE　DCL{lg["n"]}🏆12月ランキング🎁',  # 一覧（index）のカード
         "period_start": "2026-12-01",
         "period_end": "2026-12-31",
         "score_field": "point", "score_label": "🎁point",
@@ -159,7 +159,7 @@ def event(lg, n_rows):
         "display": "value", "format": "int",
         "show_gap": False,          # 「あと◯ptで1人抜き」は書かない（デザイン仕様書 §6・確定）
         "top_n": 500, "list_all_members": True, "icons": True,
-        "skin": "de",
+        "skin": "dcl",
         "order": lg["n"] * 10,
         "rules": [
             {"h": "参加ルール", "items": [lg["entry"], "当月1ダイヤ以上で掲載（4リーグ共通）"]},
@@ -170,7 +170,7 @@ def event(lg, n_rows):
                    "url": "https://dcl-event.github.io/dcl-tiktok-event-calendar/"}],
         "theme": {
             "logo": f"assets/{key}_logo.png",
-            "favicon": "assets/de_emblem_white.png",
+            "favicon": "assets/dcl_league_emblem_white.png",
             "brandlogo": "assets/dcl_logo.png",
             "hero": lg["hero"], "heroink": "#22242a", "heroline": lg["line"],
             "pagebg": lg["pagebg"],
@@ -185,12 +185,12 @@ def main():
     for d in (DRAFT, OUT):
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
-    # アセット＝本番の docs/assets をそのまま＋De LEAGUE のロゴを上書き
+    # アセット＝本番の docs/assets をそのまま＋DCL LEAGUE のロゴを上書き
     shutil.copytree(os.path.join(ROOT, "docs", "assets"), os.path.join(OUT, "assets"))
     for f in os.listdir(os.path.join(DESIGN, "assets")):
         shutil.copy(os.path.join(DESIGN, "assets", f), os.path.join(OUT, "assets", f))
     # 本番のアイコンは「icons:true のイベントに載っている人」しか取っていないので、
-    # 旧RISE卒業組（＝新De1層）が抜ける。試作用に拾った分を上書きする。
+    # 旧RISE卒業組（＝新DCL1層）が抜ける。試作用に拾った分を上書きする。
     extra = os.path.join(DESIGN, "_src", "avatars")
     if os.path.isdir(extra):
         for f in os.listdir(extra):
@@ -207,14 +207,14 @@ def main():
                 w.writerow([r[c] for c in CSV_COLS])
         events.append(event(lg, len(mem)))
         print(f'  下書き: de{lg["n"]}.csv  De{lg["n"]} {len(mem)}名')
-    cfg = {"_comment": "De LEAGUE（12月〜）のデザイン試作用。公開しない。本番は data/events.json",
+    cfg = {"_comment": "DCL LEAGUE（12月〜）のデザイン試作用。公開しない。本番は data/events.json",
            "events": events}
     cfg_path = os.path.join(DESIGN, "events-de-draft.json")
     with open(cfg_path, "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2)
 
     subprocess.run([sys.executable, "build.py", "--events", cfg_path, "--out", OUT,
-                    "--only", "tiktok-202612-de"], cwd=ROOT, check=True)
+                    "--only", "tiktok-202612-dcl"], cwd=ROOT, check=True)
     print(f"→ design/preview/（TSV {tsv_name}・参加 {len(rows)}名／公開していません）")
 
 

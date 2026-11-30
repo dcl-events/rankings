@@ -85,7 +85,7 @@ def rows_from_csv(ev_cfg):
     bonus_field = ev_cfg.get("bonus_field")  # 任意: 継続ボーナス(pt)。>0 の人にだけバッジを出す
     fanpct_field = ev_cfg.get("fanpct_field")      # 任意: ファンクラブボーナス率(%)
     fanbonus_field = ev_cfg.get("fanbonus_field")  # 任意: ファンクラブボーナス(pt)
-    # De LEAGUE（12月〜）で足した指標。既存イベントは未指定＝これまでどおり出ない。
+    # DCL LEAGUE（12月〜）で足した指標。既存イベントは未指定＝これまでどおり出ない。
     matches_field = ev_cfg.get("matches_field")    # 任意: LIVE Match数（回）
     battle_field = ev_cfg.get("battle_field")      # 任意: バトル回数ボーナス(pt)
     heartbonus_field = ev_cfg.get("heartbonus_field")  # 任意: 新規ハートミーボーナス(pt)
@@ -196,7 +196,7 @@ def page_shell(title, body, theme):
             ov += f"details.rules,ul.rank li,.linkbox a,.note{{border-color:{l2}}}\n"
         if ov:
             dark_css += "\n/* per-event dark palette */\n" + ov
-    # 白基調ページ用の上書き（De LEAGUE）。theme に無ければ従来の見た目のまま。
+    # 白基調ページ用の上書き（DCL LEAGUE）。theme に無ければ従来の見た目のまま。
     #   pagebg  … 本文の背景（既定はクリーム＋暖色グロー）
     #   heroink … ヒーローの文字色（既定は白文字。白／シルバー／ゴールド地では濃色にする）
     light_css = ""
@@ -219,7 +219,7 @@ def page_shell(title, body, theme):
         light_css += (f"header.hero .herologo{{height:{theme['logoheight']};"
                       f"width:auto;max-width:100%}}\n")
     if light_css:
-        dark_css += "\n/* light palette（De LEAGUE など白基調） */\n" + light_css
+        dark_css += "\n/* light palette（DCL LEAGUE など白基調） */\n" + light_css
     brandlogo = theme.get("brandlogo") or ("assets/dcl_logo_dark.png" if dark else "assets/dcl_logo.png")
     return f"""<!doctype html>
 <html lang="ja"><head>
@@ -326,33 +326,33 @@ li .tm .bns,li .bnsrow .bns{{color:var(--brand-orange);font-weight:700}}
 li .tm .stmp{{color:#e0338c;font-weight:700}}
 li .tm .bbat,li .bnsrow .bbat{{color:#2a5590;font-weight:700}}
 li .tm .bheart,li .bnsrow .bheart{{color:#b23466;font-weight:700}}
-/* De LEAGUE（skin:"de"）だけバッジを淡色のピルにする＝デザイン仕様書 §4 */
-ul.rank.de li .bnsrow b{{padding:1.5px 8px;border-radius:999px;font-size:11px;line-height:2;
+/* DCL LEAGUE（skin:"dcl"）だけバッジを淡色のピルにする＝デザイン仕様書 §4 */
+ul.rank.dcl li .bnsrow b{{padding:1.5px 8px;border-radius:999px;font-size:11px;line-height:2;
   white-space:nowrap}}
-ul.rank.de li .bnsrow .bns{{background:#fff1e2;color:#9a5a16}}
-ul.rank.de li .bnsrow .bbat{{background:#e8f1ff;color:#2a5590}}
-ul.rank.de li .bnsrow .bheart{{background:#ffeaf2;color:#b23466}}
+ul.rank.dcl li .bnsrow .bns{{background:#fff1e2;color:#9a5a16}}
+ul.rank.dcl li .bnsrow .bbat{{background:#e8f1ff;color:#2a5590}}
+ul.rank.dcl li .bnsrow .bheart{{background:#ffeaf2;color:#b23466}}
 /* 白基調ではTikTokロゴ（白レイヤー入り）が飛ぶので、黒い角丸ボタンに乗せる */
-ul.rank.de li .ttcorner{{background:#15161a;border-color:#15161a}}
+ul.rank.dcl li .ttcorner{{background:#15161a;border-color:#15161a}}
 /* バトルDM可：アクセント色の文字だと白基調で読めないので、TikTokボタンと同じ黒地＋白文字に */
-ul.rank.de li .bdm{{background:#15161a;border-color:#15161a;color:#fff}}
-ul.rank.de li .ttcorner:hover{{background:#2d3038}}
+ul.rank.dcl li .bdm{{background:#15161a;border-color:#15161a;color:#fff}}
+ul.rank.dcl li .ttcorner:hover{{background:#2d3038}}
 /* 長い名前が右上のTikTokボタンに潜らないように＋1行で止めて高さを揃える */
-ul.rank.de li .nm{{padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+ul.rank.dcl li .nm{{padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* 1〜3位：白基調だと淡い背景では効かないので、金/銀/銅の縁・数字・メダルで見せる */
-ul.rank.de li.top{{border-width:2px;box-shadow:0 3px 12px rgba(20,25,40,.07)}}
-ul.rank.de li.g1{{background:linear-gradient(100deg,#fff3cd 0%,#fffdf6 52%,#fff 100%);border-color:#e0b64f}}
-ul.rank.de li.g2{{background:linear-gradient(100deg,#eceff4 0%,#fafbfd 52%,#fff 100%);border-color:#b2bbc6}}
-ul.rank.de li.g3{{background:linear-gradient(100deg,#fbe3cc 0%,#fef7f0 52%,#fff 100%);border-color:#d59a63}}
-ul.rank.de li.g1 .num{{color:#b8891f}}
-ul.rank.de li.g2 .num{{color:#78828e}}
-ul.rank.de li.g3 .num{{color:#a86530}}
-ul.rank.de li.top .num{{font-size:26px}}
-ul.rank.de li.top .num .m{{font-size:25px}}
+ul.rank.dcl li.top{{border-width:2px;box-shadow:0 3px 12px rgba(20,25,40,.07)}}
+ul.rank.dcl li.g1{{background:linear-gradient(100deg,#fff3cd 0%,#fffdf6 52%,#fff 100%);border-color:#e0b64f}}
+ul.rank.dcl li.g2{{background:linear-gradient(100deg,#eceff4 0%,#fafbfd 52%,#fff 100%);border-color:#b2bbc6}}
+ul.rank.dcl li.g3{{background:linear-gradient(100deg,#fbe3cc 0%,#fef7f0 52%,#fff 100%);border-color:#d59a63}}
+ul.rank.dcl li.g1 .num{{color:#b8891f}}
+ul.rank.dcl li.g2 .num{{color:#78828e}}
+ul.rank.dcl li.g3 .num{{color:#a86530}}
+ul.rank.dcl li.top .num{{font-size:26px}}
+ul.rank.dcl li.top .num .m{{font-size:25px}}
 /* 実績は2列×2段で固定、バッジはその下の段。段の高さを決めてカードの縦幅を揃える */
-ul.rank.de li .tm.stats{{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;min-height:37px}}
-ul.rank.de li .tm.stats span{{line-height:18px}}
-ul.rank.de li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
+ul.rank.dcl li .tm.stats{{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;min-height:37px}}
+ul.rank.dcl li .tm.stats span{{line-height:18px}}
+ul.rank.dcl li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:4px 6px;margin-top:6px;min-height:54px;align-content:start;justify-items:start}}
 .topnote{{margin:-6px 0 14px;padding:10px 13px;border-radius:10px;font-size:12.5px;
@@ -419,24 +419,24 @@ li.g3 .av{{border-color:var(--bronze)}}
   .gradbox li .av{{width:34px;height:34px;margin-left:0}}
   ul.rank.icons li{{gap:8px}}
   ul.rank.icons li .num{{min-width:29px}}
-  /* De LEAGUE：バッジが増えたぶん横が足りなくなるので、スマホではポイントを次の行に送る */
-  ul.rank.de li{{flex-wrap:wrap}}
-  ul.rank.de li .scwrap,ul.rank.de li .sc{{width:100%;text-align:right}}
-  ul.rank.de li .sc{{margin-top:3px}}
-  ul.rank.de li .scwrap{{display:flex;flex-direction:row;align-items:center;
+  /* DCL LEAGUE：バッジが増えたぶん横が足りなくなるので、スマホではポイントを次の行に送る */
+  ul.rank.dcl li{{flex-wrap:wrap}}
+  ul.rank.dcl li .scwrap,ul.rank.dcl li .sc{{width:100%;text-align:right}}
+  ul.rank.dcl li .sc{{margin-top:3px}}
+  ul.rank.dcl li .scwrap{{display:flex;flex-direction:row;align-items:center;
     justify-content:flex-end;gap:8px}}
-  ul.rank.de li .scwrap .sc{{width:auto;margin-top:0}}
-  ul.rank.de li .bnsrow b{{font-size:10.5px}}
-  ul.rank.de li .nm{{padding-right:34px}}
-  ul.rank.de li .tm.stats{{grid-template-columns:1fr;min-height:75px}}
-  /* De LEAGUEはポイントを下段に送って横に余裕があるので、アイコンを大きくする
+  ul.rank.dcl li .scwrap .sc{{width:auto;margin-top:0}}
+  ul.rank.dcl li .bnsrow b{{font-size:10.5px}}
+  ul.rank.dcl li .nm{{padding-right:34px}}
+  ul.rank.dcl li .tm.stats{{grid-template-columns:1fr;min-height:75px}}
+  /* DCL LEAGUEはポイントを下段に送って横に余裕があるので、アイコンを大きくする
      （デザイン仕様書のスマホ目安 約60px。RISEは34pxだった） */
-  ul.rank.de li .av{{width:64px;height:64px;margin-left:-2px}}
-  ul.rank.de li .avph{{font-size:25px}}
-  ul.rank.de li{{gap:10px}}
+  ul.rank.dcl li .av{{width:64px;height:64px;margin-left:-2px}}
+  ul.rank.dcl li .avph{{font-size:25px}}
+  ul.rank.dcl li{{gap:10px}}
   /* スマホはバッジ名を省いてアイコン＋ptだけにし、2列に収めて高さを揃える */
-  ul.rank.de li .bnsrow b .bl{{display:none}}
-  ul.rank.de li .bnsrow{{gap:3px 5px;min-height:54px}}
+  ul.rank.dcl li .bnsrow b .bl{{display:none}}
+  ul.rank.dcl li .bnsrow{{gap:3px 5px;min-height:54px}}
 }}
 
 /* 🎓 クリア枠（graduate_showcase:true のとき）＝用語は「クリア」に統一 */
@@ -494,11 +494,11 @@ footer{{text-align:center;font-size:12px;color:var(--muted);margin-top:44px;
   font-family:'Jost',sans-serif;letter-spacing:.04em}}
 {dark_css}
 
-/* 320〜360pxの狭い端末：バッジ2列が収まらないので一回り小さくする（De LEAGUEのみ・375pxは56pxのまま） */
+/* 320〜360pxの狭い端末：バッジ2列が収まらないので一回り小さくする（DCL LEAGUEのみ・375pxは56pxのまま） */
 @media (max-width:365px){{
-  ul.rank.de li .av{{width:54px;height:54px}}
-  ul.rank.de li .bnsrow b{{font-size:9.5px;padding:1.5px 6px}}
-  ul.rank.de li .bnsrow{{gap:3px 4px}}
+  ul.rank.dcl li .av{{width:54px;height:54px}}
+  ul.rank.dcl li .bnsrow b{{font-size:9.5px;padding:1.5px 6px}}
+  ul.rank.dcl li .bnsrow{{gap:3px 4px}}
 }}
 </style></head><body><div class="wrap">
 {TT_SYMBOL}
@@ -583,22 +583,22 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
     mt = r.get("matches") or 0
     if mt: parts.append(f"⚔️ LIVE Match {mt:,}回")
     # バッジは「獲得したものだけ」を出す。表示順はデザイン仕様書 §4 のとおり。
-    # De LEAGUEは4種並ぶので「ボーナス」を省いて短くし、実績とは別の段に置く
+    # DCL LEAGUEは4種並ぶので「ボーナス」を省いて短くし、実績とは別の段に置く
     #（同じ段に流すとバッジの数でカードの高さが変わるため）。
-    de = ev_cfg.get("skin") == "de"
+    dcl = ev_cfg.get("skin") == "dcl"
     badges = []
-    def bl(word):   # De LEAGUEはスマホで名前を隠して2列に収めるので span で包む
-        return f'<span class="bl">{word} </span>' if de else f"{word} "
+    def bl(word):   # DCL LEAGUEはスマホで名前を隠して2列に収めるので span で包む
+        return f'<span class="bl">{word} </span>' if dcl else f"{word} "
     bn = r.get("bonus") or 0
     if bn: badges.append(f'<b class="bns">🔥 {bl("継続ボーナス")}+{bn:,}pt</b>')
     bt = r.get("battle") or 0
-    if bt: badges.append(f'<b class="bbat">⚔️ {bl("バトル回数" + ("" if de else "ボーナス"))}+{bt:,}pt</b>')
+    if bt: badges.append(f'<b class="bbat">⚔️ {bl("バトル回数" + ("" if dcl else "ボーナス"))}+{bt:,}pt</b>')
     ht = r.get("heartbonus") or 0
-    if ht: badges.append(f'<b class="bheart">💖 {bl("新規ハートミー" + ("" if de else "ボーナス"))}+{ht:,}pt</b>')
+    if ht: badges.append(f'<b class="bheart">💖 {bl("新規ハートミー" + ("" if dcl else "ボーナス"))}+{ht:,}pt</b>')
     fp = r.get("fanpct") or 0
     if fp and ev_cfg.get("show_fanpct"):
-        badges.append(f'<b class="bheart">💖 {bl("継続ハートミー" + ("" if de else "ボーナス"))}+{fp}%</b>')
-    if not de:
+        badges.append(f'<b class="bheart">💖 {bl("継続ハートミー" + ("" if dcl else "ボーナス"))}+{fp}%</b>')
+    if not dcl:
         parts += badges          # 既存イベントはこれまでどおり実績と同じ段に並べる
         badges = []
     st = r.get("stamp") or 0
@@ -606,7 +606,7 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
     gd = r.get("grad")
     gtag = f'<span class="gradtag">🎓 {html.escape(gd)}</span>' if gd else ""
     tline = ('<div class="tm">' + "".join(f"<span>{x}</span>" for x in parts) + "</div>") if parts else ""
-    if de:
+    if dcl:
         # 実績＝2列×2段で固定、バッジ＝その下の段（高さを揃えるため空でも段を置く）
         tline = ('<div class="tm stats">' + "".join(f"<span>{x}</span>" for x in parts) + "</div>"
                  + '<div class="bnsrow">' + "".join(badges) + "</div>")
@@ -614,8 +614,8 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
     # 右上角の並び：[バトルDM] [🎓達成/昇格] [TikTok]。TikTokロゴは常にいちばん右で固定。
     tt_inline = ""
     tt_corner = tt_link(user, "ttcorner") if user else ""
-    # バトルDM可のチップは運用で使わなくなったので De LEAGUE では出さない（2026-11-30 ユーザー指示）
-    bdm = "" if de else bdm_badge(user, "wide-only")
+    # バトルDM可のチップは運用で使わなくなったので DCL LEAGUE では出さない（2026-11-30 ユーザー指示）
+    bdm = "" if dcl else bdm_badge(user, "wide-only")
     gcorner = f'<span class="gradcorner wide-only">{html.escape(gd)}</span>' if gd else ""
     nbadge = (1 if bdm else 0) + (1 if gcorner else 0)
     if tt_corner or bdm or gcorner:
@@ -635,7 +635,7 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
         sc = f'<div class="sc">{val}<span class="unit">{html.escape(unit)}</span></div>'
         # スマホ：TikTokロゴの下（ポイントの上）にバッジを置く
         stack = (f'<span class="gradcorner narrow-only">{html.escape(gd)}</span>' if gd else "") \
-                + ("" if de else bdm_badge(user, "narrow-only"))
+                + ("" if dcl else bdm_badge(user, "narrow-only"))
         if stack:
             sc = f'<div class="scwrap">{stack}{sc}</div>'
     av = avatar_html(r) if ev_cfg.get("icons") else ""
@@ -919,7 +919,7 @@ def build_event(ev_cfg, report):
 {rules_html(ev_cfg)}
 {graduates_html(grads, ev_cfg)}
 {'<div class="ranklead">▼ 現在のランキング</div>' if grads else ''}
-<ul class="rank{' icons' if ev_cfg.get('icons') else ''}{' de' if ev_cfg.get('skin') == 'de' else ''}">{items}</ul>
+<ul class="rank{' icons' if ev_cfg.get('icons') else ''}{' dcl' if ev_cfg.get('skin') == 'dcl' else ''}">{items}</ul>
 {links_html(ev_cfg)}"""
     (DOCS / f"{ev_cfg['id']}.html").write_text(
         page_shell(meta["title"], body, theme), encoding="utf-8")

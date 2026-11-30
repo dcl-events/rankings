@@ -927,7 +927,7 @@ def build_index(cards_meta):
             f'<a href="{href}"{target}><div class="card" style="--c:{theme["accent"]};--c2:{theme.get("accent2", theme["accent"])}">'
             f'<span class="arrow">›</span>'
             f'<div class="pf">{html.escape(theme["label"])}</div>'
-            f'<h2>{html.escape(meta["title"])}</h2>'
+            f'<h2>{html.escape(ev_cfg.get("card_title") or meta["title"])}</h2>'
             f'<div class="meta">{period}</div></div></a>')
     body = f"""<header class="hero index-hero">
   <div class="chip">DeNA Creator Links</div>

@@ -792,7 +792,7 @@
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "tiktok-202612-de1.csv",
-      "title": "⭐️De1⭐️\n🎁12月ランキング",
+      "title": "🏆De LEAGUE　De1🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -861,14 +861,15 @@
         "accent2": "#8fc3e6"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
-      "card_title": "🏆De LEAGUE　De1🏆12月ランキング🎁"
+      "card_title": "🏆De LEAGUE　De1🏆12月ランキング🎁",
+      "hero_sub": "🏆De LEAGUE　De1🏆12月ランキング🎁"
     },
     {
       "id": "tiktok-202612-de2",
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "tiktok-202612-de2.csv",
-      "title": "⭐️De2⭐️\n🎁12月ランキング",
+      "title": "🏆De LEAGUE　De2🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -937,14 +938,15 @@
         "accent2": "#f0cf7a"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
-      "card_title": "🏆De LEAGUE　De2🏆12月ランキング🎁"
+      "card_title": "🏆De LEAGUE　De2🏆12月ランキング🎁",
+      "hero_sub": "🏆De LEAGUE　De2🏆12月ランキング🎁"
     },
     {
       "id": "tiktok-202612-de3",
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "tiktok-202612-de3.csv",
-      "title": "⭐️De3⭐️\n🎁12月ランキング",
+      "title": "🏆De LEAGUE　De3🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -1013,14 +1015,15 @@
         "accent2": "#b9c3cd"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
-      "card_title": "🏆De LEAGUE　De3🏆12月ランキング🎁"
+      "card_title": "🏆De LEAGUE　De3🏆12月ランキング🎁",
+      "hero_sub": "🏆De LEAGUE　De3🏆12月ランキング🎁"
     },
     {
       "id": "tiktok-202612-de4",
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "tiktok-202612-de4.csv",
-      "title": "⭐️De4⭐️\n🎁12月ランキング",
+      "title": "🏆De LEAGUE　De4🏆12月ランキング🎁",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -1089,7 +1092,8 @@
         "accent2": "#c9ced6"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
-      "card_title": "🏆De LEAGUE　De4🏆12月ランキング🎁"
+      "card_title": "🏆De LEAGUE　De4🏆12月ランキング🎁",
+      "hero_sub": "🏆De LEAGUE　De4🏆12月ランキング🎁"
     }
   ]
 }

@@ -144,9 +144,9 @@ def event(lg, n_rows):
         "platform": "TikTok LIVE",
         "source": "csv",
         "data_file": f"../design/draft/{key}.csv",
-        "title": f'⭐️De{lg["n"]}⭐️\n🎁12月ランキング',
-        # 一覧（index）のカードだけ別表記にする
-        "card_title": f'🏆De LEAGUE　De{lg["n"]}🏆12月ランキング🎁',
+        "title": f'🏆De LEAGUE　De{lg["n"]}🏆12月ランキング🎁',
+        "hero_sub": f'🏆De LEAGUE　De{lg["n"]}🏆12月ランキング🎁',   # ロゴの下に出す見出し
+        "card_title": f'🏆De LEAGUE　De{lg["n"]}🏆12月ランキング🎁',  # 一覧（index）のカード
         "period_start": "2026-12-01",
         "period_end": "2026-12-31",
         "score_field": "point", "score_label": "🎁point",

@@ -884,7 +884,10 @@ def build_event(ev_cfg, report):
     # theme.logo があればタイトル1行目をロゴ画像に差し替え、2行目以降をサブタイトルにする
     tlines = meta["title"].split("\n")
     if theme.get("logo"):
-        sub = "<br>".join(html.escape(x) for x in tlines[1:])
+        # hero_sub を指定すると、ロゴの下に出す見出しをタイトルと別にできる
+        #（未指定なら従来どおりタイトルの2行目以降）
+        sub = (html.escape(ev_cfg["hero_sub"]) if ev_cfg.get("hero_sub")
+               else "<br>".join(html.escape(x) for x in tlines[1:]))
         head = (f'<img class="herologo" src="{theme["logo"]}" alt="{html.escape(tlines[0])}">'
                 + (f'<div class="herosub">{sub}</div>' if sub else ""))
     else:

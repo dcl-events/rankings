@@ -852,13 +852,13 @@
         "logo": "assets/dcl1_logo.png",
         "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
-        "hero": "linear-gradient(135deg,#fdfeff 0%,#dde6ee 16%,#c3d0dc 32%,#ffffff 48%,#c7d4e0 60%,#eaf1f6 78%,#b4c3d2 100%)",
+        "hero": "linear-gradient(118deg,#ffffff 0%,#dae6f3 11%,#b2c5dc 24%,#ffffff 40%,#a7bad2 54%,#f0f6fd 68%,#95abc6 84%,#e4ecf6 100%)",
         "heroink": "#22242a",
-        "heroline": "rgba(88,108,128,.40)",
-        "pagebg": "#eef1f5",
+        "heroline": "rgba(66,92,124,.46)",
+        "pagebg": "linear-gradient(180deg,#e4ebf4 0%,#f1f6fc 42%,#e6edf6 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
-        "accent": "#4a6a88",
-        "accent2": "#a8bccd"
+        "accent": "#3d6188",
+        "accent2": "#9db3cc"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
@@ -956,16 +956,16 @@
           "url": "tiktok-202612-dcl1.html",
           "icon": "assets/dcl_league_favicon.png",
           "img": "assets/dcl1_wordmark.png",
-          "bg": "linear-gradient(135deg,#fdfeff 0%,#dde6ee 16%,#c3d0dc 32%,#ffffff 48%,#c7d4e0 60%,#eaf1f6 78%,#b4c3d2 100%)",
-          "line": "rgba(88,108,128,.40)"
+          "bg": "linear-gradient(118deg,#ffffff 0%,#dae6f3 11%,#b2c5dc 24%,#ffffff 40%,#a7bad2 54%,#f0f6fd 68%,#95abc6 84%,#e4ecf6 100%)",
+          "line": "rgba(66,92,124,.46)"
         },
         "down": {
           "label": "DCL3",
           "url": "tiktok-202612-dcl3.html",
           "icon": "assets/dcl_league_favicon.png",
           "img": "assets/dcl3_wordmark.png",
-          "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
-          "line": "rgba(107,118,132,.30)"
+          "bg": "linear-gradient(135deg,#fafbfb 0%,#e1e4e7 44%,#f2f3f5 67%,#cbcfd3 100%)",
+          "line": "rgba(112,120,128,.32)"
         }
       }
     },
@@ -1034,13 +1034,13 @@
         "logo": "assets/dcl3_logo.png",
         "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
-        "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
+        "hero": "linear-gradient(135deg,#fafbfb 0%,#e1e4e7 44%,#f2f3f5 67%,#cbcfd3 100%)",
         "heroink": "#22242a",
-        "heroline": "rgba(107,118,132,.30)",
-        "pagebg": "#f1f3f6",
+        "heroline": "rgba(112,120,128,.32)",
+        "pagebg": "#f1f2f3",
         "logoheight": "clamp(76px,20vw,104px)",
-        "accent": "#6b7684",
-        "accent2": "#b9c3cd"
+        "accent": "#6e7681",
+        "accent2": "#c1c6cc"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
@@ -1146,8 +1146,8 @@
           "url": "tiktok-202612-dcl3.html",
           "icon": "assets/dcl_league_favicon.png",
           "img": "assets/dcl3_wordmark.png",
-          "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
-          "line": "rgba(107,118,132,.30)"
+          "bg": "linear-gradient(135deg,#fafbfb 0%,#e1e4e7 44%,#f2f3f5 67%,#cbcfd3 100%)",
+          "line": "rgba(112,120,128,.32)"
         }
       }
     }

@@ -42,12 +42,13 @@ MULT_STEP, MULT_CAP = 10, 20                      # アクティブファン10�
 
 # ---- リーグ（境界は 20万 / 80万 / 300万pt）----
 LEAGUES = [
-    # DCL1＝プラチナ。白と鋼色の帯を交互に入れて金属の照り返しを出す
+    # DCL1＝プラチナ。白と鋼色の帯を強いコントラストで重ね、冷たい青みを少し足す。
+    # 背景もグラデーションにして、DCL3（フラットな銀）と見分けがつくようにする。
     {"n": 1, "min": 3000000, "max": None, "up": None,
-     "hero": ("linear-gradient(135deg,#fdfeff 0%,#dde6ee 16%,#c3d0dc 32%,#ffffff 48%,"
-              "#c7d4e0 60%,#eaf1f6 78%,#b4c3d2 100%)"),
-     "line": "rgba(88,108,128,.40)", "accent": "#4a6a88", "accent2": "#a8bccd",
-     "pagebg": "#eef1f5",
+     "hero": ("linear-gradient(118deg,#ffffff 0%,#dae6f3 11%,#b2c5dc 24%,#ffffff 40%,"
+              "#a7bad2 54%,#f0f6fd 68%,#95abc6 84%,#e4ecf6 100%)"),
+     "line": "rgba(66,92,124,.46)", "accent": "#3d6188", "accent2": "#9db3cc",
+     "pagebg": "linear-gradient(180deg,#e4ebf4 0%,#f1f6fc 42%,#e6edf6 100%) fixed",
      "entry": "前月の獲得ポイントが300万pt以上のライバー",
      "clear": "最上位リーグなのでクリア（卒業）はありません。300万pt以上の方は居続けます"},
     {"n": 2, "min": 800000, "max": 3000000, "up": "DCL1",
@@ -57,9 +58,9 @@ LEAGUES = [
      "entry": "前月の獲得ポイントが80万〜300万ptのライバー",
      "clear": "当月300万pt到達で DCL1 へ昇格（その時点で DCL1 のランキングに移り、ポイントは引き継ぎ）"},
     {"n": 3, "min": 200000, "max": 800000, "up": "DCL2",
-     "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
-     "line": "rgba(107,118,132,.30)", "accent": "#6b7684", "accent2": "#b9c3cd",
-     "pagebg": "#f1f3f6",
+     "hero": "linear-gradient(135deg,#fafbfb 0%,#e1e4e7 44%,#f2f3f5 67%,#cbcfd3 100%)",
+     "line": "rgba(112,120,128,.32)", "accent": "#6e7681", "accent2": "#c1c6cc",
+     "pagebg": "#f1f2f3",
      "entry": "前月の獲得ポイントが20万〜80万ptのライバー",
      "clear": "当月80万pt到達で DCL2 へ昇格（その時点で DCL2 のランキングに移り、ポイントは引き継ぎ）"},
     {"n": 4, "min": 0, "max": 200000, "up": "DCL3",

@@ -42,10 +42,12 @@ MULT_STEP, MULT_CAP = 10, 20                      # アクティブファン10�
 
 # ---- リーグ（境界は 20万 / 80万 / 300万pt）----
 LEAGUES = [
+    # DCL1＝プラチナ。白と鋼色の帯を交互に入れて金属の照り返しを出す
     {"n": 1, "min": 3000000, "max": None, "up": None,
-     "hero": "linear-gradient(135deg,#f9fcff 0%,#dcecfa 38%,#f1f8fd 62%,#c2dcf0 100%)",
-     "line": "rgba(63,127,179,.30)", "accent": "#3f7fb3", "accent2": "#8fc3e6",
-     "pagebg": "#edf4fb",
+     "hero": ("linear-gradient(135deg,#fdfeff 0%,#dde6ee 16%,#c3d0dc 32%,#ffffff 48%,"
+              "#c7d4e0 60%,#eaf1f6 78%,#b4c3d2 100%)"),
+     "line": "rgba(88,108,128,.40)", "accent": "#4a6a88", "accent2": "#a8bccd",
+     "pagebg": "#eef1f5",
      "entry": "前月の獲得ポイントが300万pt以上のライバー",
      "clear": "最上位リーグなのでクリア（卒業）はありません。300万pt以上の方は居続けます"},
     {"n": 2, "min": 800000, "max": 3000000, "up": "DCL1",

@@ -213,6 +213,11 @@ def page_shell(title, body, theme):
             f"header.hero::after{{display:none}}\n"
             f"header.hero .herologo{{filter:none}}\n"
             f".chip{{background:rgba(20,25,40,.06);color:{theme['heroink']}}}\n")
+    if theme.get("logoheight"):
+        # ロゴ素材はリーグごとに横幅が違う（De1は星3つぶん広い）。幅を揃えると
+        # エンブレムの大きさが変わってしまうので、高さを揃える。
+        light_css += (f"header.hero .herologo{{height:{theme['logoheight']};"
+                      f"width:auto;max-width:100%}}\n")
     if light_css:
         dark_css += "\n/* light palette（De LEAGUE など白基調） */\n" + light_css
     brandlogo = theme.get("brandlogo") or ("assets/dcl_logo_dark.png" if dark else "assets/dcl_logo.png")

@@ -70,6 +70,7 @@
         "heroink": "#22242a",
         "heroline": "rgba(63,127,179,.30)",
         "pagebg": "#edf4fb",
+        "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#3f7fb3",
         "accent2": "#8fc3e6"
       }
@@ -143,6 +144,7 @@
         "heroink": "#22242a",
         "heroline": "rgba(168,132,42,.34)",
         "pagebg": "#fbf5e8",
+        "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#b08426",
         "accent2": "#f0cf7a"
       }
@@ -216,6 +218,7 @@
         "heroink": "#22242a",
         "heroline": "rgba(107,118,132,.30)",
         "pagebg": "#f1f3f6",
+        "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#6b7684",
         "accent2": "#b9c3cd"
       }
@@ -289,6 +292,7 @@
         "heroink": "#22242a",
         "heroline": "rgba(20,25,40,.12)",
         "pagebg": "#f5f6f8",
+        "logoheight": "clamp(76px,20vw,104px)",
         "accent": "#7b8694",
         "accent2": "#c9ced6"
       }

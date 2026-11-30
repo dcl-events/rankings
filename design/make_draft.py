@@ -172,6 +172,7 @@ def event(lg, n_rows):
             "brandlogo": "assets/dcl_logo.png",
             "hero": lg["hero"], "heroink": "#22242a", "heroline": lg["line"],
             "pagebg": lg["pagebg"],
+            "logoheight": "clamp(76px,20vw,104px)",   # 4リーグでエンブレムの大きさを揃える
             "accent": lg["accent"], "accent2": lg["accent2"],
         },
     }

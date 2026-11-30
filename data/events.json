@@ -852,13 +852,13 @@
         "logo": "assets/dcl1_logo.png",
         "favicon": "assets/dcl_league_favicon.png",
         "brandlogo": "assets/dcl_logo.png",
-        "hero": "linear-gradient(118deg,#ffffff 0%,#dae6f3 11%,#b2c5dc 24%,#ffffff 40%,#a7bad2 54%,#f0f6fd 68%,#95abc6 84%,#e4ecf6 100%)",
+        "hero": "radial-gradient(62% 72% at 84% 6%,rgba(110,228,255,.42) 0%,rgba(110,228,255,0) 60%),radial-gradient(52% 62% at 99% 54%,rgba(188,150,255,.34) 0%,rgba(188,150,255,0) 62%),radial-gradient(48% 58% at 64% 96%,rgba(255,168,220,.30) 0%,rgba(255,168,220,0) 62%),conic-gradient(from 208deg at 80% 10%,#ffffff 0deg,#d7e8f8 36deg,#ffffff 74deg,#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),#f7fbff",
         "heroink": "#22242a",
-        "heroline": "rgba(66,92,124,.46)",
-        "pagebg": "linear-gradient(180deg,#e4ebf4 0%,#f1f6fc 42%,#e6edf6 100%) fixed",
+        "heroline": "rgba(96,158,205,.52)",
+        "pagebg": "radial-gradient(900px 420px at 50% -8%,rgba(150,215,255,.30) 0%,rgba(150,215,255,0) 60%),linear-gradient(180deg,#e9f3fb 0%,#f7fbff 45%,#edf6fd 100%) fixed",
         "logoheight": "clamp(76px,20vw,104px)",
-        "accent": "#3d6188",
-        "accent2": "#9db3cc"
+        "accent": "#2e7fb8",
+        "accent2": "#8fd8f5"
       },
       "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
       "card_title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
@@ -956,8 +956,8 @@
           "url": "tiktok-202612-dcl1.html",
           "icon": "assets/dcl_league_favicon.png",
           "img": "assets/dcl1_wordmark.png",
-          "bg": "linear-gradient(118deg,#ffffff 0%,#dae6f3 11%,#b2c5dc 24%,#ffffff 40%,#a7bad2 54%,#f0f6fd 68%,#95abc6 84%,#e4ecf6 100%)",
-          "line": "rgba(66,92,124,.46)"
+          "bg": "radial-gradient(62% 72% at 84% 6%,rgba(110,228,255,.42) 0%,rgba(110,228,255,0) 60%),radial-gradient(52% 62% at 99% 54%,rgba(188,150,255,.34) 0%,rgba(188,150,255,0) 62%),radial-gradient(48% 58% at 64% 96%,rgba(255,168,220,.30) 0%,rgba(255,168,220,0) 62%),conic-gradient(from 208deg at 80% 10%,#ffffff 0deg,#d7e8f8 36deg,#ffffff 74deg,#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),#f7fbff",
+          "line": "rgba(96,158,205,.52)"
         },
         "down": {
           "label": "DCL3",

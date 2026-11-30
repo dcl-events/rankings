@@ -42,13 +42,18 @@ MULT_STEP, MULT_CAP = 10, 20                      # アクティブファン10�
 
 # ---- リーグ（境界は 20万 / 80万 / 300万pt）----
 LEAGUES = [
-    # DCL1＝プラチナ。白と鋼色の帯を強いコントラストで重ね、冷たい青みを少し足す。
-    # 背景もグラデーションにして、DCL3（フラットな銀）と見分けがつくようにする。
+    # DCL1＝ダイヤモンド。右上の一点から放射するカット面（conic）＋プリズムの色かぶり
+    # （シアン/バイオレット/ピンク）で、金属のDCL2・DCL3とは別物に見せる。
     {"n": 1, "min": 3000000, "max": None, "up": None,
-     "hero": ("linear-gradient(118deg,#ffffff 0%,#dae6f3 11%,#b2c5dc 24%,#ffffff 40%,"
-              "#a7bad2 54%,#f0f6fd 68%,#95abc6 84%,#e4ecf6 100%)"),
-     "line": "rgba(66,92,124,.46)", "accent": "#3d6188", "accent2": "#9db3cc",
-     "pagebg": "linear-gradient(180deg,#e4ebf4 0%,#f1f6fc 42%,#e6edf6 100%) fixed",
+     "hero": ("radial-gradient(62% 72% at 84% 6%,rgba(110,228,255,.42) 0%,rgba(110,228,255,0) 60%),"
+              "radial-gradient(52% 62% at 99% 54%,rgba(188,150,255,.34) 0%,rgba(188,150,255,0) 62%),"
+              "radial-gradient(48% 58% at 64% 96%,rgba(255,168,220,.30) 0%,rgba(255,168,220,0) 62%),"
+              "conic-gradient(from 208deg at 80% 10%,#ffffff 0deg,#d7e8f8 36deg,#ffffff 74deg,"
+              "#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),"
+              "#f7fbff"),
+     "line": "rgba(96,158,205,.52)", "accent": "#2e7fb8", "accent2": "#8fd8f5",
+     "pagebg": ("radial-gradient(900px 420px at 50% -8%,rgba(150,215,255,.30) 0%,rgba(150,215,255,0) 60%),"
+                "linear-gradient(180deg,#e9f3fb 0%,#f7fbff 45%,#edf6fd 100%) fixed"),
      "entry": "前月の獲得ポイントが300万pt以上のライバー",
      "clear": "最上位リーグなのでクリア（卒業）はありません。300万pt以上の方は居続けます"},
     {"n": 2, "min": 800000, "max": 3000000, "up": "DCL1",

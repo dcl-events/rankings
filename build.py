@@ -614,7 +614,8 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
     # 右上角の並び：[バトルDM] [🎓達成/昇格] [TikTok]。TikTokロゴは常にいちばん右で固定。
     tt_inline = ""
     tt_corner = tt_link(user, "ttcorner") if user else ""
-    bdm = bdm_badge(user, "wide-only")
+    # バトルDM可のチップは運用で使わなくなったので De LEAGUE では出さない（2026-11-30 ユーザー指示）
+    bdm = "" if de else bdm_badge(user, "wide-only")
     gcorner = f'<span class="gradcorner wide-only">{html.escape(gd)}</span>' if gd else ""
     nbadge = (1 if bdm else 0) + (1 if gcorner else 0)
     if tt_corner or bdm or gcorner:
@@ -634,7 +635,7 @@ def render_item(rank, r, ev_cfg, maxscore, gap_text=""):
         sc = f'<div class="sc">{val}<span class="unit">{html.escape(unit)}</span></div>'
         # スマホ：TikTokロゴの下（ポイントの上）にバッジを置く
         stack = (f'<span class="gradcorner narrow-only">{html.escape(gd)}</span>' if gd else "") \
-                + bdm_badge(user, "narrow-only")
+                + ("" if de else bdm_badge(user, "narrow-only"))
         if stack:
             sc = f'<div class="scwrap">{stack}{sc}</div>'
     av = avatar_html(r) if ev_cfg.get("icons") else ""

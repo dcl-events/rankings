@@ -351,6 +351,7 @@ ul.rank.de li.top .num{{font-size:26px}}
 ul.rank.de li.top .num .m{{font-size:25px}}
 /* 実績は2列×2段で固定、バッジはその下の段。段の高さを決めてカードの縦幅を揃える */
 ul.rank.de li .tm.stats{{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;min-height:37px}}
+ul.rank.de li .tm.stats span{{line-height:18px}}
 ul.rank.de li .bnsrow{{font-family:'Noto Sans JP',sans-serif;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:4px 6px;margin-top:6px;min-height:54px;align-content:start;justify-items:start}}
@@ -422,9 +423,17 @@ li.g3 .av{{border-color:var(--bronze)}}
   ul.rank.de li{{flex-wrap:wrap}}
   ul.rank.de li .scwrap,ul.rank.de li .sc{{width:100%;text-align:right}}
   ul.rank.de li .sc{{margin-top:3px}}
+  ul.rank.de li .scwrap{{display:flex;flex-direction:row;align-items:center;
+    justify-content:flex-end;gap:8px}}
+  ul.rank.de li .scwrap .sc{{width:auto;margin-top:0}}
   ul.rank.de li .bnsrow b{{font-size:10.5px}}
   ul.rank.de li .nm{{padding-right:34px}}
-  ul.rank.de li .tm.stats{{grid-template-columns:1fr;min-height:72px}}
+  ul.rank.de li .tm.stats{{grid-template-columns:1fr;min-height:75px}}
+  /* De LEAGUEはポイントを下段に送って横に余裕があるので、アイコンを大きくする
+     （デザイン仕様書のスマホ目安 約60px。RISEは34pxだった） */
+  ul.rank.de li .av{{width:56px;height:56px;margin-left:-2px}}
+  ul.rank.de li .avph{{font-size:22px}}
+  ul.rank.de li{{gap:10px}}
   /* スマホはバッジ名を省いてアイコン＋ptだけにし、2列に収めて高さを揃える */
   ul.rank.de li .bnsrow b .bl{{display:none}}
   ul.rank.de li .bnsrow{{gap:3px 5px;min-height:54px}}
@@ -484,6 +493,13 @@ li.g3 .av{{border-color:var(--bronze)}}
 footer{{text-align:center;font-size:12px;color:var(--muted);margin-top:44px;
   font-family:'Jost',sans-serif;letter-spacing:.04em}}
 {dark_css}
+
+/* 320〜360pxの狭い端末：バッジ2列が収まらないので一回り小さくする（De LEAGUEのみ・375pxは56pxのまま） */
+@media (max-width:365px){{
+  ul.rank.de li .av{{width:50px;height:50px}}
+  ul.rank.de li .bnsrow b{{font-size:9.5px;padding:1.5px 6px}}
+  ul.rank.de li .bnsrow{{gap:3px 4px}}
+}}
 </style></head><body><div class="wrap">
 {TT_SYMBOL}
 <div class="brandbar"><img src="{brandlogo}" alt="DeNA Creator Links"></div>

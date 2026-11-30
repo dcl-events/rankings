@@ -6,7 +6,7 @@
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "../design/draft/de1.csv",
-      "title": "De LEAGUE De1⭐️⭐️⭐️\n12月ランキング",
+      "title": "⭐️De1⭐️\n🎁12月ランキング",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -69,7 +69,7 @@
         "hero": "linear-gradient(135deg,#f9fcff 0%,#dcecfa 38%,#f1f8fd 62%,#c2dcf0 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(63,127,179,.30)",
-        "pagebg": "#f4f6f8",
+        "pagebg": "#edf4fb",
         "accent": "#3f7fb3",
         "accent2": "#8fc3e6"
       }
@@ -79,7 +79,7 @@
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "../design/draft/de2.csv",
-      "title": "De LEAGUE De2⭐️⭐️\n12月ランキング",
+      "title": "⭐️De2⭐️\n🎁12月ランキング",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -142,7 +142,7 @@
         "hero": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(168,132,42,.34)",
-        "pagebg": "#f4f6f8",
+        "pagebg": "#fbf5e8",
         "accent": "#b08426",
         "accent2": "#f0cf7a"
       }
@@ -152,7 +152,7 @@
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "../design/draft/de3.csv",
-      "title": "De LEAGUE De3⭐️\n12月ランキング",
+      "title": "⭐️De3⭐️\n🎁12月ランキング",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -215,7 +215,7 @@
         "hero": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(107,118,132,.30)",
-        "pagebg": "#f4f6f8",
+        "pagebg": "#f1f3f6",
         "accent": "#6b7684",
         "accent2": "#b9c3cd"
       }
@@ -225,7 +225,7 @@
       "platform": "TikTok LIVE",
       "source": "csv",
       "data_file": "../design/draft/de4.csv",
-      "title": "De LEAGUE De4\n12月ランキング",
+      "title": "⭐️De4⭐️\n🎁12月ランキング",
       "period_start": "2026-12-01",
       "period_end": "2026-12-31",
       "score_field": "point",
@@ -288,7 +288,7 @@
         "hero": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
         "heroink": "#22242a",
         "heroline": "rgba(20,25,40,.12)",
-        "pagebg": "#f4f6f8",
+        "pagebg": "#f5f6f8",
         "accent": "#7b8694",
         "accent2": "#c9ced6"
       }

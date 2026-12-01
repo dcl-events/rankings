@@ -148,6 +148,9 @@ def load_rows():
     return rows, os.path.basename(path)
 
 
+# 上下リーグへのリンクを出すか（2026-12-01 ユーザー指示で一旦オフ）
+LEAGUE_NAV = False
+
 # 行き先リーグの色（上下リンクのボタンに着せる）
 TONE = {lg["n"]: (lg["hero"], lg["line"]) for lg in LEAGUES}
 
@@ -175,8 +178,9 @@ def event(lg, n_rows):
         "show_gap": False,          # 「あと◯ptで1人抜き」は書かない（デザイン仕様書 §6・確定）
         "top_n": 500, "list_all_members": True, "icons": True,
         "skin": "dcl",
-        # 上下のリーグへのリンク（左＝上位／右＝下位）
-        "leaguenav": {k: v for k, v in (
+        # 上下のリーグへのリンク（左＝上位／右＝下位）。
+        # 2026-12-01 ユーザー指示で「一旦なし」。LEAGUE_NAV = True に戻せば復活する。
+        "leaguenav": {} if not LEAGUE_NAV else {k: v for k, v in (
             ("up", {"label": f'DCL{lg["n"] - 1}', "url": f'tiktok-202612-dcl{lg["n"] - 1}.html',
                     "icon": "assets/dcl_league_favicon.png",
                     "img": f'assets/dcl{lg["n"] - 1}_wordmark.png',

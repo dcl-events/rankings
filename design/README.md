@@ -56,3 +56,37 @@ python3 -m http.server 4175 --directory design/preview
 - 同点時の並び順、昇格者0人のときの表示
 - DCL1の除外リスト（指定された人をどのランキングにも載せない）の基準と運用シート
 - バッジに人数を併記するか（例「⚔️ バトル回数ボーナス 12回 +48,000pt」）
+
+## 上下リーグへのリンク（2026-12-01 いったん外した／復活できる）
+
+ページ上部に「← DCL1 ／ DCL3 →」を出す機能。**ユーザー指示で一旦なし**にしたが、
+仕組み（`build.py` の `leaguenav_html()` とCSS `.lgnav`）はそのまま残してある。
+
+戻し方は2つだけ:
+
+1. 本番 → `data/events.json` の各DCLイベントに `leaguenav` を戻す。
+   退避してある **`design/leaguenav-backup.json`** の中身をそのまま貼れば元通り。
+2. 試作 → `design/make_draft.py` の **`LEAGUE_NAV = True`**。
+
+設定の形（DCL2の例・左＝上位／右＝下位）:
+
+```json
+"leaguenav": {
+  "up":   {"label": "DCL1", "url": "tiktok-202612-dcl1.html",
+           "icon": "assets/dcl_league_favicon.png", "img": "assets/dcl1_wordmark.png",
+           "bg": "<DCL1のhero>", "line": "<DCL1のline>"},
+  "down": {"label": "DCL3", "url": "tiktok-202612-dcl3.html",
+           "icon": "assets/dcl_league_favicon.png", "img": "assets/dcl3_wordmark.png",
+           "bg": "<DCL3のhero>", "line": "<DCL3のline>"}
+}
+```
+
+見た目の決定事項（手戻り防止のため記録）:
+
+- 「上位／下位」の文字は**出さない**（ロゴで分かるため・ユーザー指示）
+- アイコン（共通エンブレム26px）と**ワードマークは別画像**にする。ワードマークは幅70pxの枠に
+  左寄せ＝リーグが変わってもエンブレムの位置と文字の開始位置が揃う
+- ボタン幅は `min-width:148px`＋中央寄せで全リーグ統一（ロゴ画像の横幅差を吸収）
+- ボタンの地色は**行き先リーグの素材**（DCL2ページなら上がダイヤ、下がシルバー）
+- 矢印は外側（上位は左、下位は右）、色はそのページのアクセント色
+- スマホはアイコン22px・ワードマーク枠60px・`min-width:128px` で1行に収まる

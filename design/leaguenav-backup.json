@@ -1,0 +1,58 @@
+{
+  "tiktok-202612-dcl1": {
+    "down": {
+      "label": "DCL2",
+      "url": "tiktok-202612-dcl2.html",
+      "icon": "assets/dcl_league_favicon.png",
+      "img": "assets/dcl2_wordmark.png",
+      "bg": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
+      "line": "rgba(168,132,42,.34)"
+    }
+  },
+  "tiktok-202612-dcl2": {
+    "up": {
+      "label": "DCL1",
+      "url": "tiktok-202612-dcl1.html",
+      "icon": "assets/dcl_league_favicon.png",
+      "img": "assets/dcl1_wordmark.png",
+      "bg": "radial-gradient(62% 72% at 84% 6%,rgba(110,228,255,.42) 0%,rgba(110,228,255,0) 60%),radial-gradient(52% 62% at 99% 54%,rgba(188,150,255,.34) 0%,rgba(188,150,255,0) 62%),radial-gradient(48% 58% at 64% 96%,rgba(255,168,220,.30) 0%,rgba(255,168,220,0) 62%),conic-gradient(from 208deg at 80% 10%,#ffffff 0deg,#d7e8f8 36deg,#ffffff 74deg,#c8dff3 116deg,#ffffff 158deg,#e4f0fb 202deg,#ffffff 248deg,#d2e5f6 300deg,#ffffff 360deg),#f7fbff",
+      "line": "rgba(96,158,205,.52)"
+    },
+    "down": {
+      "label": "DCL3",
+      "url": "tiktok-202612-dcl3.html",
+      "icon": "assets/dcl_league_favicon.png",
+      "img": "assets/dcl3_wordmark.png",
+      "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
+      "line": "rgba(107,118,132,.30)"
+    }
+  },
+  "tiktok-202612-dcl3": {
+    "up": {
+      "label": "DCL2",
+      "url": "tiktok-202612-dcl2.html",
+      "icon": "assets/dcl_league_favicon.png",
+      "img": "assets/dcl2_wordmark.png",
+      "bg": "linear-gradient(135deg,#fffdf3 0%,#f3dfa6 42%,#fffae8 66%,#e4c36e 100%)",
+      "line": "rgba(168,132,42,.34)"
+    },
+    "down": {
+      "label": "DCL4",
+      "url": "tiktok-202612-dcl4.html",
+      "icon": "assets/dcl_league_favicon.png",
+      "img": "assets/dcl4_wordmark.png",
+      "bg": "linear-gradient(135deg,#ffffff 0%,#f3f5f7 58%,#e7eaee 100%)",
+      "line": "rgba(20,25,40,.12)"
+    }
+  },
+  "tiktok-202612-dcl4": {
+    "up": {
+      "label": "DCL3",
+      "url": "tiktok-202612-dcl3.html",
+      "icon": "assets/dcl_league_favicon.png",
+      "img": "assets/dcl3_wordmark.png",
+      "bg": "linear-gradient(135deg,#fcfdfe 0%,#dbe2e9 42%,#f4f7f9 66%,#c3ccd6 100%)",
+      "line": "rgba(107,118,132,.30)"
+    }
+  }
+}

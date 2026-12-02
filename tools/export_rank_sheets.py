@@ -47,7 +47,8 @@ CREDS = "/Users/sukeaki.ito/Claude/pococha/service_account.json"
 SPREADSHEET_ID = "1A-WSX4mteR-E5kY8V82dTUqoTcD0GDLA0Uq0qiDTzh4"
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 STATE = os.path.join(DATA, "sheet_rank_prev.json")
-CHECK_GID = 1676003252          # 同じスプレッドシートの「RISEチェックシート_Claude」＝初配信日の取得元
+CHECK_GID = 1676003252          # 「RISEチェックシート_Claude」＝初配信日の取得元（〜2026-11）
+CHECK_GID_DCL = 1018616652      # 「DCL LEAGUEチェックシート_Claude」（2026-12〜）
 JST = timezone(timedelta(hours=9))
 
 HEADER = ["ライバー名", "バックステージリンク", "Liny URL", "データ期間", "クリエイターID",
@@ -108,7 +109,7 @@ def load_tsv():
     return out, path
 
 
-def load_first_broadcast(gc):
+def load_first_broadcast(gc, gid=None):
     """「RISEチェックシート_Claude」から クリエイターID → 初配信日（YYYY/MM/DD）。
     あちらはルーティンの 2-5（このスクリプトの直前）で当日分に更新されている。
     gen_tasksheet.py 側で ①手動オーバーライド→②マスターU列→③再構成 の優先で入った値をそのまま使う。"""
@@ -116,9 +117,10 @@ def load_first_broadcast(gc):
         return {}
     try:
         sh = gc.open_by_key(SPREADSHEET_ID)
-        ws = next((w for w in sh.worksheets() if w.id == CHECK_GID), None)
+        want = gid or CHECK_GID
+        ws = next((w for w in sh.worksheets() if w.id == want), None)
         if ws is None:
-            err(f"  ⚠️ gid={CHECK_GID}（RISEチェックシート_Claude）が無い＝初配信日は空欄")
+            err(f"  ⚠️ gid={want}（チェックシート）が無い＝初配信日は空欄")
             return {}
         vals = ws.get_all_values()
         hdr = vals[1] if len(vals) > 1 else []
@@ -324,7 +326,7 @@ def main():
     state = load_state()
     gc = None if a.dry_run else gspread.authorize(
         Credentials.from_service_account_file(CREDS, scopes=SCOPES))
-    firstbc = load_first_broadcast(gc)
+    firstbc = load_first_broadcast(gc, CHECK_GID_DCL if dcl else CHECK_GID)
     print(f"📅 初配信日: RISEチェックシート_Claude から {len(firstbc)}名"
           + ("（dry-runなので読みに行かない＝空欄）" if gc is None else ""))
 

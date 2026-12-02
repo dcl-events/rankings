@@ -30,13 +30,22 @@ DATA = os.path.join(REPO, "data")
 TSV_DIR = os.path.expanduser("~/Claude/tiktok-automation/out")
 JST = timezone(timedelta(hours=9))
 SHEET = "https://docs.google.com/spreadsheets/d/1A-WSX4mteR-E5kY8V82dTUqoTcD0GDLA0Uq0qiDTzh4/edit?gid={gid}#gid={gid}"
-SHEET_GIDS = (("RISE1", 985924559), ("RISE2", 1431297116), ("RISE3", 154264078))
+SHEET_GIDS_RISE = (("RISE1", 985924559), ("RISE2", 1431297116), ("RISE3", 154264078))
+# DCL LEAGUE（2026-12〜）のタブ
+SHEET_GIDS_DCL = (("DCL1", 25787704), ("DCL2", 383354794),
+                  ("DCL3", 1477837097), ("DCL4", 1968425276))
 
 # (記録ファイル, snapshot, 見出し)
-CLEAR_SRC = [
+CLEAR_SRC_RISE = [
     ("rise3_cleared.json", "rise3_snapshot.json", "RISE3クリア（20万pt）→ ⚡️DCL RISE2⚡️へ"),
     ("beginner_graduated.json", "beginner_snapshot.json", "RISE2クリア（200万pt）→ ⚡️DCL RISE1⚡️へ"),
     ("rise_milestone.json", "rise_snapshot.json", "RISE1クリア（400万pt）→ RISE卒業"),
+]
+# DCLは下から上へ。DCL1に昇格・卒業は無い。
+CLEAR_SRC_DCL = [
+    ("dcl4_cleared.json", "dcl4_snapshot.json", "DCL4 → DCL3 へ昇格（当月20万pt）"),
+    ("dcl3_cleared.json", "dcl3_snapshot.json", "DCL3 → DCL2 へ昇格（当月80万pt）"),
+    ("dcl2_cleared.json", "dcl2_snapshot.json", "DCL2 → DCL1 へ昇格（当月300万pt）"),
 ]
 DATE_KEYS = ("cleared_on", "graduated_on", "achieved_on")
 
@@ -67,10 +76,10 @@ def handle(cid, rec, users):
     return f"｜@{u}" if u else ""
 
 
-def clears_today(today, month, users):
-    """その日クリアした人を [(見出し, [行...])] で返す。"""
+def clears_today(today, month, users, sources):
+    """その日クリア（昇格）した人を [(見出し, [行...])] で返す。"""
     out = []
-    for fname, snap, label in CLEAR_SRC:
+    for fname, snap, label in sources:
         doc = jload(fname)
         if month and doc.get("month") and doc["month"] != month:
             out.append((label, []))          # 別月の記録は使わない
@@ -88,9 +97,9 @@ def clears_today(today, month, users):
     return out
 
 
-def debuts_today(today, users):
-    """その日RISE3に初めて載ったデビュー組（初配信30日以内）の行。"""
-    recs = (debut.load().get("leagues") or {}).get("rise3") or {}
+def debuts_today(today, users, league_key="rise3", label="🆕 RISE3 新規参加"):
+    """その日 最下位リーグに初めて載ったデビュー組（初配信30日以内）の行。"""
+    recs = (debut.load().get("leagues") or {}).get(league_key) or {}
     newly = [(cid, r) for cid, r in recs.items() if r.get("date") == today]
     keep, unknown = debut.filter_new_debuts(newly)
     if unknown:
@@ -98,7 +107,7 @@ def debuts_today(today, users):
               + " / ".join(r.get("name", "") for _c, r in unknown), file=sys.stderr)
     keep.sort(key=lambda kv: kv[1].get("rank") or 10 ** 9)
     return debut.slack_lines(keep, uh=lambda cid: handle(cid, recs.get(cid, {}), users),
-                             label="🆕 RISE3 新規参加")
+                             label=label)
 
 
 def main():
@@ -107,23 +116,31 @@ def main():
     ap.add_argument("--month", default="", help="対象月 YYYY-MM（既定=snapshotの月）")
     a = ap.parse_args()
     today = a.date or datetime.now(JST).strftime("%Y-%m-%d")
-    month = a.month or (jload("rise3_snapshot.json").get("month") or "")
+    # 2026-12からは DCL LEAGUE。どちらの月かは snapshot の month で判定する。
+    dcl_month = jload("dcl4_snapshot.json").get("month") or ""
+    month = a.month or dcl_month or (jload("rise3_snapshot.json").get("month") or "")
+    dcl = month >= "2026-12"
+    sources = CLEAR_SRC_DCL if dcl else CLEAR_SRC_RISE
+    gids = SHEET_GIDS_DCL if dcl else SHEET_GIDS_RISE
     users = tsv_users()
 
-    msg = ["🎓 本日の昇格・卒業"]
-    blocks = clears_today(today, month, users)
+    msg = ["🎓 本日の昇格" if dcl else "🎓 本日の昇格・卒業"]
+    blocks = clears_today(today, month, users, sources)
     if any(lines for _l, lines in blocks):
         for label, lines in blocks:
             msg.append(f"・{label}" + ("" if lines else "：なし"))
             msg += lines
     else:
-        msg.append("・本日の昇格・卒業はありません")
+        msg.append("・本日の昇格はありません" if dcl else "・本日の昇格・卒業はありません")
 
-    msg += debuts_today(today, users)
+    if dcl:
+        msg += debuts_today(today, users, "dcl4", "🆕 DCL4 新規参加")
+    else:
+        msg += debuts_today(today, users)
 
     msg.append("")
     msg.append("📄 順位の詳細（当日順位・前日順位・◯人抜き）はスプレッドシートで確認")
-    for name, gid in SHEET_GIDS:
+    for name, gid in gids:
         msg.append(f"{name} {SHEET.format(gid=gid)}")
     print("\n".join(msg))
     return 0

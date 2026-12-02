@@ -812,7 +812,6 @@
       "format": "int",
       "show_gap": false,
       "top_n": 500,
-      "list_all_members": true,
       "icons": true,
       "skin": "dcl",
       "order": 10,
@@ -863,9 +862,10 @@
         "top1glow": "rgba(108,197,232,.34)",
         "top1glow2": "rgba(70,165,215,.24)"
       },
-      "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
+      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
+      "list_min_dia": 1
     },
     {
       "id": "tiktok-202612-dcl2",
@@ -892,7 +892,6 @@
       "format": "int",
       "show_gap": false,
       "top_n": 500,
-      "list_all_members": true,
       "icons": true,
       "skin": "dcl",
       "order": 20,
@@ -940,9 +939,20 @@
         "accent": "#b08426",
         "accent2": "#f0cf7a"
       },
-      "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
+      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
+      "list_min_dia": 1,
+      "graduate_showcase": true,
+      "clear_keep_listed": true,
+      "clear_badge": {
+        "file": "dcl2_cleared.json",
+        "label": "🎓 {md} 昇格"
+      },
+      "graduate_label": "🎓 DCL1へ昇格",
+      "graduate_note": "昇格した方はランキングから外れ、DCL1 へ移ります（以降の順位は繰り上がります）",
+      "milestone_pt": 3000000,
+      "clear_pt": 3000000
     },
     {
       "id": "tiktok-202612-dcl3",
@@ -969,7 +979,6 @@
       "format": "int",
       "show_gap": false,
       "top_n": 500,
-      "list_all_members": true,
       "icons": true,
       "skin": "dcl",
       "order": 30,
@@ -1017,9 +1026,20 @@
         "accent": "#6b7684",
         "accent2": "#b9c3cd"
       },
-      "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
+      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
+      "list_min_dia": 1,
+      "graduate_showcase": true,
+      "clear_keep_listed": true,
+      "clear_badge": {
+        "file": "dcl3_cleared.json",
+        "label": "🎓 {md} 昇格"
+      },
+      "graduate_label": "🎓 DCL2へ昇格",
+      "graduate_note": "昇格した方はランキングから外れ、DCL2 へ移ります（以降の順位は繰り上がります）",
+      "milestone_pt": 800000,
+      "clear_pt": 800000
     },
     {
       "id": "tiktok-202612-dcl4",
@@ -1046,7 +1066,6 @@
       "format": "int",
       "show_gap": false,
       "top_n": 500,
-      "list_all_members": true,
       "icons": true,
       "skin": "dcl",
       "order": 40,
@@ -1094,9 +1113,20 @@
         "accent": "#7b8694",
         "accent2": "#c9ced6"
       },
-      "topnote": "※ これは12月の表示見本です。掲載しているライバーとポイントは11月の実績から作ったサンプルで、12月2日に11月分が確定したあと、12月の本データに差し替えます。",
+      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
-      "hero_sub": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁"
+      "hero_sub": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
+      "list_min_dia": 1,
+      "graduate_showcase": true,
+      "clear_keep_listed": true,
+      "clear_badge": {
+        "file": "dcl4_cleared.json",
+        "label": "🎓 {md} 昇格"
+      },
+      "graduate_label": "🎓 DCL3へ昇格",
+      "graduate_note": "昇格した方はランキングから外れ、DCL3 へ移ります（以降の順位は繰り上がります）",
+      "milestone_pt": 200000,
+      "clear_pt": 200000
     }
   ]
 }

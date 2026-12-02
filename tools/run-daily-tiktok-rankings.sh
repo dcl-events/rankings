@@ -54,7 +54,7 @@ YM="${MONTH/-/}"
 python3 tools/ensure_month_events.py --month "$MONTH" 2>>"$LOG" || fail "対象月イベントの用意に失敗"
 # サイト側の表示期間(period_end)も同じ日付に揃える
 # RISE2のidは2026-11から rise2（それ以前は newcomer）。両方渡して存在する方だけ更新させる。
-python3 tools/data_asof.py --set-events "tiktok-${YM}-newcomer,tiktok-${YM}-rise2,tiktok-${YM}-rise,tiktok-${YM}-rise3" \
+python3 tools/data_asof.py --set-events "tiktok-${YM}-newcomer,tiktok-${YM}-rise2,tiktok-${YM}-rise,tiktok-${YM}-rise3,tiktok-${YM}-dcl1,tiktok-${YM}-dcl2,tiktok-${YM}-dcl3,tiktok-${YM}-dcl4" \
   >/dev/null 2>>"$LOG" || fail "period_end の更新に失敗"
 say "===== 開始 (month=$MONTH date=$DATE) ====="
 
@@ -63,18 +63,31 @@ say "===== 開始 (month=$MONTH date=$DATE) ====="
 "$HOME/Claude/pococha/.venv/bin/python" tools/battle_dm.py >>"$LOG" 2>&1 \
   && say "battle_dm.json 更新OK" || say "⚠️ バトルDM可の取り込みに失敗（前回値のまま続行）"
 
-# 1-0. ⚡️DCL RISE3⚡️（最下位リーグ／ハートミー加点）。RISE2より先に走らせる＝
-#      当月クリア者(data/rise3_cleared.json)をRISE2が「即エントリー」として拾えるようにするため。
-R3="$(python3 tools/daily_rise3.py --month "$MONTH" --date "$DATE" --bare 2>>"$LOG")"
-[ -n "$R3" ] || say "⚠️ RISE3生成失敗（前回値のまま続行）"
+# 1. ランキング生成。2026-12からは DCL LEAGUE（DCL1〜DCL4）、それ以前は従来のRISE。
+#    DCLは下のリーグから走らせる＝昇格記録(data/dcl<N>_cleared.json)を上のリーグが拾えるようにするため。
+DCL=0; R3=""; BEG=""; RISE=""; D1=""; D2=""; D3=""; D4=""
+if [[ "$MONTH" > "2026-11" ]]; then
+  DCL=1
+  for L in 4 3 2 1; do
+    OUT="$(python3 tools/daily_dcl.py --league "$L" --month "$MONTH" --date "$DATE" --bare 2>>"$LOG")"
+    [ -n "$OUT" ] || fail "DCL${L} 生成失敗（前月ptの凍結漏れ／TSV無し等）"
+    eval "D${L}=\$OUT"
+  done
+  say "DCL LEAGUE 生成OK（DCL1〜DCL4）"
+else
+  # 1-0. ⚡️DCL RISE3⚡️（最下位リーグ／ハートミー加点）。RISE2より先に走らせる＝
+  #      当月クリア者(data/rise3_cleared.json)をRISE2が「即エントリー」として拾えるようにするため。
+  R3="$(python3 tools/daily_rise3.py --month "$MONTH" --date "$DATE" --bare 2>>"$LOG")"
+  [ -n "$R3" ] || say "⚠️ RISE3生成失敗（前回値のまま続行）"
 
-# 1. ビギナー（当月10万pt到達で卒業→7日猶予後に自動で掲載終了）※最新stampで合算順を計算
-BEG="$(python3 tools/daily_beginner.py --month "$MONTH" --floor 1000 --date "$DATE" --bare 2>>"$LOG")"
-[ -n "$BEG" ] || fail "ビギナー生成失敗（データTSVが見つからない等）"
+  # 1. ビギナー（当月10万pt到達で卒業→7日猶予後に自動で掲載終了）※最新stampで合算順を計算
+  BEG="$(python3 tools/daily_beginner.py --month "$MONTH" --floor 1000 --date "$DATE" --bare 2>>"$LOG")"
+  [ -n "$BEG" ] || fail "ビギナー生成失敗（データTSVが見つからない等）"
 
-# 2. ⚡️DCL RISE⚡️（中間層＋当月10万pt超えは即時ピック）※最新stampで合算順を計算
-RISE="$(python3 tools/daily_rise.py --month "$MONTH" --floor 1 --date "$DATE" --bare 2>>"$LOG")"
-[ -n "$RISE" ] || fail "RISE生成失敗（データTSVが見つからない等）"
+  # 2. ⚡️DCL RISE⚡️（中間層＋当月10万pt超えは即時ピック）※最新stampで合算順を計算
+  RISE="$(python3 tools/daily_rise.py --month "$MONTH" --floor 1 --date "$DATE" --bare 2>>"$LOG")"
+  [ -n "$RISE" ] || fail "RISE生成失敗（データTSVが見つからない等）"
+fi
 
 # 2-5. RISEチェックシート更新（★daily_rise3/beginner/rise の後＝今朝のsnapshotを読むため）。
 #      当月ダイヤ等を最新化し、ランキング列=前月ptでRISE卒業/1/2/3を振り分け、
@@ -115,15 +128,27 @@ python3 build.py >>"$LOG" 2>&1 || fail "build失敗"
 #    .git の中なので git add -A で公開されることはない。
 PENDING_DIR="$REPO/.git/pending-rankings"
 PENDING="$PENDING_DIR/${MONTH}_${DATE//\//-}"
-if [ -f "$PENDING.beg" ] && [ -f "$PENDING.rise" ]; then
+if [ "$DCL" = 1 ]; then
+  if [ -f "$PENDING.d1" ] && [ -f "$PENDING.d4" ]; then
+    D1="$(cat "$PENDING.d1")"; D2="$(cat "$PENDING.d2")"
+    D3="$(cat "$PENDING.d3")"; D4="$(cat "$PENDING.d4")"
+    say "前回 push 失敗時に保存した変動本文を使用（$PENDING）"
+  fi
+elif [ -f "$PENDING.beg" ] && [ -f "$PENDING.rise" ]; then
   BEG="$(cat "$PENDING.beg")"; RISE="$(cat "$PENDING.rise")"
   [ -f "$PENDING.r3" ] && R3="$(cat "$PENDING.r3")"
   say "前回 push 失敗時に保存した変動本文を使用（$PENDING）"
 fi
 save_pending(){
-  mkdir -p "$PENDING_DIR" && printf '%s\n' "$R3" > "$PENDING.r3" \
-    && printf '%s\n' "$BEG" > "$PENDING.beg" && printf '%s\n' "$RISE" > "$PENDING.rise" \
-    && say "変動本文を保存（$PENDING）" || say "⚠️ 変動本文の保存に失敗"
+  mkdir -p "$PENDING_DIR" || { say "⚠️ 変動本文の保存に失敗"; return; }
+  if [ "$DCL" = 1 ]; then
+    printf '%s\n' "$D1" > "$PENDING.d1"; printf '%s\n' "$D2" > "$PENDING.d2"
+    printf '%s\n' "$D3" > "$PENDING.d3"; printf '%s\n' "$D4" > "$PENDING.d4"
+  else
+    printf '%s\n' "$R3" > "$PENDING.r3"
+    printf '%s\n' "$BEG" > "$PENDING.beg"; printf '%s\n' "$RISE" > "$PENDING.rise"
+  fi
+  say "変動本文を保存（$PENDING）"
 }
 if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git status --porcelain)" ]; then
   git add -A && git commit -q -m "daily: ビギナー＋RISE ランキング更新 ($MONTH / $DATE)" \
@@ -143,7 +168,8 @@ else
   say "未送信コミットなし（pushスキップ）"
 fi
 # 送信できたので保存分は不要（古い期間末のものもまとめて片付ける）
-rm -f "$REPO/.git/pending-rankings/"*.beg "$REPO/.git/pending-rankings/"*.rise 2>/dev/null
+rm -f "$REPO/.git/pending-rankings/"*.beg "$REPO/.git/pending-rankings/"*.rise \
+      "$REPO/.git/pending-rankings/"*.r3 "$REPO/.git/pending-rankings/"*.d[1-4] 2>/dev/null
 rmdir "$REPO/.git/pending-rankings" 2>/dev/null
 
 say "===== 完了 ====="
@@ -157,22 +183,36 @@ say "===== 完了 ====="
 #      細かい順位アップ（◯人抜きの一覧）はSlackに出さずスプレッドシートで見てもらう。
 #      スレッドは tools/slack_notice.py が組み立てる（RISE昇格・RISE1卒業・RISE3新規参加・スプシ3枚）。
 #      各日次スクリプトの詳細本文（順位変動つき）はログにだけ残す。
-beg_head="$(printf '%s\n' "$BEG" | head -2)"   # 🌱見出し＋URL
-rise_head="$(printf '%s\n' "$RISE" | head -2)"  # ⚡️見出し＋URL
-r3_head="$(printf '%s\n' "$R3" | head -2)"      # ⚡️RISE3見出し＋URL
-{
-  echo "----- 日次スクリプトの詳細本文（Slackには出さない） -----"
-  printf '%s\n\n' "$RISE"; printf '%s\n\n' "$BEG"; printf '%s\n' "$R3"
-} >>"$LOG"
+if [ "$DCL" = 1 ]; then
+  {
+    echo "----- 日次スクリプトの詳細本文（Slackには出さない） -----"
+    printf '%s\n\n' "$D1"; printf '%s\n\n' "$D2"; printf '%s\n\n' "$D3"; printf '%s\n' "$D4"
+  } >>"$LOG"
+else
+  beg_head="$(printf '%s\n' "$BEG" | head -2)"   # 🌱見出し＋URL
+  rise_head="$(printf '%s\n' "$RISE" | head -2)"  # ⚡️見出し＋URL
+  r3_head="$(printf '%s\n' "$R3" | head -2)"      # ⚡️RISE3見出し＋URL
+  {
+    echo "----- 日次スクリプトの詳細本文（Slackには出さない） -----"
+    printf '%s\n\n' "$RISE"; printf '%s\n\n' "$BEG"; printf '%s\n' "$R3"
+  } >>"$LOG"
+fi
 
-# --- 親メッセージ（短く：見出し＋メンション＋3つのURLだけ） ---
+# --- 親メッセージ（短く：見出し＋メンション＋各リーグのURLだけ） ---
 printf '%s\n' "📊 TikTok LIVE ランキング更新（${DATE}時点）"
 printf '%s\n' "<@U0A6WU3P3LL> <@U097QG2V1JQ> <@U0A973X8H6C>"
 [ -n "$STALE_NOTE" ] && printf '%s\n' "$STALE_NOTE"
 printf '\n'
-printf '%s\n\n' "$rise_head"
-printf '%s\n' "$beg_head"
-[ -n "$R3" ] && printf '\n%s\n' "$r3_head"
+if [ "$DCL" = 1 ]; then
+  printf '%s\n\n' "$(printf '%s\n' "$D1" | head -2)"
+  printf '%s\n\n' "$(printf '%s\n' "$D2" | head -2)"
+  printf '%s\n\n' "$(printf '%s\n' "$D3" | head -2)"
+  printf '%s\n' "$(printf '%s\n' "$D4" | head -2)"
+else
+  printf '%s\n\n' "$rise_head"
+  printf '%s\n' "$beg_head"
+  [ -n "$R3" ] && printf '\n%s\n' "$r3_head"
+fi
 
 printf '\n%s\n' "===THREAD==="
 

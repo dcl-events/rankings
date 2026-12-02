@@ -30,6 +30,7 @@ import argparse
 import csv
 import glob
 import json
+import io
 import os
 import re
 import subprocess
@@ -61,7 +62,17 @@ C_DIFF = HEADER.index("順位変動")
 C_CLEAR = HEADER.index("昇格・卒業")
 
 # リーグ → (snapshotファイル, タブgid, events.jsonのid接尾辞, クリア記録ファイル, クリア時の表記)
-LEAGUES = {
+# 2026-12からは DCL LEAGUE。どちらを書くかは dcl4_snapshot.json の月で自動判定する。
+LEAGUES_DCL = {
+    "dcl1": ("dcl1_snapshot.json", 25787704, "dcl1", "", ""),          # DCL1に昇格は無い
+    "dcl2": ("dcl2_snapshot.json", 383354794, "dcl2",
+             "dcl2_cleared.json", "DCL1へ昇格"),
+    "dcl3": ("dcl3_snapshot.json", 1477837097, "dcl3",
+             "dcl3_cleared.json", "DCL2へ昇格"),
+    "dcl4": ("dcl4_snapshot.json", 1968425276, "dcl4",
+             "dcl4_cleared.json", "DCL3へ昇格"),
+}
+LEAGUES_RISE = {
     "rise1": ("rise_snapshot.json", 985924559, "rise",
               "rise_milestone.json", "RISE卒業"),
     "rise2": ("beginner_snapshot.json", 1431297116, "rise2",
@@ -69,6 +80,7 @@ LEAGUES = {
     "rise3": ("rise3_snapshot.json", 154264078, "rise3",
               "rise3_cleared.json", "RISE2へ昇格"),
 }
+LEAGUES = LEAGUES_RISE          # main() で当月に合わせて差し替える
 # クリア日の持ち方がリーグごとに違う（rise3=cleared_on / rise2=graduated_on / rise1=achieved_on）
 DATE_KEYS = ("cleared_on", "graduated_on", "achieved_on")
 
@@ -162,6 +174,8 @@ def prev_from_git(fname):
 
 def load_clears(fname, month, label):
     """クリエイターID → 「11/4 RISE2へ昇格」。該当月の記録だけを使う。"""
+    if not fname:
+        return {}                                   # 昇格の無いリーグ（DCL1）
     try:
         doc = json.load(open(os.path.join(DATA, fname), encoding="utf-8"))
     except Exception as e:
@@ -290,9 +304,20 @@ def main():
     ap.add_argument("--month", default="")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    global LEAGUES
+    try:
+        m = json.load(io.open(os.path.join(DATA, "dcl4_snapshot.json"), encoding="utf-8"))
+        dcl = (m.get("month") or "") >= "2026-12"
+    except Exception:
+        dcl = False
+    if dcl:
+        LEAGUES = LEAGUES_DCL
+        if a.league == "rise1,rise2,rise3":          # 既定のままなら4リーグへ
+            a.league = "dcl1,dcl2,dcl3,dcl4"
+        print("📘 DCL LEAGUE のタブへ書き出します（DCL1〜DCL4）")
     targets = [x for x in a.league.split(",") if x in LEAGUES]
     if not targets:
-        raise SystemExit("❌ --league は rise1,rise2,rise3 のいずれか")
+        raise SystemExit(f"❌ --league は {','.join(LEAGUES)} のいずれか")
 
     tsv, tsv_path = load_tsv()
     print(f"📄 TSV: {os.path.basename(tsv_path)}（{len(tsv)}名）")

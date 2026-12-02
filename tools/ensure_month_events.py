@@ -67,6 +67,11 @@ def main():
         else: sys.exit(f"unknown arg: {args[i]}")
     if not re.fullmatch(r"\d{4}-\d{2}", month):
         sys.exit("--month YYYY-MM が必要です")
+    # 2026-12からは DCL LEAGUE（DCL1〜DCL4）。RISEの複製を作ると12月のページが二重になるので止める。
+    # DCLのイベントは events.json に直接置いてある（design/make_draft.py が雛形を作る）。
+    if month >= "2026-12":
+        print(f"{month} は DCL LEAGUE のためRISEイベントの自動生成はしない（既存のDCLイベントを使う）")
+        return
     for line in ensure(month) or [f"{month}: イベントは既にあります（新規作成なし）"]:
         print(line, file=sys.stderr)
 

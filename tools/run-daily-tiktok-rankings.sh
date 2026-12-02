@@ -223,7 +223,15 @@ if [ -n "$NOTICE" ]; then
 else
   say "⚠️ slack_notice.py が空（スレッドはスプシURLだけ出す）"
   printf '%s\n' "📄 順位の詳細（当日順位・前日順位・◯人抜き）はスプレッドシートで確認"
-  printf '%s\n' "RISE1 https://docs.google.com/spreadsheets/d/1A-WSX4mteR-E5kY8V82dTUqoTcD0GDLA0Uq0qiDTzh4/edit?gid=985924559#gid=985924559"
-  printf '%s\n' "RISE2 https://docs.google.com/spreadsheets/d/1A-WSX4mteR-E5kY8V82dTUqoTcD0GDLA0Uq0qiDTzh4/edit?gid=1431297116#gid=1431297116"
-  printf '%s\n' "RISE3 https://docs.google.com/spreadsheets/d/1A-WSX4mteR-E5kY8V82dTUqoTcD0GDLA0Uq0qiDTzh4/edit?gid=154264078#gid=154264078"
+  SS="https://docs.google.com/spreadsheets/d/1A-WSX4mteR-E5kY8V82dTUqoTcD0GDLA0Uq0qiDTzh4/edit?gid="
+  if [ "$DCL" = 1 ]; then
+    printf '%s\n' "DCL1 ${SS}25787704#gid=25787704"
+    printf '%s\n' "DCL2 ${SS}383354794#gid=383354794"
+    printf '%s\n' "DCL3 ${SS}1477837097#gid=1477837097"
+    printf '%s\n' "DCL4 ${SS}1968425276#gid=1968425276"
+  else
+    printf '%s\n' "RISE1 ${SS}985924559#gid=985924559"
+    printf '%s\n' "RISE2 ${SS}1431297116#gid=1431297116"
+    printf '%s\n' "RISE3 ${SS}154264078#gid=154264078"
+  fi
 fi

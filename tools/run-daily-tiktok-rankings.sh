@@ -49,6 +49,11 @@ DATE="$(python3 tools/data_asof.py --fmt md 2>>"$LOG")"
 # 前月のイベント/CSVはそのまま残る（＝最終状態で凍結アーカイブ）。
 MONTH="$(python3 tools/data_asof.py --fmt month 2>>"$LOG")"
 [ -n "$MONTH" ] || fail "対象月の判定に失敗（TSVが見つからない等）"
+# クリア/昇格の記録日は「実行日」ではなく「データ期間末」にする（★2026-12-03 ユーザー指摘で修正）。
+# 実行日だと、12/2の実行で11/30ぶんのデータを読んだときに「12/2クリア」と記録され、
+# 12月に動いていないRISEに12月の日付が付いてしまう。
+ASOF="$(python3 tools/data_asof.py 2>>"$LOG")"
+[ -n "$ASOF" ] || fail "データ期間末(YYYY-MM-DD)の判定に失敗"
 YM="${MONTH/-/}"
 # 対象月のイベントがevents.jsonに無ければ前月から複製して用意する
 python3 tools/ensure_month_events.py --month "$MONTH" 2>>"$LOG" || fail "対象月イベントの用意に失敗"
@@ -69,7 +74,7 @@ DCL=0; R3=""; BEG=""; RISE=""; D1=""; D2=""; D3=""; D4=""
 if [[ "$MONTH" > "2026-11" ]]; then
   DCL=1
   for L in 4 3 2 1; do
-    OUT="$(python3 tools/daily_dcl.py --league "$L" --month "$MONTH" --date "$DATE" --bare 2>>"$LOG")"
+    OUT="$(python3 tools/daily_dcl.py --league "$L" --month "$MONTH" --date "$DATE" --asof "$ASOF" --bare 2>>"$LOG")"
     [ -n "$OUT" ] || fail "DCL${L} 生成失敗（前月ptの凍結漏れ／TSV無し等）"
     eval "D${L}=\$OUT"
   done
@@ -77,15 +82,15 @@ if [[ "$MONTH" > "2026-11" ]]; then
 else
   # 1-0. ⚡️DCL RISE3⚡️（最下位リーグ／ハートミー加点）。RISE2より先に走らせる＝
   #      当月クリア者(data/rise3_cleared.json)をRISE2が「即エントリー」として拾えるようにするため。
-  R3="$(python3 tools/daily_rise3.py --month "$MONTH" --date "$DATE" --bare 2>>"$LOG")"
+  R3="$(python3 tools/daily_rise3.py --month "$MONTH" --date "$DATE" --asof "$ASOF" --bare 2>>"$LOG")"
   [ -n "$R3" ] || say "⚠️ RISE3生成失敗（前回値のまま続行）"
 
   # 1. ビギナー（当月10万pt到達で卒業→7日猶予後に自動で掲載終了）※最新stampで合算順を計算
-  BEG="$(python3 tools/daily_beginner.py --month "$MONTH" --floor 1000 --date "$DATE" --bare 2>>"$LOG")"
+  BEG="$(python3 tools/daily_beginner.py --month "$MONTH" --floor 1000 --date "$DATE" --asof "$ASOF" --bare 2>>"$LOG")"
   [ -n "$BEG" ] || fail "ビギナー生成失敗（データTSVが見つからない等）"
 
   # 2. ⚡️DCL RISE⚡️（中間層＋当月10万pt超えは即時ピック）※最新stampで合算順を計算
-  RISE="$(python3 tools/daily_rise.py --month "$MONTH" --floor 1 --date "$DATE" --bare 2>>"$LOG")"
+  RISE="$(python3 tools/daily_rise.py --month "$MONTH" --floor 1 --date "$DATE" --asof "$ASOF" --bare 2>>"$LOG")"
   [ -n "$RISE" ] || fail "RISE生成失敗（データTSVが見つからない等）"
 fi
 
@@ -217,7 +222,7 @@ fi
 printf '\n%s\n' "===THREAD==="
 
 # --- スレッド返信（昇格・卒業／新規参加／スプシURL。メンションは付けない） ---
-NOTICE="$(python3 tools/slack_notice.py 2>>"$LOG")"
+NOTICE="$(python3 tools/slack_notice.py --date "$ASOF" 2>>"$LOG")"
 if [ -n "$NOTICE" ]; then
   printf '%s\n' "$NOTICE"
 else

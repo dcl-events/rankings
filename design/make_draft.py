@@ -198,8 +198,6 @@ def event(lg, n_rows):
             {"h": "昇格ルール" if lg["up"] else "リーグについて", "items": [lg["clear"]]},
             {"h": "ポイントルール", "items": POINT_RULES},
         ],
-        "links": [{"label": "⚡ TikTok LIVE 公式イベントはこちら",
-                   "url": "https://dcl-event.github.io/dcl-tiktok-event-calendar/"}],
         "theme": {k: v for k, v in {
             "logo": f"assets/{key}_logo.png",
             "favicon": "assets/dcl_league_favicon.png",   # 余白を落とした正方形（タブで潰れないように）

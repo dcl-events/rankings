@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """クリア（昇格・卒業）日を **実際にラインを超えた日＝達成日** に直す。
 
-  python3 tools/fix_clear_dates.py --month 2026-11 [--apply]
+  python3 tools/fix_clear_dates.py --month 2026-11 [--apply]   # RISE
+  python3 tools/fix_clear_dates.py --month 2026-12 [--apply]   # DCL LEAGUE
 
 これまでは「検知した実行日」を記録していたため、Backstageの2日遅れぶん後ろにズレていた
 （例: 11/4の実行で11/2ぶんのデータを読んで「11/4クリア」）。
@@ -34,11 +35,17 @@ DATE_KEYS = ("cleared_on", "graduated_on", "achieved_on")
 MD_KEYS = {"cleared_on": "clear_md", "graduated_on": "grad_md", "achieved_on": "achieved_md"}
 
 # (記録ファイル, ライン, ハートミー単価(0なら無し), 掲載猶予日数)
-SRC = [
+# 〜2026-11 の RISE（式は当時のまま）
+SRC_RISE = [
     ("rise3_cleared.json", 200000, 5000, 1),
     ("beginner_graduated.json", 2000000, 0, 7),
     ("rise_milestone.json", 4000000, 0, None),
 ]
+# 2026-12〜 の DCL LEAGUE。式は tools/dcl_points.py（4リーグ共通）、ラインは PROMOTE。
+# DCL1に昇格は無いので記録ファイルも無い。猶予はDCLでは使わない（昇格者は枠に残す）。
+SRC_DCL = [("dcl4_cleared.json", 200000, None, None),
+           ("dcl3_cleared.json", 800000, None, None),
+           ("dcl2_cleared.json", 3000000, None, None)]
 
 
 def toint(v):
@@ -98,19 +105,27 @@ def main():
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
 
+    dcl = a.month >= "2026-12"
+    SRC = SRC_DCL if dcl else SRC_RISE
+    if dcl:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from dcl_points import calc_pt as dcl_calc_pt
     tsvs = daily_tsvs(a.month)
     if not tsvs:
         raise SystemExit(f"❌ {a.month} のTSVが無い")
     print(f"{a.month} の日次TSV {len(tsvs)}本（{tsvs[0][0]} 〜 {tsvs[-1][0]}）")
 
-    # 日ごとの pt を一度だけ読む（ハートミー単価別に2通り）
-    pts = {0: {}, 5000: {}}      # 単価 → {データ期間末: {cid: pt}}
+    # 日ごとの pt を一度だけ読む（RISEはハートミー単価別に2通り／DCLは共通式1通り）
+    pts = {None: {}} if dcl else {0: {}, 5000: {}}   # 単価 → {データ期間末: {cid: pt}}
     for asof, path in tsvs:
         with io.open(path, encoding="utf-8") as f:
             rows = list(csv.DictReader(f, delimiter="\t"))
+        rows = [r for r in rows if (r.get("クリエイターID") or "").strip().isdigit()]
         for hp in pts:
-            pts[hp][asof] = {(r.get("クリエイターID") or "").strip(): calc_pt(r, hp)
-                             for r in rows if (r.get("クリエイターID") or "").strip().isdigit()}
+            pts[hp][asof] = {
+                (r.get("クリエイターID") or "").strip():
+                    (dcl_calc_pt(r)[0] if hp is None else calc_pt(r, hp))
+                for r in rows}
     days = [d for d, _ in tsvs]
 
     for fname, line, heart_pt, grace in SRC:
@@ -119,7 +134,8 @@ def main():
         if doc.get("month") != a.month:
             print(f"-- {fname}: 月が {doc.get('month')} なので対象外")
             continue
-        print(f"-- {fname}（ライン {line:,}pt・ハートミー {heart_pt:,}pt/人）")
+        print(f"-- {fname}（ライン {line:,}pt"
+              + ("・DCL共通式）" if heart_pt is None else f"・ハートミー {heart_pt:,}pt/人）"))
         changed = 0
         for cid, v in (doc.get("livers") or {}).items():
             k = next((x for x in DATE_KEYS if x in v), None)

@@ -794,7 +794,7 @@
       "data_file": "tiktok-202612-dcl1.csv",
       "title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
       "period_start": "2026-12-01",
-      "period_end": "2026-12-31",
+      "period_end": "2026-12-01",
       "score_field": "point",
       "score_label": "🎁point",
       "time_field": "livetime",
@@ -862,7 +862,6 @@
         "top1glow": "rgba(108,197,232,.34)",
         "top1glow2": "rgba(70,165,215,.24)"
       },
-      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
       "hero_sub": "🏆DCL LEAGUE　DCL1🏆12月ランキング🎁",
       "list_min_dia": 1
@@ -874,7 +873,7 @@
       "data_file": "tiktok-202612-dcl2.csv",
       "title": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
       "period_start": "2026-12-01",
-      "period_end": "2026-12-31",
+      "period_end": "2026-12-01",
       "score_field": "point",
       "score_label": "🎁point",
       "time_field": "livetime",
@@ -939,7 +938,6 @@
         "accent": "#b08426",
         "accent2": "#f0cf7a"
       },
-      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
       "hero_sub": "🏆DCL LEAGUE　DCL2🏆12月ランキング🎁",
       "list_min_dia": 1,
@@ -961,7 +959,7 @@
       "data_file": "tiktok-202612-dcl3.csv",
       "title": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
       "period_start": "2026-12-01",
-      "period_end": "2026-12-31",
+      "period_end": "2026-12-01",
       "score_field": "point",
       "score_label": "🎁point",
       "time_field": "livetime",
@@ -1026,7 +1024,6 @@
         "accent": "#6b7684",
         "accent2": "#b9c3cd"
       },
-      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
       "hero_sub": "🏆DCL LEAGUE　DCL3🏆12月ランキング🎁",
       "list_min_dia": 1,
@@ -1048,7 +1045,7 @@
       "data_file": "tiktok-202612-dcl4.csv",
       "title": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
       "period_start": "2026-12-01",
-      "period_end": "2026-12-31",
+      "period_end": "2026-12-01",
       "score_field": "point",
       "score_label": "🎁point",
       "time_field": "livetime",
@@ -1113,7 +1110,6 @@
         "accent": "#7b8694",
         "accent2": "#c9ced6"
       },
-      "topnote": "※ 12月の集計は12月3日の朝から入ります。それまでは11月の実績で作った表示見本です（ライバーとポイントはサンプル）。",
       "card_title": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
       "hero_sub": "🏆DCL LEAGUE　DCL4🏆12月ランキング🎁",
       "list_min_dia": 1,

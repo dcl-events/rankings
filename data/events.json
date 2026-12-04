@@ -1099,6 +1099,36 @@
       "graduate_note": "昇格した方はランキングから外れ、DCL3 へ移ります（以降の順位は繰り上がります）",
       "milestone_pt": 200000,
       "clear_pt": 200000
+    },
+    {
+      "id": "pococha-202612-dcl-silver",
+      "platform": "Pococha",
+      "static": true,
+      "order": 10,
+      "card_url": "https://liver.dcl-lrm.com/static/pococha-dcl-league-silver-202612.html",
+      "title": "🏆DCL LEAGUE  SILVER🏆12月ランキング",
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-31",
+      "theme": {
+        "accent": "#7b8694",
+        "accent2": "#c9d0d9",
+        "label": "Pococha"
+      }
+    },
+    {
+      "id": "pococha-202612-dcl-bronze",
+      "platform": "Pococha",
+      "static": true,
+      "order": 20,
+      "card_url": "https://liver.dcl-lrm.com/static/pococha-dcl-league-bronze-202612.html",
+      "title": "🏆DCL LEAGUE  BRONZE🏆12月ランキング",
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-31",
+      "theme": {
+        "accent": "#a86530",
+        "accent2": "#dfa67a",
+        "label": "Pococha"
+      }
     }
   ]
 }

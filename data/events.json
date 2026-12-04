@@ -1129,6 +1129,21 @@
         "accent2": "#dfa67a",
         "label": "Pococha"
       }
+    },
+    {
+      "id": "pococha-202612-dcl-gold",
+      "platform": "Pococha",
+      "static": true,
+      "order": 5,
+      "card_url": "https://liver.dcl-lrm.com/static/pococha-dcl-league-gold-202612.html",
+      "title": "🏆DCL LEAGUE  GOLD🏆12月ランキング",
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-31",
+      "theme": {
+        "accent": "#b8891f",
+        "accent2": "#dcb64f",
+        "label": "Pococha"
+      }
     }
   ]
 }

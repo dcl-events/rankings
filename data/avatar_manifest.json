@@ -101,9 +101,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "akkin_001": {
-   "hash": "96e71eab89382000b6db52963e0888b4",
-   "bytes": 3016,
-   "fetched": "2026-11-16 14:59"
+   "hash": "3b773a5000838e697f793425298436b1",
+   "bytes": 2072,
+   "fetched": "2026-12-06 10:22"
   },
   "alice20370": {
    "hash": "43b9d80fba975d3b4523c19cf83c174f",
@@ -696,9 +696,9 @@
    "fetched": "2026-11-21 10:58"
   },
   "herios33": {
-   "hash": "2aa2bfa74c769f13f28f4b15e7b26cc6",
-   "bytes": 2030,
-   "fetched": "2026-11-29 11:07"
+   "hash": "40363d8a12e18815dfa8dc73539d41a2",
+   "bytes": 4508,
+   "fetched": "2026-12-06 10:22"
   },
   "mashu_cloud": {
    "hash": "30ed0808d3d71305d1d4b7ad7efed39d",
@@ -914,7 +914,17 @@
    "hash": "698d0e48c608a4d592425b16a40db142",
    "bytes": 2346,
    "fetched": "2026-12-05 11:21"
+  },
+  "kahoyonetsu": {
+   "hash": "6acb9d98b68dcdc0d4cb2a1ad2d725de",
+   "bytes": 2252,
+   "fetched": "2026-12-06 10:22"
+  },
+  "user9704947187495": {
+   "hash": "9ed90129dfb7ad5a6a497c7a8f726acf",
+   "bytes": 3726,
+   "fetched": "2026-12-06 10:22"
   }
  },
- "updated": "2026-12-05 11:21"
+ "updated": "2026-12-06 10:22"
 }

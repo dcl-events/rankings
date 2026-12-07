@@ -521,9 +521,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "sizuyayuu_": {
-   "hash": "ccfa8fecd345fd6495691450cf8bb155",
-   "bytes": 998,
-   "fetched": "2026-11-19 10:21"
+   "hash": "0304f2e445fe64b19574c72b6762d36c",
+   "bytes": 1360,
+   "fetched": "2026-12-07 10:19"
   },
   "somu03150": {
    "hash": "ff3f85f8f921791ece9dd29cc9c77100",
@@ -924,7 +924,12 @@
    "hash": "9ed90129dfb7ad5a6a497c7a8f726acf",
    "bytes": 3726,
    "fetched": "2026-12-06 10:22"
+  },
+  "rinne_502": {
+   "hash": "68454b879544271b1368058c119ffa3b",
+   "bytes": 1890,
+   "fetched": "2026-12-07 10:19"
   }
  },
- "updated": "2026-12-06 10:22"
+ "updated": "2026-12-07 10:19"
 }

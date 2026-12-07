@@ -114,6 +114,17 @@ else
   say "RISE1/2/3タブ 書き出しOK"
 fi
 
+# 2-7. その日のDCLランキングを保存用スプレッドシートの「日付タブ」に積む（2026-12〜）。
+#      DCL1〜4タブは毎朝洗い替えで前日が残らないので、1日1タブで履歴を残す。
+#      失敗しても非致命（ランキング公開は止めない）。
+if [[ "$MONTH" > "2026-11" ]]; then
+  if ! "$HOME/Claude/pococha/.venv/bin/python" tools/archive_dcl_daily.py >>"$LOG" 2>&1; then
+    say "⚠️ DCL日付タブへの保存に失敗（続行）"
+  else
+    say "DCL日付タブ 保存OK（$ASOF）"
+  fi
+fi
+
 # 2-8. ライバーのアイコン画像を docs/assets/avatars/ に落とす（events.json の icons:true のイベント分だけ＝
 #      2026-11はRISE1のみ先行）。URLを回収するのは run-daily.sh（tiktok-automation）の 2-c で、
 #      署名付きURLは時間が経つと403になるので同じ朝のうちにここで画像化する。

@@ -45,6 +45,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, "data")
 TSV_DIR = os.path.expanduser("~/Claude/tiktok-automation/out")
 ARCHIVE_ID = "11UEzlqPTaluJbzHk3j4txelv4fLA2-GlJVmmuxMJAZs"   # 保存用スプレッドシート
+ARCHIVE_URL = ("https://docs.google.com/spreadsheets/d/" + ARCHIVE_ID
+               + "/edit?gid={gid}#gid={gid}")
+STATE = os.path.join(DATA, "archive_dcl_last.json")       # Slackスレッド報告用の記録
+KEEP_DAYS = 45
 TAB_FMT = "%Y-%m-%d"
 
 HEADER = ["ライバー名", "バックステージリンク", "Liny URL", "データ期間", "クリエイターID",
@@ -204,7 +208,7 @@ def write_tab(gc, title, rows, dry=False):
         print(f"  [dry-run] タブ「{title}」に {len(rows)}行（見出し2行を除く）")
         for r in rows[:3]:
             print("     ", " | ".join(str(c) for c in (r[0], r[7], r[8], r[9], r[10], r[11])))
-        return
+        return None
     sh = gc.open_by_key(ARCHIVE_ID)
     ws = next((w for w in sh.worksheets() if w.title == title), None)
     if ws is None:
@@ -226,6 +230,7 @@ def write_tab(gc, title, rows, dry=False):
         if vals:
             ws.update(range_name=f"{letter}3:{letter}{len(body)}", values=vals,
                       value_input_option="USER_ENTERED")
+    return ws.id
 
 
 def main():
@@ -253,11 +258,26 @@ def main():
     firstbc = ex.load_first_broadcast(gc, ex.CHECK_GID_DCL)
     print(f"📅 初配信日: {len(firstbc)}名" + ("（dry-runなので空欄）" if gc is None else ""))
 
+    try:
+        state = json.load(io.open(STATE, encoding="utf-8"))
+    except Exception:
+        state = {}
+    days = state.setdefault("days", {})
+
     for d in targets:
         rows, src, stat = rows_for_date(d, commits, firstbc)
         title = datetime.strptime(d, "%Y-%m-%d").strftime(TAB_FMT)
-        write_tab(gc, title, rows, dry=a.dry_run)
+        gid = write_tab(gc, title, rows, dry=a.dry_run)
         print(f"✅ {title}: {len(rows)}名（{stat}）  ← {src}")
+        if not a.dry_run:
+            days[d] = {"tab": title, "gid": gid, "total": len(rows), "stat": stat,
+                       "url": ARCHIVE_URL.format(gid=gid),
+                       "saved_at": datetime.now(ex.JST).strftime("%Y-%m-%d %H:%M")}
+    if not a.dry_run:
+        for old in sorted(days)[:-KEEP_DAYS]:          # 記録は直近ぶんだけ残す
+            days.pop(old, None)
+        state["updated"] = datetime.now(ex.JST).strftime("%Y-%m-%d %H:%M")
+        json.dump(state, io.open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 0
 
 

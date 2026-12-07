@@ -48,6 +48,21 @@ CLEAR_SRC_DCL = [
     ("dcl2_cleared.json", "dcl2_snapshot.json", "DCL2 → DCL1 へ昇格（当月300万pt）"),
 ]
 DATE_KEYS = ("cleared_on", "graduated_on", "achieved_on")
+# 日別保存（tools/archive_dcl_daily.py が書く記録）
+ARCHIVE_STATE = "archive_dcl_last.json"
+
+
+def archive_lines(date):
+    """その日のぶんを保存用スプレッドシート（日付タブ）に積んだ結果を報告する。
+    tools/archive_dcl_daily.py が data/archive_dcl_last.json に書いた記録を読むだけ。"""
+    rec = (jload(ARCHIVE_STATE).get("days") or {}).get(date)
+    if not rec:
+        return []
+    stat = str(rec.get("stat") or "").replace("名", "")
+    return ["", "📚 日別の保存（この日のぶんを日付タブに追加）",
+            f"{rec.get('tab', date)} … {rec.get('total', 0)}名"
+            + (f"（{stat}）" if stat else ""),
+            rec.get("url", "")]
 
 
 def jload(name, default=None):
@@ -137,6 +152,9 @@ def main():
         msg += debuts_today(today, users, "dcl4", "🆕 DCL4 新規参加")
     else:
         msg += debuts_today(today, users)
+
+    if dcl:
+        msg += archive_lines(today)
 
     msg.append("")
     msg.append("📄 順位の詳細（当日順位・前日順位・◯人抜き）はスプレッドシートで確認")

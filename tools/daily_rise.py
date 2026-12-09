@@ -22,10 +22,6 @@ LIVE Match実績が無いため、前月ポイントは 先月ダイヤ×10 で�
 import sys, os, re, csv, glob, json
 from datetime import datetime, timedelta, timezone
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import excluded                  # 掲載NG（data/excluded_livers.json）
-
-NG = excluded.ids()
 
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -192,7 +188,6 @@ def main():
     for r in rows[1:]:
         if len(r) <= max(ID, N, D, L, LAST, AG, AH): continue
         if not str(r[ID]).strip().isdigit(): continue   # 退会ライバー（IDが「…退会しました」等）は除外
-        if str(r[ID]).strip() in NG: continue          # 掲載NG（data/excluded_livers.json）
         cur = toint(r[D]); ah = toint(r[AH]); ag = toint(r[AG])
         last_i = toint(r[LAST])
         if not new_model and last_i > LAST_MAX: continue   # 旧モデルのみ上位層(先月20万ダイヤ超)を除外

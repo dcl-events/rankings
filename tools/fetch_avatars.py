@@ -26,7 +26,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from avatars import av_key, av_filename  # noqa: E402
-import excluded                        # 掲載NG（data/excluded_livers.json）
 
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
@@ -104,10 +103,6 @@ def target_users(all_users=False):
                 if k:
                     want.add(k)
         print(f"  ・対象イベント {ev.get('id')}: 累計 {len(want)}名")
-    ng = {av_key(u) for u in excluded.users()}          # 掲載NGはアイコンも落とさない
-    if want & ng:
-        print(f"  ・掲載NGで除外: {len(want & ng)}名")
-        want -= ng
     return want
 
 

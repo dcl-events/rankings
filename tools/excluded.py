@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """掲載NGのライバー（data/excluded_livers.json）を読む。**ここが唯一の置き場所**。
 
-ランキングサイト（build.py）・日次スクリプト（daily_dcl / daily_beginner / daily_rise*）・
-スプレッドシート書き出し（export_rank_sheets / archive_dcl_daily）が共用する。
+★対象は DCL LEAGUE（DCL1〜DCL4）だけ。過去のRISE／ビギナー等のページには従来どおり載せる
+  （sukeaki指示 2026-12-09）。build.py は is_dcl_league() が真のイベントにだけ適用する。
+使うのは build.py・daily_dcl.py・export_rank_sheets.py・archive_dcl_daily.py の4つ。
 
   from excluded import ids, users, label
   if cid in ids():            # クリエイターIDで判定（主）

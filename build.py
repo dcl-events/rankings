@@ -75,6 +75,12 @@ def rows_from_pococha(ev_cfg, report):
     return rows, meta
 
 
+def is_dcl_league(ev_cfg):
+    """DCL LEAGUE（2026-12〜のDCL1〜DCL4）のイベントか。掲載NGの適用範囲の判定に使う。"""
+    return (ev_cfg.get("skin") == "dcl"
+            or bool(re.match(r"^tiktok-\d{6}-dcl[1-4]$", str(ev_cfg.get("id", "")))))
+
+
 def rows_from_csv(ev_cfg):
     """data/<file> を読み、score_field 列でランキング行を作る。
     数値化できない/0以下の行は除外（非アクティブ・#DIV/0! を落とす）。"""
@@ -93,7 +99,8 @@ def rows_from_csv(ev_cfg):
     # ※ 既存RISE3設定の heart_field は使わない（有効化すると本番の表示が変わるため）
     with open(path, encoding="utf-8") as f:
         raw = [r for r in csv.DictReader(f)]
-    ng = excluded.users()                      # 掲載NG（data/excluded_livers.json）
+    # 掲載NG（data/excluded_livers.json）。★DCL LEAGUEのページだけ＝過去のRISE/ビギナー等は従来どおり載せる
+    ng = excluded.users() if is_dcl_league(ev_cfg) else set()
     if ng:
         before = len(raw)
         raw = [r for r in raw

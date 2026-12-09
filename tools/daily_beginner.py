@@ -23,6 +23,11 @@ point = M×10 + AH×5 + AG×1000  （M=ダイヤ, AH=Matchダイヤ, AG=Match数
 import sys, os, re, csv, glob, json
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import excluded                  # 掲載NG（data/excluded_livers.json）
+
+NG = excluded.ids()
+
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAP = os.path.join(REPO, "data", "beginner_snapshot.json")
@@ -203,6 +208,7 @@ def main():
         join = r[J][:10]; is_new = join.startswith(month)
         cid = str(r[ID]).strip()
         if not cid.isdigit(): continue   # 退会ライバー（IDが「クリエイターがエージェンシーを退会しました」等）は除外
+        if cid in NG: continue           # 掲載NG（data/excluded_livers.json）
         if cur < 1 and not ALL_MEMBERS: continue   # 在籍＝掲載の月は当月0ダイヤでも載せる
         # 参加判定：前月ポイント<30万 or 当月デビュー（前月pt未生成時は先月ダイヤ<1万にフォールバック）
         if prev_pt:

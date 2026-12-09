@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "tools"))
 from avatars import av_relpath   # アイコン画像のファイル名ルール（tools/fetch_avatars.py と共通）
+import excluded                  # 掲載NG（data/excluded_livers.json）
 DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 POCOCHA_REPORT = ROOT.parent / "pococha" / "data" / "event_report.csv"
@@ -92,6 +93,13 @@ def rows_from_csv(ev_cfg):
     # ※ 既存RISE3設定の heart_field は使わない（有効化すると本番の表示が変わるため）
     with open(path, encoding="utf-8") as f:
         raw = [r for r in csv.DictReader(f)]
+    ng = excluded.users()                      # 掲載NG（data/excluded_livers.json）
+    if ng:
+        before = len(raw)
+        raw = [r for r in raw
+               if str(r.get("user", "")).strip().lstrip("@").lower() not in ng]
+        if len(raw) != before:
+            print(f"  掲載NGで除外: {before - len(raw)}名（{ev_cfg['data_file']}）")
     rows = []
     for r in raw:
         try:

@@ -29,6 +29,9 @@ import sys, os, re, csv, glob, json
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import excluded                  # 掲載NG（data/excluded_livers.json）
+
+NG = excluded.ids()
 import debut  # 参加日/参加時順位の共有モジュール（tools/debut.py）
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -185,6 +188,7 @@ def main():
         if len(r) <= max(ID, N, D, L, DAYS, FANS, AG, AH, U): continue
         cid = str(r[ID]).strip()
         if not cid.isdigit(): continue          # 退会ライバー（IDが文章）は除外
+        if cid in NG: continue                  # 掲載NG（data/excluded_livers.json）
         cur = toint(r[D])
         if cur < LIST_MIN_DIA: continue         # 掲載＝当月1ダイヤ以上（未配信者にハートミー加点を入れない）
         if prev_pt.get(cid, 0) >= ENTRY_MAX: continue   # 前月20万pt以上＝RISE2/RISE1の領域

@@ -32,6 +32,9 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import excluded                  # 掲載NG（data/excluded_livers.json）
+
+NG = excluded.ids()
 import debut                                  # 参加日/参加時順位（RISEと共用）
 from dcl_points import (BANDS, PROMOTE, calc_pt, band_of, league_of)
 
@@ -139,6 +142,8 @@ def main():
             cid = (r.get("クリエイターID") or "").strip()
             if not cid.isdigit():
                 continue                       # 退会ライバー（IDが文章）は除外
+            if cid in NG:
+                continue                       # 掲載NG（data/excluded_livers.json）
             nm = (r.get("ライバー名") or "").strip()
             us = (r.get("クリエイターのユーザー名") or "").strip()
             user_by_cid[cid] = us

@@ -40,6 +40,9 @@ from datetime import datetime, timedelta, timezone
 import gspread
 from google.oauth2.service_account import Credentials
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import excluded                  # 掲載NG（data/excluded_livers.json）
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, "data")
 TSV_DIR = os.path.expanduser("~/Claude/tiktok-automation/out")
@@ -151,7 +154,9 @@ def event_period(month, suffix):
 def snapshot(fname):
     p = os.path.join(DATA, fname)
     doc = json.load(open(p, encoding="utf-8"))
-    return doc.get("month", ""), (doc.get("ranks") or {})
+    ranks = {cid: v for cid, v in (doc.get("ranks") or {}).items()
+             if cid not in excluded.ids()}        # 掲載NGはシートにも出さない
+    return doc.get("month", ""), ranks
 
 
 def prev_from_git(fname):

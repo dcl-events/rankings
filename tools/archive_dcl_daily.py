@@ -111,7 +111,9 @@ def snapshot_at(commit, league):
     if not s:
         return "", {}
     doc = json.loads(s)
-    return doc.get("month", ""), (doc.get("ranks") or {})
+    ranks = {cid: v for cid, v in (doc.get("ranks") or {}).items()
+             if cid not in ex.excluded.ids()}     # 掲載NGは日付タブにも出さない
+    return doc.get("month", ""), ranks
 
 
 def clears_at(commit, league, month):

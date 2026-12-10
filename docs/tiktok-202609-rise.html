@@ -115,6 +115,11 @@ ul.rank.dcl li .ttcorner{background:#15161a;border-color:#15161a}
 /* バトルDM可：アクセント色の文字だと白基調で読めないので、TikTokボタンと同じ黒地＋白文字に */
 ul.rank.dcl li .bdm{background:#15161a;border-color:#15161a;color:#fff}
 ul.rank.dcl li .ttcorner:hover{background:#2d3038}
+/* 昇格枠（🎓）の中のTikTokボタンも同じ黒地にする。白基調だと淡い枠のままでは
+   ロゴの白レイヤーが飛んで“白っぽい四角”に見えてしまうため */
+.gradbox.dcl li .ttcorner{background:#15161a;border-color:#15161a}
+.gradbox.dcl li .ttcorner:hover{background:#2d3038}
+.gradbox.dcl li .bdm{background:#15161a;border-color:#15161a;color:#fff}
 /* 長い名前が右上のTikTokボタンに潜らないように＋1行で止めて高さを揃える */
 ul.rank.dcl li .nm{padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 1〜3位：白基調だと淡い背景では効かないので、金/銀/銅の縁・数字・メダルで見せる */
@@ -264,6 +269,23 @@ li.g3 .av{border-color:var(--bronze)}
 .gradbox .gsc{font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums;
   font-weight:700;font-size:16px;white-space:nowrap}
 .gradbox .gnote{margin-top:9px;font-size:11.5px;color:var(--muted);line-height:1.6}
+/* 昇格者が増えても縦に伸びないように、2日を過ぎた人はここに畳む */
+.gradbox .gpast{margin-top:2px}
+.gradbox .gpast>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;padding:11px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--pagebg,#fafafa);
+  font-size:12.5px;font-weight:700;color:var(--muted);user-select:none;
+  transition:border-color .15s,color .15s}
+.gradbox .gpast>summary::-webkit-details-marker{display:none}
+.gradbox .gpast>summary:hover{border-color:var(--accent);color:var(--ink,#22242a)}
+.gradbox .gpast .gpc{display:inline-flex;align-items:center;gap:5px;color:var(--accent);
+  font-weight:800;white-space:nowrap}
+.gradbox .gpast .gpc::after{content:"▾";font-size:11px;line-height:1}
+.gradbox .gpast[open]>summary{margin-bottom:2px}
+.gradbox .gpast[open] .gpc::after{content:"▴"}
+.gradbox .gpast[open] .gpc{font-size:0}
+.gradbox .gpast[open] .gpc::before{content:"閉じる";font-size:12.5px}
+.gradbox .gpast ul li:first-child{border-top:1px dashed var(--line)}
 .ranklead{font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 8px}
 
 /* ランキング下部のリンク */
@@ -314,6 +336,8 @@ li .sc{color:#fff}
 li .gap{color:var(--accent)}
 ul.rank li .ttcorner,ul.rank li .ttinline,.gradbox li .ttcorner{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
 ul.rank li .ttcorner:hover,.gradbox li .ttcorner:hover{background:rgba(255,255,255,.15)}
+.gradbox .gpast>summary{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+.gradbox .gpast>summary:hover{color:#fff}
 footer{color:#6f6f78}
 
 
@@ -332,7 +356,7 @@ footer{color:#6f6f78}
   <div class="meta">2026-09-01 〜 2026-09-30　／ 参加 27 名</div>
 </header>
 
-<div class="updated">最終更新: 2026-12-10 10:19 JST</div>
+<div class="updated">最終更新: 2026-12-10 11:05 JST</div>
 
 <details class="rules"><summary>📖 ランキングのルール</summary><div class="rbody"><div class="rsec"><div class="rh">参加ルール</div><ul><li>前月の獲得ダイヤが20万ダイヤ以下のライバー</li><li>前月の獲得ポイントが30万pt以上のライバー（上とあわせて両方を満たす方）</li><li>ビギナーを卒業（当月30万pt到達）したライバー（達成日から即エントリー）</li></ul></div><div class="rsec"><div class="rh">卒業ルール</div><ul><li>当月300万pt到達で卒業</li><li>卒業後は翌月から⚡️DCL RISE⚡️の対象外（さらに上のステージへ）</li></ul></div><div class="rsec"><div class="rh">ポイントルール</div><ul><li>通常ダイヤポイント：ダイヤ数 × 10pt</li><li>バトルダイヤポイント：ダイヤ数 × 5pt（通常ポイントに上乗せ）</li><li>バトル回数ポイント：1000pt（バトル回数分、繰り返し加算）</li><li>継続ボーナス：有効LIVE日数18日以上 かつ LIVE時間70時間以上で 50,000pt（月間・1回）</li><li>ファンクラブボーナス：アクティブファン10人ごとに合計ポイント+1%（計算上限200人＝最大+20%）</li><li>スタンプラリー：スタンプラリーの獲得ポイントを合算（成果＋課題の達成状況で加算）</li></ul></div></div></details>
 

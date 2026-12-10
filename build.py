@@ -182,6 +182,8 @@ li .sc{color:#fff}
 li .gap{color:var(--accent)}
 ul.rank li .ttcorner,ul.rank li .ttinline,.gradbox li .ttcorner{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
 ul.rank li .ttcorner:hover,.gradbox li .ttcorner:hover{background:rgba(255,255,255,.15)}
+.gradbox .gpast>summary{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+.gradbox .gpast>summary:hover{color:#fff}
 footer{color:#6f6f78}
 """
 
@@ -363,6 +365,11 @@ ul.rank.dcl li .ttcorner{{background:#15161a;border-color:#15161a}}
 /* バトルDM可：アクセント色の文字だと白基調で読めないので、TikTokボタンと同じ黒地＋白文字に */
 ul.rank.dcl li .bdm{{background:#15161a;border-color:#15161a;color:#fff}}
 ul.rank.dcl li .ttcorner:hover{{background:#2d3038}}
+/* 昇格枠（🎓）の中のTikTokボタンも同じ黒地にする。白基調だと淡い枠のままでは
+   ロゴの白レイヤーが飛んで“白っぽい四角”に見えてしまうため */
+.gradbox.dcl li .ttcorner{{background:#15161a;border-color:#15161a}}
+.gradbox.dcl li .ttcorner:hover{{background:#2d3038}}
+.gradbox.dcl li .bdm{{background:#15161a;border-color:#15161a;color:#fff}}
 /* 長い名前が右上のTikTokボタンに潜らないように＋1行で止めて高さを揃える */
 ul.rank.dcl li .nm{{padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* 1〜3位：白基調だと淡い背景では効かないので、金/銀/銅の縁・数字・メダルで見せる */
@@ -512,6 +519,23 @@ li.g3 .av{{border-color:var(--bronze)}}
 .gradbox .gsc{{font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums;
   font-weight:700;font-size:16px;white-space:nowrap}}
 .gradbox .gnote{{margin-top:9px;font-size:11.5px;color:var(--muted);line-height:1.6}}
+/* 昇格者が増えても縦に伸びないように、2日を過ぎた人はここに畳む */
+.gradbox .gpast{{margin-top:2px}}
+.gradbox .gpast>summary{{list-style:none;cursor:pointer;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;padding:11px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--pagebg,#fafafa);
+  font-size:12.5px;font-weight:700;color:var(--muted);user-select:none;
+  transition:border-color .15s,color .15s}}
+.gradbox .gpast>summary::-webkit-details-marker{{display:none}}
+.gradbox .gpast>summary:hover{{border-color:var(--accent);color:var(--ink,#22242a)}}
+.gradbox .gpast .gpc{{display:inline-flex;align-items:center;gap:5px;color:var(--accent);
+  font-weight:800;white-space:nowrap}}
+.gradbox .gpast .gpc::after{{content:"▾";font-size:11px;line-height:1}}
+.gradbox .gpast[open]>summary{{margin-bottom:2px}}
+.gradbox .gpast[open] .gpc::after{{content:"▴"}}
+.gradbox .gpast[open] .gpc{{font-size:0}}
+.gradbox .gpast[open] .gpc::before{{content:"閉じる";font-size:12.5px}}
+.gradbox .gpast ul li:first-child{{border-top:1px dashed var(--line)}}
 .ranklead{{font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 8px}}
 
 /* ランキング下部のリンク */
@@ -849,8 +873,28 @@ def grad_sort_key(r, ev_cfg):
     return "9999-99-99"
 
 
+GRAD_FRESH_DAYS = 2      # 昇格したては開いたまま見せる日数（達成日を1日目と数える）
+
+
+def grad_is_fresh(r, ev_cfg):
+    """達成日が「データ期間末から数えて GRAD_FRESH_DAYS 日以内」か。
+    サイトの“今日”は実日付ではなくデータ期間末（Backstageの2日遅れを吸収した日）なので、
+    達成日 == 期間末 が1日目、その翌日ぶんのデータで2日目、そこから先は畳んだ中に入る。"""
+    on = (r.get("grad_on") or "")[:10]
+    asof = str(ev_cfg.get("period_end") or "")[:10]
+    if len(on) < 10 or len(asof) < 10:
+        return True                     # 日付が分からないときは開いておく（消えるより安全）
+    try:
+        d = (datetime.strptime(asof, "%Y-%m-%d") - datetime.strptime(on, "%Y-%m-%d")).days
+    except ValueError:
+        return True
+    return 0 <= d < GRAD_FRESH_DAYS
+
+
 def graduates_html(grads, ev_cfg):
-    """達成/卒業した人をランキングから外し、上部のショーケースに並べる。"""
+    """達成/卒業した人をランキングから外し、上部のショーケースに並べる。
+    人数が増えても縦に伸び続けないよう、昇格して GRAD_FRESH_DAYS 日を過ぎた人は
+    <details> に畳む（既定は閉じた状態。タップで開く）。"""
     if not grads:
         return ""
     label = ev_cfg.get("graduate_label") or "🎓 クリア"
@@ -878,9 +922,21 @@ def graduates_html(grads, ev_cfg):
                    f'<div class="scwrap">{nb}<div class="gsc">{val}'
                    f'<span class="unit">{unit}</span></div></div></li>')
     note = ev_cfg.get("graduate_note") or "クリアした方はランキングから外れます（以降の順位は繰り上がります）"
-    return (f'<div class="gradbox"><div class="inner">'
+    # 畳むのは DCL LEAGUE のページだけ（過去のRISE等は従来どおり全員ぶん並べる）
+    fold = is_dcl_league(ev_cfg)
+    fresh = [li for li, r in zip(lis, grads) if not fold or grad_is_fresh(r, ev_cfg)]
+    past = [li for li, r in zip(lis, grads) if fold and not grad_is_fresh(r, ev_cfg)]
+    body = f'<ul>{"".join(fresh)}</ul>' if fresh else ""
+    if past:
+        n = len(past)
+        body += (f'<details class="gpast"><summary>'
+                 f'<span class="gpt">これまでの昇格者 {n}名</span>'
+                 f'<span class="gpc">開く</span></summary>'
+                 f'<ul>{"".join(past)}</ul></details>')
+    skin = " dcl" if ev_cfg.get("skin") == "dcl" else ""
+    return (f'<div class="gradbox{skin}"><div class="inner">'
             f'<div class="ghead">{html.escape(label)}{sub}</div>'
-            f'<ul>{"".join(lis)}</ul>'
+            f'{body}'
             f'<div class="gnote">{html.escape(note)}</div></div></div>')
 
 
@@ -915,9 +971,9 @@ def apply_clear_badges(rows, ev_cfg):
         if not md:
             continue
         if nm:
-            by_name.setdefault(nm, []).append(md)
+            by_name.setdefault(nm, []).append((md, co))
         if us:
-            by_user.setdefault(us, []).append(md)
+            by_user.setdefault(us, []).append((md, co))
     label = src.get("label", "🎓 {md} クリア")
     hit = 0
     for r in rows:
@@ -925,7 +981,11 @@ def apply_clear_badges(rows, ev_cfg):
         if not mds:
             mds = by_name.get(r["name"])
         if mds and len(mds) == 1:   # 同名が複数いる場合は付けない（誤表示を防ぐ）
-            r["grad"] = label.format(md=mds[0]); hit += 1
+            md, co = mds[0]
+            r["grad"] = label.format(md=md)
+            if co:
+                r["grad_on"] = co       # YYYY-MM-DD（「昇格して2日間だけ開いて見せる」判定に使う）
+            hit += 1
     if hit:
         print(f"  ✓ クリアバッジ: {hit}名")
 

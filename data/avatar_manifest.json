@@ -141,9 +141,9 @@
    "fetched": "2026-12-11 10:22"
   },
   "dna_enigma": {
-   "hash": "b5221ff321576f15ca32d9693ec417f5",
-   "bytes": 3102,
-   "fetched": "2026-11-16 14:59"
+   "hash": "34ab0b6142d982a7cad73c70647242ba",
+   "bytes": 3450,
+   "fetched": "2026-12-12 10:42"
   },
   "elk_nakano": {
    "hash": "ae211502f767b40cf6ea8cc305b7d9df",
@@ -246,9 +246,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "kyichan_1011": {
-   "hash": "b00eabd9956fdbf00453ebdd8ae524fd",
-   "bytes": 1780,
-   "fetched": "2026-11-16 14:59"
+   "hash": "9fba8b703ba71968a607290d6ee30fe7",
+   "bytes": 3522,
+   "fetched": "2026-12-12 10:42"
   },
   "lalapon.rizu_1107": {
    "hash": "f3501f936a4d5226a86de0f56dc74c0c",
@@ -881,9 +881,9 @@
    "fetched": "2026-12-04 10:23"
   },
   "rin.hys_27": {
-   "hash": "64166afe7dd122c55bbb041ea85b858b",
-   "bytes": 2602,
-   "fetched": "2026-12-04 10:23"
+   "hash": "5410952f4f8ea3ebafb380af7fd1b6aa",
+   "bytes": 3548,
+   "fetched": "2026-12-12 10:42"
   },
   "yuta.ichiki": {
    "hash": "1594805258216454",
@@ -994,7 +994,22 @@
    "hash": "0eff61efc4d1f493b85157532dafd305",
    "bytes": 2782,
    "fetched": "2026-12-11 10:22"
+  },
+  "aporon0630": {
+   "hash": "ac010d1b5ef3863716965f71e7d8a013",
+   "bytes": 2734,
+   "fetched": "2026-12-12 10:42"
+  },
+  "bakamusuko0406": {
+   "hash": "d88d503a1e53f73028ebd9920db1a941",
+   "bytes": 5698,
+   "fetched": "2026-12-12 10:42"
+  },
+  "kiraku1182": {
+   "hash": "7733e7e7cbe5b4da28842e39e458a9ec",
+   "bytes": 2504,
+   "fetched": "2026-12-12 10:42"
   }
  },
- "updated": "2026-12-11 10:22"
+ "updated": "2026-12-12 10:42"
 }

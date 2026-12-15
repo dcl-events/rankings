@@ -291,9 +291,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "mchimchi_ngm": {
-   "hash": "f87fc5bda8a8e20c779859170fcbb8fb",
-   "bytes": 2974,
-   "fetched": "2026-11-16 14:59"
+   "hash": "dc6a599b30424c83ff597b1e472e8797",
+   "bytes": 2388,
+   "fetched": "2026-12-15 10:23"
   },
   "mikoto_2026": {
    "hash": "40a27d4b8e9fd74bd4afc07f483b8e59",
@@ -736,9 +736,9 @@
    "fetched": "2026-11-27 10:23"
   },
   "mimi0610.jp": {
-   "hash": "99e261969d688946482e875fdd91d542",
-   "bytes": 2150,
-   "fetched": "2026-12-01 10:21"
+   "hash": "df94bc0e526336ae93fc9d9f30799ed6",
+   "bytes": 2114,
+   "fetched": "2026-12-15 10:23"
   },
   "ayakakudo0210": {
    "hash": "5a44401b4e78be56c535d701f53b93e0",
@@ -1036,5 +1036,5 @@
    "fetched": "2026-12-14 10:23"
   }
  },
- "updated": "2026-12-14 10:23"
+ "updated": "2026-12-15 10:23"
 }

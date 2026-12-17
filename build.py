@@ -901,6 +901,7 @@ def graduates_html(grads, ev_cfg):
     mp = ev_cfg.get("milestone_pt")
     sub = f'<span class="gsub">{int(mp)//10000:,}万pt</span>' if mp else ""   # 見出しが「◯◯クリア」なので重複させない
     unit = html.escape(ev_cfg.get("score_label", ""))
+    dcl = is_dcl_league(ev_cfg)
     lis = []
     for i, r in enumerate(grads):
         val, _ = fmt_score(r["score"], ev_cfg)
@@ -913,8 +914,11 @@ def graduates_html(grads, ev_cfg):
         if r.get("fans"):
             flabel = ev_cfg.get("fans_label", "💛 ファン")
             meta.append(f'<span>{html.escape(flabel)} {html.escape(r["fans"])}人</span>')
-        nb = bdm_badge(r.get("user"), "narrow-only")   # スマホ用（ロゴの下＝ptの上）
-        tt = f'<div class="cnr">{bdm_badge(r.get("user"), "wide-only")}{tt_link(r.get("user"), "ttcorner")}</div>'  # ランキングと同じ右上角
+        # バトルDM可のチップは運用で使わなくなったのでDCL LEAGUEでは出さない（2026-11-30 ユーザー指示）。
+        # ★render_item では同日に外したが、この昇格枠だけ消し漏れていた（2026-12-17 修正）。
+        nb = "" if dcl else bdm_badge(r.get("user"), "narrow-only")   # スマホ用（ロゴの下＝ptの上）
+        _wb = "" if dcl else bdm_badge(r.get("user"), "wide-only")
+        tt = f'<div class="cnr">{_wb}{tt_link(r.get("user"), "ttcorner")}</div>'  # ランキングと同じ右上角
         av = avatar_html(r) if ev_cfg.get("icons") else ""
         lis.append(f'<li>{tt}<div class="gmedal">{"👑" if i == 0 else "🏆"}</div>{av}'
                    f'<div class="gbody"><div class="gnm">{html.escape(r["name"])}</div>'
@@ -923,7 +927,7 @@ def graduates_html(grads, ev_cfg):
                    f'<span class="unit">{unit}</span></div></div></li>')
     note = ev_cfg.get("graduate_note") or "クリアした方はランキングから外れます（以降の順位は繰り上がります）"
     # 畳むのは DCL LEAGUE のページだけ（過去のRISE等は従来どおり全員ぶん並べる）
-    fold = is_dcl_league(ev_cfg)
+    fold = dcl
     fresh = [li for li, r in zip(lis, grads) if not fold or grad_is_fresh(r, ev_cfg)]
     past = [li for li, r in zip(lis, grads) if fold and not grad_is_fresh(r, ev_cfg)]
     body = f'<ul>{"".join(fresh)}</ul>' if fresh else ""
@@ -933,7 +937,7 @@ def graduates_html(grads, ev_cfg):
                  f'<span class="gpt">これまでの昇格者 {n}名</span>'
                  f'<span class="gpc">開く</span></summary>'
                  f'<ul>{"".join(past)}</ul></details>')
-    skin = " dcl" if ev_cfg.get("skin") == "dcl" else ""
+    skin = " dcl" if dcl else ""
     return (f'<div class="gradbox{skin}"><div class="inner">'
             f'<div class="ghead">{html.escape(label)}{sub}</div>'
             f'{body}'

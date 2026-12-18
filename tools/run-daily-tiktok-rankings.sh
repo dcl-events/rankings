@@ -68,6 +68,12 @@ say "===== 開始 (month=$MONTH date=$DATE) ====="
 "$HOME/Claude/pococha/.venv/bin/python" tools/battle_dm.py >>"$LOG" 2>&1 \
   && say "battle_dm.json 更新OK" || say "⚠️ バトルDM可の取り込みに失敗（前回値のまま続行）"
 
+# 0-3. 掲載NGリストを取り込む（「DeLEAGUE配信NGリスト」タブ gid=56686708 が正本）。
+#      ★ランキング生成の前に読む＝その日のCSV/snapshot/シートから最初から外すため。
+#      失敗しても非致命（前回値のまま続行＝NGの人を誤って再掲載しない fail-closed）。
+"$HOME/Claude/pococha/.venv/bin/python" tools/sync_excluded.py >>"$LOG" 2>&1 \
+  && say "掲載NGリスト 取り込みOK" || say "⚠️ 掲載NGリストの取り込みに失敗（前回値のまま続行）"
+
 # 1. ランキング生成。2026-12からは DCL LEAGUE（DCL1〜DCL4）、それ以前は従来のRISE。
 #    DCLは下のリーグから走らせる＝昇格記録(data/dcl<N>_cleared.json)を上のリーグが拾えるようにするため。
 DCL=0; R3=""; BEG=""; RISE=""; D1=""; D2=""; D3=""; D4=""

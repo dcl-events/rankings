@@ -1,6 +1,12 @@
 {
- "_comment": "掲載NG。★対象は DCL LEAGUE（DCL1〜DCL4）だけ＝過去のRISE/ビギナー等のページには従来どおり載る（sukeaki指示 2026-12-09）。DCLのサイト・スプレッドシート（DCL1〜4タブ／日付タブ）・Slack通知から外す。クリエイターIDがキー（ユーザー名は変わり得るので照合はIDが主、userは保険）。",
+ "_comment": "掲載NG。★このファイルは tools/sync_excluded.py が毎朝シートから作り直す自動生成物＝手で直さない。正本は「TikTokLIVEハイタッチ確認」の「DeLEAGUE配信NGリスト」タブ(https://docs.google.com/spreadsheets/d/1A-WSX4mteR-E5kY8V82dTUqoTcD0GDLA0Uq0qiDTzh4/edit?gid=56686708#gid=56686708)。★対象は DCL LEAGUE（DCL1〜DCL4）だけ＝過去のRISE/ビギナー等のページには従来どおり載る（sukeaki指示 2026-12-09）。DCLのサイト・スプレッドシート（DCL1〜4タブ／日付タブ）・Slack通知から外す。クリエイターIDがキー（ユーザー名は変わり得るので照合はIDが主、userは保険）。",
  "livers": {
+  "7606903459740270593": {
+   "name": "あおい❄️🥂",
+   "user": "aoi_live_tiktok",
+   "since": "2026-12-18",
+   "reason": "掲載NG（NGリストに追加 2026-12-18）"
+  },
   "7680945215720701970": {
    "name": "いぶ🎂12/23 birthday🎄🌟",
    "user": "eve_122394",

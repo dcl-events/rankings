@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""掲載NGのライバー（data/excluded_livers.json）を読む。**ここが唯一の置き場所**。
+"""掲載NGのライバー（data/excluded_livers.json）を読む。**ここが唯一の読み口**。
+
+★JSONは自動生成物＝手で直さない。正本はスプレッドシート「TikTokLIVEハイタッチ確認」の
+  「DeLEAGUE配信NGリスト」タブ（gid=56686708）で、毎朝 tools/sync_excluded.py が
+  ランキング生成の前に取り込む（増減はシート側でやる・sukeaki指示 2026-12-18）。
 
 ★対象は DCL LEAGUE（DCL1〜DCL4）だけ。過去のRISE／ビギナー等のページには従来どおり載せる
   （sukeaki指示 2026-12-09）。build.py は is_dcl_league() が真のイベントにだけ適用する。

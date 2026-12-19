@@ -701,9 +701,9 @@
    "fetched": "2026-12-10 10:19"
   },
   "mashu_cloud": {
-   "hash": "30ed0808d3d71305d1d4b7ad7efed39d",
-   "bytes": 2690,
-   "fetched": "2026-11-21 10:58"
+   "hash": "a2ea4be6cbb3af9f4809b3c84931e6e7",
+   "bytes": 1980,
+   "fetched": "2026-12-19 10:23"
   },
   "nnn23250": {
    "hash": "81a649fb2904f090f83e6a7462c8b47e",
@@ -1026,9 +1026,9 @@
    "fetched": "2026-12-13 10:22"
   },
   "yuu_voice0": {
-   "hash": "d3d8efb1cb6138e42173f9fdafe6fa2e",
-   "bytes": 2058,
-   "fetched": "2026-12-13 10:22"
+   "hash": "ec9abc26c04cc795a535cb89c99eaaa9",
+   "bytes": 2426,
+   "fetched": "2026-12-19 10:23"
   },
   "togu2089": {
    "hash": "68817aec4009ebc24a613e549ae35b84",
@@ -1039,7 +1039,12 @@
    "hash": "7b3c8637dc3f61c1cc887c421ade4e82",
    "bytes": 3546,
    "fetched": "2026-12-18 10:22"
+  },
+  "chobi_1001": {
+   "hash": "70b75b38936a6ea2ea521d34c4a7a159",
+   "bytes": 2216,
+   "fetched": "2026-12-19 10:23"
   }
  },
- "updated": "2026-12-18 10:22"
+ "updated": "2026-12-19 10:23"
 }

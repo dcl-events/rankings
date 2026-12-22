@@ -52,6 +52,18 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 STATE = os.path.join(DATA, "sheet_rank_prev.json")
 CHECK_GID = 1676003252          # 「RISEチェックシート_Claude」＝初配信日の取得元（〜2026-11）
 CHECK_GID_DCL = 1018616652      # 「DCL LEAGUEチェックシート_Claude」（2026-12〜）
+
+# Liny URL は TSV の列から取るが、新人は「【管理】ライバー一覧マスター」に配信アプリIDが
+# 入るのが朝のTSV生成より後になることがあり、その日は空欄のまま載ってしまう（2026-12-22 まるまる）。
+# → tiktok-automation/out/liny_map.json（liny-map.py が作る最新の対応表）で空欄だけ補う。
+LINY_MAP = os.path.expanduser("~/Claude/tiktok-automation/out/liny_map.json")
+
+
+def liny_map():
+    try:
+        return json.load(io.open(LINY_MAP, encoding="utf-8")) or {}
+    except Exception:
+        return {}
 JST = timezone(timedelta(hours=9))
 
 HEADER = ["ライバー名", "バックステージリンク", "Liny URL", "データ期間", "クリエイターID",
@@ -241,6 +253,7 @@ def move_text(prev, rank):
 
 
 def build_rows(league, period, tsv, prev_ranks, firstbc):
+    _liny = liny_map()
     fname, _gid, _sfx, cfname, clabel = LEAGUES[league]
     month, ranks = snapshot(fname)
     clears = load_clears(cfname, month, clabel)
@@ -254,7 +267,7 @@ def build_rows(league, period, tsv, prev_ranks, firstbc):
         return [
             (t.get("ライバー名") or v.get("name") or "").strip(),
             (t.get("バックステージリンク") or "").strip(),
-            (t.get("Liny URL") or "").strip(),
+            (t.get("Liny URL") or _liny.get(cid) or "").strip(),
             period,
             cid,                                    # 19桁なので必ず文字列のまま（RAW書き込み）
             (t.get("クリエイターのユーザー名") or "").strip(),

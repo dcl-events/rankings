@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>案B｜みんなの福引き券</title>
+<title>案B｜みんなの抽選券</title>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fbf4ec;--beni:#c94a5f;--plum:#e6a2b4;--gold:#c8a15a;--ink:#3d2a2e;--sub:#8c7276}
@@ -48,7 +48,7 @@ h2::before,h2::after{content:"❀";color:var(--plum);margin:0 10px;font-size:13p
 </head>
 <body>
 <div class="wrap">
-  <header><div class="ume">✿ ❀ ✿</div><h1><em>福引き</em>抽選会</h1><p class="lead">配信するたび、福引き券がたまります</p></header>
+  <header><div class="ume">✿ ❀ ✿</div><h1><em>DCL</em>抽選会</h1><p class="lead">年末年始の運試し！<br>配信するほど、抽選券がたまります</p></header>
   <!--PRIZE--><!--HOWTO--><!--RULE-->
   <div class="panel">
     <div class="stats" id="stats"></div>
@@ -62,13 +62,13 @@ h2::before,h2::after{content:"❀";color:var(--plum);margin:0 10px;font-size:13p
 const L=window.LOTTERY;let R=L.rounds[0];
 const q=document.getElementById('q');
 q.oninput=render;
-const card=({x,c},cls)=>`<div class="tk ${cls}"><div class="l">福引券</div><div class="r"><div class="n">${x.name}</div><div class="h">${x.handle}</div>
+const card=({x,c},cls)=>`<div class="tk ${cls}"><div class="l">抽選券</div><div class="r"><div class="n">${x.name}</div><div class="h">${x.handle}</div>
   <div class="c"><b>${c.total}<span>枚</span></b></div><div class="bd"><span>配信 ${c.dayT}日 → <b>${c.dayT}枚</b></span><span>新規ハートミー ${c.hm}個 → <b>${c.hmT}枚</b></span></div></div></div>`;
 function render(){
   const list=document.getElementById('list'),st=document.getElementById('stats');
-  if(!R.filled){st.innerHTML='';list.innerHTML=`<div class="empty">${R.label}は はじまったら<br>ここに全員の福引き券が並びます</div>`;return}
+  if(!R.filled){st.innerHTML='';list.innerHTML=`<div class="empty">${R.label}は はじまったら<br>ここに全員の抽選券が並びます</div>`;return}
   const all=R.livers.map(x=>({x,c:L.calc(x,R.filled)}));const sum=all.reduce((a,r)=>a+r.c.total,0),got=all.filter(r=>r.c.total>0).length;
-  st.innerHTML=`<div><b>${R.asof}</b>時点</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>発表</div>`;
+  st.innerHTML=`<div><b>${R.asof}</b>時点</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>抽選日</div>`;
   const v=q.value.trim();
   const rows=R.livers.map(x=>({x,c:L.calc(x,R.filled)})).sort((a,b)=>b.c.total-a.c.total).filter(({x})=>!v||x.name.includes(v)||x.handle.includes(v));
   const hit=v?'hit':'';

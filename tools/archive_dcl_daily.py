@@ -49,6 +49,18 @@ ARCHIVE_URL = ("https://docs.google.com/spreadsheets/d/" + ARCHIVE_ID
                + "/edit?gid={gid}#gid={gid}")
 STATE = os.path.join(DATA, "archive_dcl_last.json")       # Slackスレッド報告用の記録
 KEEP_DAYS = 45
+
+# Liny URL は TSV の列から取るが、新人は「【管理】ライバー一覧マスター」に配信アプリIDが
+# 入るのが朝のTSV生成より後になることがあり、その日は空欄のまま載ってしまう（2026-12-22 まるまる）。
+# → tiktok-automation/out/liny_map.json（liny-map.py が作る最新の対応表）で空欄だけ補う。
+LINY_MAP = os.path.expanduser("~/Claude/tiktok-automation/out/liny_map.json")
+
+
+def liny_map():
+    try:
+        return json.load(io.open(LINY_MAP, encoding="utf-8")) or {}
+    except Exception:
+        return {}
 TAB_FMT = "%Y-%m-%d"
 
 HEADER = ["ライバー名", "バックステージリンク", "Liny URL", "データ期間", "クリエイターID",
@@ -160,6 +172,7 @@ def rows_for_date(date, commits, firstbc):
     prev_date = (datetime.strptime(date, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
     prev_commit = commits.get(prev_date) if prev_date in commits else None
     tsv, tsv_name = tsv_for(date)
+    _liny = liny_map()
     period = f"{date[:8]}01 ~ {date}"
     rows, stat = [], []
 
@@ -182,7 +195,7 @@ def rows_for_date(date, commits, firstbc):
             return [
                 (t.get("ライバー名") or v.get("name") or "").strip(),
                 (t.get("バックステージリンク") or "").strip(),
-                (t.get("Liny URL") or "").strip(),
+                (t.get("Liny URL") or _liny.get(cid) or "").strip(),
                 period,
                 cid,                                   # 19桁なので文字列のまま（RAW書き込み）
                 (t.get("クリエイターのユーザー名") or "").strip(),

@@ -81,14 +81,17 @@ body>*:not(.bgl){position:relative;z-index:1}
 """
 LOGO = 'data:image/png;base64,' + base64.b64encode((D / '_src' / 'bg' / 'dcl_logo.png').read_bytes()).decode()
 BRAND = '<div class="brand"><img src="' + LOGO + '" alt="DeNA Creator Links" class="logo-img"><b>ゆく年くる年キャンペーン</b></div>'
-PRIZE = """<section class="prize"><h3>豪華景品</h3><p class="pz-sub">当選20名さま・1人1賞まで</p>
-<div class="pz top"><span class="pt">ライバー限定</span><b>豪華特典</b><small>3万円相当</small><p>激盛れライト・マイク・ギフトカード など</p><i>1名</i></div>
-<div class="pz"><span class="pt">ライバー限定</span><b>機材特典</b><small>5,000円相当</small><p>リングライト</p><i>3名</i></div>
-<div class="pz"><b>TikTok公式グッズ</b><p>ハートミークッション・ブランケット・ネックピロー など</p><i>7名</i></div>
-<div class="pz"><b>DCLクッション</b><i>4名</i></div><div class="pz"><span class="pt">リスナーも</span><b>Apple / Google Play ギフトカード</b><small>2,000円分</small><i>5名</i></div>
+PRIZE = """<section class="prize"><h3>景品一覧</h3><p class="pz-sub">当選20名さま・1人1賞まで</p>
+<div class="pgp lv"><p class="pg"><span>ライバー限定</span></p>
+<div class="pz"><b>選べる豪華景品</b><small>3万円相当</small><p>激盛れライト／マイク／ギフトカード</p><i>1名</i></div>
+<div class="pz"><b>機材景品</b><small>5,000円相当</small><p>リングライト</p><i>3名</i></div>
+<div class="pz"><b>TikTok公式グッズ</b><p>ハートミークッション×2・ブランケット・ネックピロー・foldable bag・キーホルダー・うさぎクッション</p><i>7名</i></div>
+</div><div class="pgp"><p class="pg"><span>ライバー・リスナー</span></p>
+<div class="pz"><b>Apple / Google Play ギフトカード</b><small>2,000円分</small><i>5名</i></div>
+<div class="pz" style="min-height:54px;box-sizing:border-box"><b>DCLオリジナルクッション</b><i>その他当選者様</i></div></div>
 </section>"""
 HOWTO = """<details class="rule" id="howto"><summary>キャンペーン参加方法</summary>
-<div class="ri"><b>1</b><div><strong>エントリー（12/27まで）</strong>　DCLをメンションしたキャンペーンのストーリーを1回投稿し、そのスクショをLINE（Liny）で送る</div></div>
+<div class="ri"><b>1</b><div><strong>エントリー（12/23〜12/26）</strong>　DCLをメンションしたキャンペーンのストーリーを1回投稿し、そのスクショをLINE（Liny）で送る</div></div>
 <div class="ri"><b>2</b><div><strong>配信する（12/27〜1/6）</strong>　抽選券が1枚以上たまると、このページに名前がのります</div></div>
 <div class="ri"><b>3</b><div><strong>申告する（1/7〜1/8・任意）</strong>　メンバーレベルが上がったリスナーの人数をLINEアンケートで申告。同じアンケートで、自分の券の一部をリスナーに回すこともできます</div></div>
 <p class="rn">抽選・発表 1/12（火）　公式TikTokのストーリーで当選者をメンションします</p></details>"""
@@ -99,9 +102,20 @@ RULE = """<details class="rule" id="rule"><summary>抽選券のもらい方</sum
 <table><tr><th>Lv20</th><th>Lv25</th><th>Lv30</th><th>Lv35</th><th>Lv40</th><th>Lv45</th><th>Lv50</th></tr><tr><td>5枚</td><td>8枚</td><td>10枚</td><td>13枚</td><td>15枚</td><td>30枚</td><td>50枚</td></tr></table>
 <small>③は1/7〜1/8の申告後に加算します（このページの枚数には未反映）</small></div></div>
 <p class="rn">期間 12/27〜1/6　／　データは2日遅れで毎日更新されます</p></details>"""
-RCSS = """#howto{margin-top:6px}
+TERMS = """<details class="rule" id="terms"><summary>キャンペーン参加規約</summary>
+<p class="tm-lead">キャンペーンへの参加にあたっては、必ず参加規約をご確認ください。</p>
+<div class="tm-box">""" + "中の文章はFIXしたら入れます。" * 40 + """</div></details>"""
+RCSS = """#terms{margin-top:12px}.tm-lead{font-size:12px;color:#4a2a33;margin:4px 0 8px}
+.tm-box{max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px;background:#fff;border:1px solid #ecd3c0;border-radius:12px;font-size:12px;line-height:1.8;color:#4a2a33;text-align:left}
+.terms{margin:30px 0 0;padding:16px 14px;background:#fff;border:2px solid #c23b55;border-radius:16px;text-align:center;box-shadow:0 4px 16px rgba(194,59,85,.15)}
+.terms p{font-size:12px;color:#4a2a33;line-height:1.7;margin:0 0 10px}
+.terms a{display:inline-block;background:#c23b55;color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-decoration:none;padding:11px 26px;border-radius:999px;box-shadow:0 3px 10px rgba(194,59,85,.3)}
+#howto{margin-top:12px}
 .prize{margin:18px 0 10px;padding:16px 14px 12px;background:linear-gradient(160deg,#fff,#fff6ea);border:2px solid #e3c27e;border-radius:20px;box-shadow:0 6px 22px rgba(184,140,60,.18);text-align:center}
 .prize h3{font-family:"Shippori Mincho B1",serif;font-size:22px;letter-spacing:.2em;color:#b8324e;margin:0}.prize h3::before,.prize h3::after{content:"✦";color:#d4a64a;margin:0 8px;font-size:14px}
+.pgp{margin:12px 0 0;padding:4px 4px 2px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid #f0dfcf}.pgp.lv{background:linear-gradient(160deg,#fff8ea,#fff);border-color:#e3c27e}
+.pg{display:flex;align-items:center;gap:10px;margin:6px 10px 2px;font-family:"Shippori Mincho B1",serif;font-size:13px;font-weight:800;letter-spacing:.18em;color:#b8324e}.pg::before,.pg::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d4a64a,transparent)}.pgp.lv .pg{color:#a37a2c}
+.pg+.pz{border-top:0}
 .pz-sub{font-size:11px;color:#8b6b72;margin:2px 0 10px}
 .pz{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;text-align:left;padding:9px 12px;border-top:1px dashed #ecd3c0}
 .pz b{font-size:14px;color:#4a2a33}.pz small{font-size:11px;color:#a37a2c;font-weight:700;margin-left:6px}.pz p{grid-column:1;font-size:11px;color:#8b6b72;margin:2px 0 0}
@@ -138,7 +152,7 @@ for k in "abc":
     s = s.replace("DCL 抽選会 2026→2027", "2026→2027 抽選会")
     if k == "a": s = s.replace("</style>", ".rule{margin-left:14px!important;margin-right:14px!important}</style>", 1)
     if '<!--RULE-->' in s:
-        s = s.replace('<!--PRIZE-->', PRIZE).replace('<!--HOWTO-->', HOWTO).replace('<!--RULE-->', RULE)
+        s = s.replace('<!--PRIZE-->', PRIZE).replace('<!--HOWTO-->', TERMS + HOWTO).replace('<!--RULE-->', RULE)
     elif '<div class="legend">' in s:
         s = s.replace('<div class="legend">', RULE + '<div class="legend">', 1)
     else:

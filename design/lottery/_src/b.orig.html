@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案B｜みんなの福引き券</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf4ec;--beni:#c94a5f;--plum:#e6a2b4;--gold:#c8a15a;--ink:#3d2a2e;--sub:#8c7276}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Zen Maru Gothic",sans-serif;color:var(--ink);background:var(--paper);
+ background-image:radial-gradient(circle at 8% 6%,#f8dfe5 0 70px,transparent 71px),radial-gradient(circle at 95% 14%,#f8e7d3 0 100px,transparent 101px)}
+.wrap{max-width:720px;margin:0 auto;padding:30px 16px 80px}
+header{text-align:center}
+.ume{font-size:26px;letter-spacing:10px;color:var(--plum)}
+h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:30px;letter-spacing:.08em;margin:6px 0}
+h1 em{font-style:normal;color:var(--beni)}
+.lead{font-size:13px;color:var(--sub)}
+.tabs{display:flex;justify-content:center;gap:10px;margin:20px 0 12px}
+.tabs button{font:inherit;font-weight:700;border:1.5px solid var(--gold);background:#fff;color:var(--gold);padding:8px 16px;border-radius:6px;cursor:pointer}
+.tabs button.on{background:var(--beni);border-color:var(--beni);color:#fff}
+.info{text-align:center;font-size:12px;color:var(--sub);margin-bottom:12px}
+input{display:block;width:100%;max-width:360px;margin:0 auto 22px;font:inherit;font-size:16px;padding:12px 16px;border-radius:8px;border:1.5px solid var(--gold);background:#fff}
+h2{font-family:"Shippori Mincho B1";text-align:center;font-size:16px;margin:26px 0 12px;letter-spacing:.15em;color:var(--beni)}
+h2::before,h2::after{content:"❀";color:var(--plum);margin:0 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.tk{background:#fff;border:2px solid var(--beni);border-radius:10px;display:flex;overflow:hidden;position:relative}
+.tk .l{width:42px;background:var(--beni);color:#fff;writing-mode:vertical-rl;font-family:"Shippori Mincho B1";font-weight:800;font-size:14px;letter-spacing:.3em;display:grid;place-items:center;border-right:2px dashed #fff}
+.tk.gold{border-color:var(--gold)}.tk.gold .l{background:var(--gold)}
+.tk.zero{border-color:#e0cfc4;opacity:.75}.tk.zero .l{background:#d9c6ba}
+.tk .r{flex:1;padding:10px 12px}
+.tk .n{font-weight:700;font-size:15px}
+.tk .h{font-size:10px;color:var(--sub)}
+.tk .c{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}
+.tk .c b{font-family:"Shippori Mincho B1";font-size:36px;line-height:1;color:var(--beni)}
+.tk.gold .c b{color:#a37a2c}
+.tk .c b span{font-size:13px;color:var(--ink);margin-left:2px}
+.tk .br{font-size:10px;color:var(--sub);line-height:1.5;white-space:nowrap}.tk .c{flex-wrap:wrap;gap:0 8px}.tk .l{width:30px;font-size:12px}
+.tk.hit{box-shadow:0 0 0 4px #f6cdd6}
+.empty{text-align:center;padding:40px;color:var(--sub)}
+.foot{font-size:11px;color:var(--sub);text-align:center;margin-top:26px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="ume">✿ ❀ ✿</div><h1>DCL<em>福引き</em>抽選会</h1><p class="lead">配信するたび、福引き券がたまります</p></header>
+  <div class="tabs" id="tabs"></div>
+  <div class="info" id="info"></div>
+  <input id="q" placeholder="お名前で探す">
+  <div id="list"></div>
+  <p class="foot">券の内訳：「配」＝1時間以上配信した日（1日1枚）／「♡」＝新規ファンの新規ハートミー10個ごとに1枚<br>ファンレベルの券は確定時に加算・データは2日遅れで毎日更新</p>
+</div>
+<!--DATA-->
+<script>
+const L=window.LOTTERY;let R=L.rounds[0];
+const tabs=document.getElementById('tabs'),q=document.getElementById('q');
+L.rounds.forEach(r=>{const b=document.createElement('button');b.textContent=r.label;b.onclick=()=>{R=r;render()};tabs.appendChild(b)});
+q.oninput=render;
+const card=({x,c},cls)=>`<div class="tk ${cls}"><div class="l">福引券</div><div class="r"><div class="n">${x.name}</div><div class="h">${x.handle}</div>
+  <div class="c"><b>${c.total}<span>枚</span></b><div class="br">配 ${c.dayT}枚<br>♡ ${c.hmT}枚</div></div></div></div>`;
+function render(){
+  [...tabs.children].forEach((b,i)=>b.classList.toggle('on',L.rounds[i]===R));
+  const list=document.getElementById('list'),info=document.getElementById('info');
+  info.textContent=R.filled?`${R.period} ・ ${R.asof}時点 ・ 発表 ${R.announce}`:R.period;
+  if(!R.filled){list.innerHTML=`<div class="empty">${R.label}は はじまったら<br>ここに全員の福引き券が並びます</div>`;return}
+  const v=q.value.trim();
+  const rows=R.livers.map(x=>({x,c:L.calc(x,R.filled)})).sort((a,b)=>b.c.total-a.c.total).filter(({x})=>!v||x.name.includes(v)||x.handle.includes(v));
+  const hit=v?'hit':'';
+  const g1=rows.filter(r=>r.c.total>=5),g2=rows.filter(r=>r.c.total>0&&r.c.total<5),g3=rows.filter(r=>r.c.total===0);
+  list.innerHTML=(g1.length?`<h2>5枚以上</h2><div class="grid">${g1.map(r=>card(r,'gold '+hit)).join('')}</div>`:'')+
+    (g2.length?`<h2>1〜4枚</h2><div class="grid">${g2.map(r=>card(r,hit)).join('')}</div>`:'')+
+    (g3.length?`<h2>これから</h2><div class="grid">${g3.map(r=>card(r,'zero '+hit)).join('')}</div>`:'')||'<div class="empty">見つかりません</div>';
+}
+render();
+</script>
+</body>
+</html>

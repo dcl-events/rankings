@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案C｜チケットコレクション</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3c2a4d;--sub:#9b88ab;--pink:#ff7eb3;--lav:#b69cff}
+*{box-sizing:border-box;margin:0}
+body{font-family:"M PLUS Rounded 1c",sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffe6f2,#efe6ff 40%,#fdf3ff);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:26px 14px 80px}
+.logo{font-family:Fredoka;font-size:14px;color:var(--lav);letter-spacing:.12em}
+h1{font-size:24px;font-weight:800;margin:4px 0 2px}
+.lead{font-size:13px;color:var(--sub)}
+.tabs{display:flex;gap:8px;margin:16px 0 10px}
+.tabs button{font:inherit;font-weight:800;border:0;padding:8px 14px;border-radius:999px;background:#fff;color:var(--sub);cursor:pointer;box-shadow:0 2px 6px rgba(182,156,255,.2)}
+.tabs button.on{background:var(--pink);color:#fff}
+.meta{font-size:12px;color:var(--sub);margin-bottom:10px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 18px;border-radius:999px;border:0;background:#fff;box-shadow:0 3px 10px rgba(182,156,255,.25);outline:none}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin:14px 6px 10px}
+.legend i{display:inline-block;width:16px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.card{background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 16px rgba(182,156,255,.16);display:flex;gap:12px;align-items:center}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.body{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.nm{font-weight:800;font-size:15px}
+.cnt{font-family:Fredoka;font-size:26px;color:var(--pink);line-height:1}
+.cnt span{font-size:12px;color:var(--ink);font-family:"M PLUS Rounded 1c"}
+.tks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.t{width:24px;height:16px;border-radius:4px;position:relative;animation:pop .35s backwards}
+.t::before,.t::after{content:"";position:absolute;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;transform:translateY(-50%)}
+.t::before{left:-3px}.t::after{right:-3px}
+.t.day{background:linear-gradient(135deg,var(--pink),#ffb0d0)}
+.t.hm{background:linear-gradient(135deg,var(--lav),#d7c9ff)}
+.t.none{background:#f4eefb;border:1.5px dashed #d8cbe8}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.mini{font-size:11px;color:var(--sub);margin-top:4px}
+.card.hit{box-shadow:0 0 0 3px var(--pink)}
+.empty{text-align:center;padding:40px;color:var(--sub);background:#fff;border-radius:20px}
+.foot{font-size:11px;color:var(--sub);margin-top:20px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">DCL TICKET COLLECTION</div>
+  <h1>チケットをあつめて抽選会へ</h1>
+  <p class="lead">配信するたびにチケットが増えていきます</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="meta" id="meta"></div>
+  <input id="q" placeholder="🔍 名前で探す">
+  <div class="legend"><span><i style="background:var(--pink)"></i>配信した日</span><span><i style="background:var(--lav)"></i>新規ハートミー10個</span></div>
+  <div id="list"></div>
+  <p class="foot">2日遅れで毎日更新・ファンレベルの券は確定時に追加<br>お問い合わせは期間終了後にまとめてお返事します</p>
+</div>
+<!--DATA-->
+<script>
+const L=window.LOTTERY;let R=L.rounds[0];
+const cols=['#ff7eb3','#b69cff','#7fdcc4','#ffb36b','#6bb8ff'];
+const tabs=document.getElementById('tabs'),q=document.getElementById('q');
+L.rounds.forEach(r=>{const b=document.createElement('button');b.textContent=r.label;b.onclick=()=>{R=r;render()};tabs.appendChild(b)});
+q.oninput=render;
+function render(){
+  [...tabs.children].forEach((b,i)=>b.classList.toggle('on',L.rounds[i]===R));
+  const list=document.getElementById('list'),meta=document.getElementById('meta');
+  meta.textContent=R.filled?`${R.period}・${R.asof}時点・発表 ${R.announce}`:R.period;
+  if(!R.filled){list.innerHTML=`<div class="empty">${R.label}は はじまったら<br>ここにみんなのチケットが並びます ✨</div>`;return}
+  const v=q.value.trim();
+  const rows=R.livers.map(x=>({x,c:L.calc(x,R.filled)})).sort((a,b)=>b.c.total-a.c.total).filter(({x})=>!v||x.name.includes(v)||x.handle.includes(v));
+  list.innerHTML=rows.map(({x,c},i)=>{const tk=[...Array(c.dayT).fill('day'),...Array(c.hmT).fill('hm')];
+    return `<div class="card ${v?'hit':''}"><div class="av" style="background:${cols[i%5]}">${x.name[0]}</div><div class="body">
+    <div class="top"><div class="nm">${x.name}</div><div class="cnt">${c.total}<span>枚</span></div></div>
+    <div class="tks">${tk.length?tk.map((t,j)=>`<div class="t ${t}" style="animation-delay:${j*.03}s"></div>`).join(''):'<div class="t none"></div>'}</div>
+    <div class="mini">配信 ${c.dayT}日・新規ハートミー ${c.hm}個</div></div></div>`}).join('')||'<div class="empty">見つかりません</div>';
+}
+render();
+</script>
+</body>
+</html>

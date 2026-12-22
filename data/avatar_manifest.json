@@ -161,9 +161,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "erichan160": {
-   "hash": "0d9cbbb690948d0b12b424040c90be1b",
-   "bytes": 3480,
-   "fetched": "2026-11-16 14:59"
+   "hash": "2847bc5449838389098da4b3eac2dcfd",
+   "bytes": 5022,
+   "fetched": "2026-12-22 10:22"
   },
   "erina_hirakawa": {
    "hash": "ea99e84a31382d9c8c0c1e4b105e0396",
@@ -291,9 +291,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "mchimchi_ngm": {
-   "hash": "c368dd665c0217e4bdbb41ad77876a90",
-   "bytes": 2946,
-   "fetched": "2026-12-17 10:23"
+   "hash": "f05d667a847dcbea88d0333265b92214",
+   "bytes": 3000,
+   "fetched": "2026-12-22 10:22"
   },
   "mikoto_2026": {
    "hash": "40a27d4b8e9fd74bd4afc07f483b8e59",
@@ -446,9 +446,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "pyonkas2": {
-   "hash": "624313bf83edfb162e3dabd56ceb5b48",
-   "bytes": 3398,
-   "fetched": "2026-11-16 14:59"
+   "hash": "47b27f5e3a2b5d91e5827165e7e05372",
+   "bytes": 3884,
+   "fetched": "2026-12-22 10:22"
   },
   "r_chan.817": {
    "hash": "4a097852ec40aa77acff274314aa7d86",
@@ -461,9 +461,9 @@
    "fetched": "2026-11-16 14:59"
   },
   "riiinuchan3": {
-   "hash": "3b3ef9ff07b4f5ca2fc44a5f4aabb57d",
-   "bytes": 2262,
-   "fetched": "2026-11-16 14:59"
+   "hash": "1a4fbcb7da66cc4e2e612d30ff3d03bc",
+   "bytes": 4250,
+   "fetched": "2026-12-22 10:22"
   },
   "rinrin...13": {
    "hash": "26c58e20d2f26e9569b931ff7ad664f8",
@@ -1059,7 +1059,12 @@
    "hash": "381b9b6398b88a70c1ec0a27b9733339",
    "bytes": 3522,
    "fetched": "2026-12-21 10:23"
+  },
+  "maru_tomaru": {
+   "hash": "80b56815aa03b297e9159cce8ed8dd71",
+   "bytes": 1872,
+   "fetched": "2026-12-22 10:22"
   }
  },
- "updated": "2026-12-21 10:23"
+ "updated": "2026-12-22 10:22"
 }

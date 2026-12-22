@@ -151,7 +151,7 @@ function render(){document.body.className='t-'+R.key;
   const list=document.getElementById('list'),st=document.getElementById('stats');
   if(!R.filled){st.innerHTML='';list.innerHTML=`<div class="empty">${R.label}は はじまったら<br>ここに全員の福引き券が並びます</div>`;return}
   const all=R.livers.map(x=>({x,c:L.calc(x,R.filled)}));const sum=all.reduce((a,r)=>a+r.c.total,0),got=all.filter(r=>r.c.total>0).length;
-  st.innerHTML=`<div><b>${R.asof}</b>時点</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>発表</div>`;
+  st.innerHTML=`<div><b>${R.asof}</b>時点</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>抽選日</div>`;
   const v=q.value.trim();
   const rows=R.livers.map(x=>({x,c:L.calc(x,R.filled)})).sort((a,b)=>b.c.total-a.c.total).filter(({x})=>!v||x.name.includes(v)||x.handle.includes(v));
   const hit=v?'hit':'';

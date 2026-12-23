@@ -1061,10 +1061,20 @@
    "fetched": "2026-12-21 10:23"
   },
   "maru_tomaru": {
-   "hash": "80b56815aa03b297e9159cce8ed8dd71",
-   "bytes": 1872,
-   "fetched": "2026-12-22 10:22"
+   "hash": "20529c3d36bb0591575fb0829b6be4b4",
+   "bytes": 2316,
+   "fetched": "2026-12-23 10:23"
+  },
+  "iriamukwsa2": {
+   "hash": "cc321a2d39b6bcb6d29a4262021b3263",
+   "bytes": 2470,
+   "fetched": "2026-12-23 10:23"
+  },
+  "kaijuysan": {
+   "hash": "810dbeee6bbae8c48273c7501549ef0d",
+   "bytes": 3090,
+   "fetched": "2026-12-23 10:23"
   }
  },
- "updated": "2026-12-22 10:22"
+ "updated": "2026-12-23 10:23"
 }

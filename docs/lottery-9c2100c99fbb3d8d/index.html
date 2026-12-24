@@ -220,9 +220,10 @@ const card=({x,c},cls)=>`<div class="tk ${cls}"><div class="l">抽選券</div><d
   <div class="c"><b>${c.total}<span>枚</span></b></div><div class="bd"><span>配信 ${c.dayT}日 → <b>${c.dayT}枚</b></span><span>新規ハートミー ${c.hm}個 → <b>${c.hmT}枚</b></span></div></div></div>`;
 function render(){document.body.className='t-'+R.key;
   const list=document.getElementById('list'),st=document.getElementById('stats');
-  if(!R.filled){st.innerHTML='';list.innerHTML=`<div class="empty">12/29（火）から<br>ここに全員の抽選券が並びます<br><small>データの反映は2日遅れです（12/27分は12/29に反映）</small></div>`;return}
+  const open=R.filled||Date.now()>=Date.parse('2026-12-27T00:00:00+09:00');
+  if(!open){st.innerHTML='';list.innerHTML=`<div class="empty">12/29（火）から<br>ここに全員の抽選券が並びます<br><small>データの反映は2日遅れです（12/27分は12/29に反映）</small></div>`;return}
   const all=R.livers.map(x=>({x,c:L.calc(x,R.filled)}));const sum=all.reduce((a,r)=>a+r.c.total,0),got=all.filter(r=>r.c.total>0).length;
-  st.innerHTML=`<div><b>${R.asof}</b>時点</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>抽選日</div>`;
+  st.innerHTML=`<div><b>${R.asof||'集計前'}</b>${R.asof?'時点':''}</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>抽選日</div>`;
   const v=q.value.trim();
   const rows=R.livers.map(x=>({x,c:L.calc(x,R.filled)})).sort((a,b)=>b.c.total-a.c.total).filter(({x})=>!v||x.name.includes(v)||x.handle.includes(v));
   const hit=v?'hit':'';

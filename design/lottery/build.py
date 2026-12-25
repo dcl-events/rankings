@@ -83,29 +83,30 @@ LOGO = 'data:image/png;base64,' + base64.b64encode((D / '_src' / 'bg' / 'dcl_log
 BRAND = '<div class="brand"><img src="' + LOGO + '" alt="DeNA Creator Links" class="logo-img"><b>ゆく年くる年キャンペーン</b></div>'
 PRIZE = """<section class="prize"><h3>景品一覧</h3><p class="pz-sub">当選20名さま・1人1賞まで</p>
 <div class="pgp lv"><p class="pg"><span>ライバー限定</span></p>
-<div class="pz"><b>選べる豪華景品</b><small>3万円相当</small><p>激盛れライト／マイク／ギフトカード</p><i>1名</i></div>
+<div class="pz"><b>選べる豪華景品</b><small>3万円相当</small><p>激盛れライト／マイク／ギフトカード<br>上記からいずれかひとつ</p><i>1名</i></div>
 <div class="pz"><b>機材景品</b><small>5,000円相当</small><p>リングライト</p><i>3名</i></div>
-<div class="pz"><b>TikTok公式グッズ</b><p>ハートミークッション×2・ブランケット・ネックピロー・foldable bag・キーホルダー・うさぎクッション</p><i>7名</i></div>
+<div class="pz"><b>TikTok公式グッズ</b><p>ハートミークッション×2・ブランケット・ネックピロー・foldable bag・キーホルダー・うさぎクッション<br>上記からランダムでいずれかひとつ</p><i>7名</i></div>
 </div><div class="pgp"><p class="pg"><span>ライバー・リスナー</span></p>
 <div class="pz"><b>Apple / Google Play ギフトカード</b><small>2,000円分</small><i>5名</i></div>
 <div class="pz" style="min-height:54px;box-sizing:border-box"><b>DCLオリジナルクッション</b><i>その他当選者様</i></div></div>
 </section>"""
 HOWTO = """<details class="rule" id="howto"><summary>キャンペーン参加方法</summary>
-<div class="ri"><b>1</b><div><strong>エントリー（12/23〜12/26）</strong>　DCLをメンションしたキャンペーンのストーリーを1回投稿し、そのスクショをLINE（Liny）で送る</div></div>
+<div class="ri"><b>1</b><div><strong>エントリー（12/26（土）23:59まで）</strong>　公式LINEのキャンペーン参加ボタンを押し、DCL公式TikTokをメンションしたキャンペーンのストーリーを1回投稿して、そのスクショを公式LINEで送る（3つすべて）</div></div>
 <div class="ri"><b>2</b><div><strong>配信する（12/27〜1/6）</strong>　抽選券が1枚以上たまると、このページに名前がのります</div></div>
-<div class="ri"><b>3</b><div><strong>申告する（1/7〜1/8・任意）</strong>　メンバーレベルが上がったリスナーの人数をLINEアンケートで申告。同じアンケートで、自分の券の一部をリスナーに回すこともできます</div></div>
-<p class="rn">抽選・発表 1/12（火）　公式TikTokのストーリーで当選者をメンションします</p></details>"""
+<div class="ri"><b>3</b><div><strong>申告する（1/9〜1/11・任意）</strong>　メンバーレベルが上がったリスナーの人数を公式LINEのアンケートで申告。1/8（金）に確定した自分の券から、「どのリスナーに何枚」回すかも申告できます</div></div>
+<p class="rn">抽選・発表 1/12（火）　公式TikTokのストーリーにて発表します</p></details>"""
 RULE = """<details class="rule" id="rule"><summary>抽選券のもらい方</summary>
 <div class="ri"><b>①</b><div><strong>配信日</strong>　1時間以上配信した日ごとに <em>1枚</em></div></div>
 <div class="ri"><b>②</b><div><strong>新規ハートミー</strong>　新規ファンからの新規ハートミー <em>10個ごとに1枚</em>（上限なし）</div></div>
-<div class="ri"><b>③</b><div><strong>メンバーレベル</strong>　レベルが上がったリスナー1人あたり（すでにLv50の人は50枚×人数）
+<div class="ri"><b>③</b><div><strong>メンバーレベル</strong>　期間中にリスナーが到達したレベルごとに加算（1人あたり）
 <table><tr><th>Lv20</th><th>Lv25</th><th>Lv30</th><th>Lv35</th><th>Lv40</th><th>Lv45</th><th>Lv50</th></tr><tr><td>5枚</td><td>8枚</td><td>10枚</td><td>13枚</td><td>15枚</td><td>30枚</td><td>50枚</td></tr></table>
-<small>③は1/7〜1/8の申告後に加算します（このページの枚数には未反映）</small></div></div>
+<small style="display:block">続けて上がった場合は、到達したレベルごとの枚数をすべて足します（例：Lv18→20→25で5枚＋8枚＝13枚）。開始時点ですでにLv50の人は50枚×人数</small><small style="display:block;margin-top:4px">③は1/9〜1/11の申告後に加算します（このページの枚数には未反映）</small></div></div>
 <p class="rn">期間 12/27〜1/6　／　データは2日遅れで毎日更新されます</p></details>"""
 TERMS = """<details class="rule" id="terms"><summary>キャンペーン参加規約</summary>
 <p class="tm-lead">キャンペーンへの参加にあたっては、必ず参加規約をご確認ください。</p>
-<div class="tm-box">""" + "中の文章はFIXしたら入れます。" * 40 + """</div></details>"""
+<div class="tm-box">""" + open(__import__("os").path.join(__import__("os").path.dirname(__file__),"terms.html"),encoding="utf-8").read() + """</div></details>"""
 RCSS = """#terms{margin-top:12px}.tm-lead{font-size:12px;color:#4a2a33;margin:4px 0 8px}
+.tm-box h4{margin:0 0 8px;font-size:13px;text-align:center}.tm-box h5{margin:12px 0 4px;font-size:12px;color:#b8324e}.tm-box ul,.tm-box ol{margin:0;padding-left:1.4em}.tm-box p{margin:4px 0}.tm-box a{color:#b8324e;word-break:break-all}
 .tm-box{max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px;background:#fff;border:1px solid #ecd3c0;border-radius:12px;font-size:12px;line-height:1.8;color:#4a2a33;text-align:left}
 .terms{margin:30px 0 0;padding:16px 14px;background:#fff;border:2px solid #c23b55;border-radius:16px;text-align:center;box-shadow:0 4px 16px rgba(194,59,85,.15)}
 .terms p{font-size:12px;color:#4a2a33;line-height:1.7;margin:0 0 10px}

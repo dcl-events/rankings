@@ -31,7 +31,7 @@ h2::before,h2::after{content:"❀";color:var(--plum);margin:0 10px;font-size:13p
 .tk{background:#fff;border:2px solid var(--beni);border-radius:10px;display:flex;overflow:hidden;position:relative}
 .tk .l{width:42px;background:var(--beni);color:#fff;writing-mode:vertical-rl;font-family:"Shippori Mincho B1";font-weight:800;font-size:14px;letter-spacing:.3em;display:grid;place-items:center;border-right:2px dashed #fff}
 .tk.gold{border-color:var(--gold)}.tk.gold .l{background:var(--gold)}
-.tk.zero{border-color:#e0cfc4;opacity:.75}.tk.zero .l{background:#d9c6ba}
+.tk.zero{border-color:#e0cfc4}.tk.zero .l{background:#d9c6ba}
 .tk .r{flex:1;padding:10px 12px}
 .tk .n{font-weight:700;font-size:15px}
 .tk .h{font-size:10px;color:var(--sub)}
@@ -66,16 +66,19 @@ const card=({x,c},cls)=>`<div class="tk ${cls}"><div class="l">抽選券</div><d
   <div class="c"><b>${c.total}<span>枚</span></b></div><div class="bd"><span>配信 ${c.dayT}日 → <b>${c.dayT}枚</b></span><span>新規ハートミー ${c.hm}個 → <b>${c.hmT}枚</b></span></div></div></div>`;
 function render(){
   const list=document.getElementById('list'),st=document.getElementById('stats');
-  if(!R.filled){st.innerHTML='';list.innerHTML=`<div class="empty">${R.label}は はじまったら<br>ここに全員の抽選券が並びます</div>`;return}
-  const all=R.livers.map(x=>({x,c:L.calc(x,R.filled)}));const sum=all.reduce((a,r)=>a+r.c.total,0),got=all.filter(r=>r.c.total>0).length;
-  st.innerHTML=`<div><b>${R.asof}</b>時点</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>抽選日</div>`;
+  const pre=Date.now()<Date.parse('2026-12-27T00:00:00+09:00');
+  if(pre){st.innerHTML='';const v=q.value.trim();const rs=R.livers.filter(x=>!v||x.name.includes(v)||x.handle.includes(v)).map(x=>({x,c:L.calc(x,0)}));
+    list.innerHTML=rs.length?`<h2>エントリー受付中（12/26まで）</h2><div class="grid">${rs.map(r=>card(r,'zero '+(v?'hit':''))).join('')}</div>`:'<div class="empty">見つかりません</div>';return}
+  if(!R.filled){st.innerHTML='';list.innerHTML=`<div class="empty">12/29（火）から<br>ここに全員の抽選券が並びます<br><small>データの反映は2日遅れです（12/27分は12/29に反映）</small></div>`;return}
+  const all=R.livers.filter(x=>x.e&&x.s).map(x=>({x,c:L.calc(x,R.filled)}));const sum=all.reduce((a,r)=>a+r.c.total,0),got=all.filter(r=>r.c.total>0).length;
+  st.innerHTML=`<div><b>${R.asof||'集計前'}</b>${R.asof?'時点':''}</div><div><b>${sum}</b>みんなの合計枚数</div><div><b>${got}人</b>券をゲット</div><div><b>${R.announce}</b>抽選日</div>`;
   const v=q.value.trim();
-  const rows=R.livers.map(x=>({x,c:L.calc(x,R.filled)})).sort((a,b)=>b.c.total-a.c.total).filter(({x})=>!v||x.name.includes(v)||x.handle.includes(v));
+  const rows=R.livers.filter(x=>x.e&&x.s).map(x=>({x,c:L.calc(x,R.filled)})).sort((a,b)=>b.c.total-a.c.total).filter(({x})=>!v||x.name.includes(v)||x.handle.includes(v));
   const hit=v?'hit':'';
   const g1=rows.filter(r=>r.c.total>=5),g2=rows.filter(r=>r.c.total>0&&r.c.total<5),g3=rows.filter(r=>r.c.total===0);
   list.innerHTML=(g1.length?`<h2>5枚以上</h2><div class="grid">${g1.map(r=>card(r,'gold '+hit)).join('')}</div>`:'')+
     (g2.length?`<h2>1〜4枚</h2><div class="grid">${g2.map(r=>card(r,hit)).join('')}</div>`:'')+
-    (g3.length?`<h2>これから</h2><div class="grid">${g3.map(r=>card(r,'zero '+hit)).join('')}</div>`:'')||'<div class="empty">見つかりません</div>';
+    ''||'<div class="empty">見つかりません</div>';
 }
 render();
 </script>

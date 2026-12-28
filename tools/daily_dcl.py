@@ -12,7 +12,8 @@
   ・所属は **前月pt** で決まる（DCL1 300万〜／DCL2 80万〜300万／DCL3 20万〜80万／DCL4 20万未満）。
     前月ptは tools/build_prev_month_points_dcl.py が凍結した *_dcl.json を使う（無ければ中止）。
   ・掲載とpt計算は4リーグ共通で **当月1ダイヤ以上**。
-  ・昇格は当月ptでそのリーグの昇格ラインに到達した時点で即時。**1段ずつ**（DCL4→DCL3→DCL2）。
+  ・昇格は当月ptでそのリーグの昇格ラインに到達した時点で即時。1段ずつ各リーグを**経由**するが、
+    月内に上がれる段数に上限は無い（DCL4の人が当月300万ptならDCL1まで上がる。2026-12-28 伊藤確認）。
     昇格した人は上のリーグのランキングへ移り、元のリーグのページでは「DCL◯へ昇格」欄に残る
     （＝CSVには残し、data/dcl<N>_cleared.json に記録して build.py が別枠へ出す）。
   ・DCL1にクリア（卒業）は無い。報酬はリーグと切り離され当月pt 200万／400万超で判定（サイトでは扱わない）。
@@ -36,7 +37,7 @@ import excluded                  # 掲載NG（data/excluded_livers.json）
 
 NG = excluded.ids()
 import debut                                  # 参加日/参加時順位（RISEと共用）
-from dcl_points import (BANDS, PROMOTE, calc_pt, band_of, league_of)
+from dcl_points import (BANDS, PROMOTE, calc_pt, band_of, league_of, passed_leagues)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, "data")
@@ -150,13 +151,14 @@ def main():
             pt, p = calc_pt(r)
             if p["dia"] < 1:
                 continue                       # 掲載・pt計算は当月1ダイヤ以上（4リーグ共通）
-            cur_lg, base_lg = league_of(prev_pt.get(cid, 0), pt)
-            if base_lg != n and cur_lg != n:
+            cur_lg, _base_lg = league_of(prev_pt.get(cid, 0), pt)
+            passed = passed_leagues(prev_pt.get(cid, 0), pt)
+            if cur_lg != n and n not in passed:
                 continue                       # このリーグに関係ない人
             row = {"cid": cid, "name": nm, "user": us, "pt": pt, **p}
             if cur_lg == n:
                 listed.append(row)             # このリーグのランキングに載る
-            elif base_lg == n:
+            else:                              # n in passed ＝ このリーグを経由して上へ
                 promoted.append(row)           # このリーグから上へ昇格した人
                 cv = clivers.get(cid)
                 if not cv:

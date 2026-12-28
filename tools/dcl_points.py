@@ -96,9 +96,27 @@ def band_of(prev_pt):
 
 
 def league_of(prev_pt, cur_pt):
-    """当月ptでの昇格（1段のみ・即時）を加味した現在のリーグ番号を返す。"""
+    """当月ptでの昇格（即時）を加味した「いまのリーグ」と「所属リーグ」を返す。
+
+    昇格は1段ずつ各リーグを **経由** するが、月内に上がれる段数に上限は無い
+    （正本: Notion「12月からのDCLリーグ仕様書（旧RISE）」＋2026-12-28 伊藤確認）。
+    例: 前月0pt（DCL4）で当月90万pt → DCL4を経由・DCL3を経由して DCL2 に載る。
+        経由したリーグのページには「DCL◯へ昇格」として残る（passed_leagues）。
+    """
     base = band_of(prev_pt)
-    line = PROMOTE.get(base)
-    if line is not None and cur_pt >= line:
-        return base - 1, base          # 昇格後, 元のリーグ
-    return base, base
+    cur = base
+    while True:
+        line = PROMOTE.get(cur)
+        if line is None or cur_pt < line:
+            break
+        cur -= 1                       # 1段上へ（ラインを超えている限り続けて上がる）
+    return cur, base                   # 昇格後, 元のリーグ
+
+
+def passed_leagues(prev_pt, cur_pt):
+    """当月に「昇格して出ていった」リーグ番号のリスト（所属リーグ 〜 昇格後の1つ下）。
+
+    例: base=4, cur=2 → [4, 3]（DCL4とDCL3の昇格枠に載る）／昇格なしなら []。
+    """
+    cur, base = league_of(prev_pt, cur_pt)
+    return list(range(base, cur, -1))

@@ -76,7 +76,7 @@ LEAGUES = [
      "line": "rgba(20,25,40,.12)", "accent": "#7b8characters", "accent2": "#c9ced6",
      "pagebg": "linear-gradient(180deg,#e8ebee 0%,#fbfcfd 42%,#e9eced 100%) fixed",
      "entry": "前月の獲得ポイントが20万pt未満のライバー（デビュー直後は全員 DCL4 スタート）",
-     "clear": "当月20万pt到達で DCL3 へ昇格（昇格は1段ずつ。80万ptに届いても DCL3 を経由します）"},
+     "clear": "当月20万pt到達で DCL3 へ昇格（その時点で DCL3 のランキングに移り、ポイントは引き継ぎ。さらに上のラインに届けば、同じ月のうちに DCL2・DCL1 へも上がります）"},
 ]
 LEAGUES[3]["accent"] = "#7b8694"
 

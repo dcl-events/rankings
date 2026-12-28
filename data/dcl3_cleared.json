@@ -1,53 +1,69 @@
 {
- "month": "2026-12",
- "livers": {
-  "7709172047082979380": {
-   "name": "いーちゃん🤍🧸",
-   "user": "yyyz654",
-   "cleared_on": "2026-12-08",
-   "clear_md": "12/8",
-   "clear_pt": 823747,
-   "to": "DCL2"
-  },
-  "7665721845445885969": {
-   "name": "まる🎙️🍑",
-   "user": "satouydqfki",
-   "cleared_on": "2026-12-13",
-   "clear_md": "12/13",
-   "clear_pt": 855510,
-   "to": "DCL2"
-  },
-  "7708719674277068807": {
-   "name": "登竜門🐉ばんさん🐻🪻",
-   "user": "bansandayo_",
-   "cleared_on": "2026-12-18",
-   "clear_md": "12/18",
-   "clear_pt": 829420,
-   "to": "DCL2"
-  },
-  "7589230918074777616": {
-   "name": "ちゃんり🍭💄",
-   "user": "chanri_live",
-   "cleared_on": "2026-12-19",
-   "clear_md": "12/19",
-   "clear_pt": 887466,
-   "to": "DCL2"
-  },
-  "7699279204466229269": {
-   "name": "🍎MAO🍎",
-   "user": "mao127269",
-   "cleared_on": "2026-12-23",
-   "clear_md": "12/23",
-   "clear_pt": 852541,
-   "to": "DCL2"
-  },
-  "7693532674572501012": {
-   "name": "ぴょんか",
-   "user": "pyonkas2",
-   "cleared_on": "2026-12-24",
-   "clear_md": "12/24",
-   "clear_pt": 1121036,
-   "to": "DCL2"
+  "month": "2026-12",
+  "livers": {
+    "7709172047082979380": {
+      "name": "いーちゃん🤍🧸",
+      "user": "yyyz654",
+      "cleared_on": "2026-12-08",
+      "clear_md": "12/8",
+      "clear_pt": 823747,
+      "to": "DCL2"
+    },
+    "7665721845445885969": {
+      "name": "まる🎙️🍑",
+      "user": "satouydqfki",
+      "cleared_on": "2026-12-13",
+      "clear_md": "12/13",
+      "clear_pt": 855510,
+      "to": "DCL2"
+    },
+    "7708719674277068807": {
+      "name": "登竜門🐉ばんさん🐻🪻",
+      "user": "bansandayo_",
+      "cleared_on": "2026-12-18",
+      "clear_md": "12/18",
+      "clear_pt": 829420,
+      "to": "DCL2"
+    },
+    "7589230918074777616": {
+      "name": "ちゃんり🍭💄",
+      "user": "chanri_live",
+      "cleared_on": "2026-12-19",
+      "clear_md": "12/19",
+      "clear_pt": 887466,
+      "to": "DCL2"
+    },
+    "7699279204466229269": {
+      "name": "🍎MAO🍎",
+      "user": "mao127269",
+      "cleared_on": "2026-12-23",
+      "clear_md": "12/23",
+      "clear_pt": 852541,
+      "to": "DCL2"
+    },
+    "7693532674572501012": {
+      "name": "ぴょんか",
+      "user": "pyonkas2",
+      "cleared_on": "2026-12-24",
+      "clear_md": "12/24",
+      "clear_pt": 1121036,
+      "to": "DCL2"
+    },
+    "7713980871014924295": {
+      "name": "黒咲セラ🖤🐈‍⬛",
+      "user": "maruru098",
+      "cleared_on": "2026-12-22",
+      "clear_md": "12/22",
+      "clear_pt": 914265,
+      "to": "DCL2"
+    },
+    "7714489964657950727": {
+      "name": "高身長りんちゃん🫦👠✦.*",
+      "user": "rin.hys_27",
+      "cleared_on": "2026-12-22",
+      "clear_md": "12/22",
+      "clear_pt": 807995,
+      "to": "DCL2"
+    }
   }
- }
 }

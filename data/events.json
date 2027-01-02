@@ -1138,6 +1138,36 @@
         "accent2": "#dfa67a",
         "label": "Pococha"
       }
+    },
+    {
+      "id": "pococha-202701-dcl-silver",
+      "platform": "Pococha",
+      "static": true,
+      "order": 10,
+      "card_url": "https://liver.dcl-lrm.com/static/pococha-dcl-league-silver-202701.html",
+      "title": "🏆DCL LEAGUE  SILVER🏆1月ランキング",
+      "period_start": "2027-01-01",
+      "period_end": "2027-01-31",
+      "theme": {
+        "accent": "#7b8694",
+        "accent2": "#c9d0d9",
+        "label": "Pococha"
+      }
+    },
+    {
+      "id": "pococha-202701-dcl-bronze",
+      "platform": "Pococha",
+      "static": true,
+      "order": 20,
+      "card_url": "https://liver.dcl-lrm.com/static/pococha-dcl-league-bronze-202701.html",
+      "title": "🏆DCL LEAGUE  BRONZE🏆1月ランキング",
+      "period_start": "2027-01-01",
+      "period_end": "2027-01-31",
+      "theme": {
+        "accent": "#a86530",
+        "accent2": "#dfa67a",
+        "label": "Pococha"
+      }
     }
   ]
 }
